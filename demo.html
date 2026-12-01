@@ -999,7 +999,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
           </div>
           <div class="dc-stat-grid">
             <div class="dc-stat"><div class="dc-stat-n">34</div><div class="dc-stat-l">Held days surfaced<br>plumbing 26 &middot; electrical 8</div></div>
-            <div class="dc-stat"><div class="dc-stat-n">5-day</div><div class="dc-stat-l">Submittal clear time<br>10 submittals cleared</div></div>
+            <div class="dc-stat"><div class="dc-stat-n" data-lp="subs">&mdash;</div><div class="dc-stat-l">Submittals cleared<br>from the project record</div></div>
             <div class="dc-stat"><div class="dc-stat-n">$38.6k</div><div class="dc-stat-l">Free rent per 15 days late<br>what one slipped block credits</div></div>
             <div class="dc-stat"><div class="dc-stat-n">4</div><div class="dc-stat-l">Dropped balls caught<br>before they hit the schedule</div></div>
           </div>
@@ -2632,6 +2632,12 @@ window.submitSignup = function(e) {
   }, 800);
 };
 
+</script>
+<script>
+/* Live-build figures come from the record (HARD RULE 2026-11-24), never typed. */
+fetch('/.netlify/functions/live-project',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+  if(d.submittals) document.querySelectorAll('[data-lp="subs"]').forEach(function(e){ e.textContent = d.submittals.cleared; });
+}).catch(function(){});
 </script>
 </body>
 </html>

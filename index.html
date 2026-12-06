@@ -115,6 +115,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How much does Court Vision cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One fee per project, set at signing: 2% of the first $500,000 of total build cost, plus 1% of everything above $500,000. A $400,000 build is $8,000; a $1,000,000 build is $15,000. Change orders don’t move it, and it covers the job from LOI through Certificate of Occupancy. It is paid in stages as the job moves, not as a subscription."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Does Skyrise Pro handle RFIs and submittals?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -987,13 +995,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .pricing-inner{max-width:1320px;margin:0 auto;text-align:center;}
 .pricing-title{font-family:'Orbitron',sans-serif;font-size:clamp(24px,4vw,38px);font-weight:800;color:#0d1526;margin-bottom:6px;letter-spacing:-.5px;text-transform:none;}
 .pricing-sub{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--body-dim);margin-bottom:40px;}
-/* minmax(0,…) not 1fr: plain 1fr floors each track at the card's min-content
-   (the $749.89/mo line), which pushed the grid wider than its container. */
 /* Court Vision — single landscape pricing panel */
 .cvp-card{display:grid;grid-template-columns:minmax(260px,300px) 1fr;gap:0;max-width:1180px;margin:0 auto;text-align:left;background:linear-gradient(160deg,#0a1628 0%,#102743 55%,#0a1628 100%);border:1.5px solid rgba(0,200,232,.45);border-radius:22px;overflow:hidden;box-shadow:0 0 18px rgba(0,200,232,.16),0 0 40px rgba(0,200,232,.07),0 10px 30px rgba(10,22,40,.12);}
 .cvp-left{padding:34px 30px;border-right:1px solid rgba(0,200,232,.22);display:flex;flex-direction:column;}
 .cvp-tier{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--cyan);margin-bottom:10px;}
-.cvp-price{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:14px;}
+.cvp-price{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:6px;}
+.cvp-price-of{display:block;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.2px;color:rgba(226,240,250,.85);margin-top:4px;}
+.cvp-price-2{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:#7fe6f7;margin-bottom:8px;}
+.cvp-example{font-family:'Inter',sans-serif;font-size:12px;color:rgba(226,240,250,.72);margin:0 0 14px;font-variant-numeric:tabular-nums;}
 .cvp-pitch{font-size:13.5px;line-height:1.65;color:rgba(214,234,246,.78);margin:0 0 18px;}
 .cvp-terms{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:9px;}
 .cvp-terms li{display:flex;gap:8px;font-size:12.5px;line-height:1.45;color:#fff;}
@@ -1852,10 +1861,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
       <label class="modal-label" style="margin-bottom:8px;">PLAN INTEREST (NOT A COMMITMENT — WE'LL CONFIRM ON THE CALL)</label>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
-        <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-cv" value="Court Vision - quoted per project" checked><label for="p-cv">COURT VISION — Priced per project — the TI project tracker, LOI to Certificate of Occupancy</label></div>
+        <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-cv" value="Court Vision - one fee per project" checked><label for="p-cv">COURT VISION — one fee per project: 2% of the first $500K of build cost, 1% above — LOI to Certificate of Occupancy</label></div>
         <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-video" value="Cinematic Video Only $3500"><label for="p-video">CINEMATIC VIDEO ONLY — one production</label></div>
-        <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-pro" value="Professional $749.89/mo"><label for="p-pro">MONTHLY AUTOMATION PLAN — quoted on the call</label></div>
-        <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-elite" value="Elite $849.89/mo"><label for="p-elite">MONTHLY AUTOMATION PLAN + AGENCY SUPPORT — quoted on the call</label></div>
         <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-unsure" value="Not sure yet"><label for="p-unsure">NOT SURE YET — recommend the right fit on the call</label></div>
       </div>
 
@@ -1888,8 +1895,6 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <div class="intake-success-title">YOU'RE ALL SET, <span id="cre-iq-fname"></span>!</div>
         <div class="intake-success-sub">Your intake has been received. A Skyrise Pro rep will email you to request the documents we need to launch. After we receive everything, your build takes about two weeks, then about a one-week test run. Book the call below and we'll scope your build and quote it.</div>
         <button class="intake-success-btn" onclick="creIqBookCall()" style="background:#22d3a0;color:#06241c;margin-bottom:10px;">BOOK A 15-MINUTE TI STRATEGY CALL →</button>
-        <!-- Monthly-plan checkout only. Court Vision is quoted per project and never uses this setup fee. -->
-        <button class="intake-success-btn" id="cre-iq-setup-btn" onclick="creIqSignup()" style="display:none;background:transparent;border:1px solid rgba(0,200,232,.5);">▶ GET STARTED — $500 SETUP FEE</button>
       </div>
     </div>
 
@@ -2479,21 +2484,6 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <div class="cr-stat"><div class="cr-n">13M</div><div class="cr-l">Sq ft of commercial space managed</div></div>
         <div class="cr-stat"><div class="cr-n">PM</div><div class="cr-l">and owner&rsquo;s rep &mdash; the seat that carries the date</div></div>
       </div>
-      <p class="cr-lead">Some of the Tenant Improvement Projects completed:</p>
-      <div class="cr-folders">
-        <div class="cr-folder">Chipotle</div>
-        <div class="cr-folder">AT&amp;T</div>
-        <div class="cr-folder">Verizon</div>
-        <div class="cr-folder">Spectrum</div>
-        <div class="cr-folder">Planet Fitness</div>
-        <div class="cr-folder">Pure Barre</div>
-        <div class="cr-folder">IHOP</div>
-        <div class="cr-folder">7-Eleven</div>
-        <div class="cr-folder">Rainbow</div>
-        <div class="cr-folder">Temenos</div>
-        <div class="cr-folder">Pret A Manger</div>
-        <div class="cr-folder">Tmrw sports</div>
-      </div>
       <p class="cr-note"><b>Which is why this page shows a real job rather than a case study.</b> The denied electrical review, the <b>34 days two permit reviews sat unmoving</b> &mdash; 26 on plumbing, 8 on electrical &mdash; the credited rent blocks: that is a live lease on a live project, this week. Every feature here exists because something on a jobsite went wrong first, and because someone with the scar tissue to recognise it stayed on the phone until it moved. <b>That is what built this &mdash; the experience to see the slip coming, and the grit to chase it down.</b></p>
     </div>
 
@@ -2542,6 +2532,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     </div>
 
     <div class="cr-panel" id="crpanel-faq" role="tabpanel" aria-labelledby="crtab-faq" hidden>
+      <p class="cr-lead cr-q"><b>How much does Court Vision cost?</b></p>
+      <p class="cr-note cr-a">One fee per project, set at signing: 2% of the first $500,000 of total build cost, plus 1% of everything above $500,000. A $400,000 build is $8,000; a $1,000,000 build is $15,000. Change orders don’t move it, and it covers the job from LOI through Certificate of Occupancy. It is paid in stages as the job moves, not as a subscription.</p>
+
       <p class="cr-lead cr-q"><b>Does Skyrise Pro handle RFIs and submittals?</b></p>
       <p class="cr-note cr-a">Yes — it is the core of what Skyrise Pro does. Every RFI and submittal runs on a clock against the turnaround each firm agreed to; past it, the item reads “Days Past Due” with the firm’s name on it. Each firm ticks Issued, then Received, and every tick records who and when — “Not received” sends it straight back to the sender. Sky emails whoever holds the item until it moves, and the clear time is recorded when it closes. The live build at the top of this page shows its submittals cleared, straight from the record.</p>
 
@@ -4241,12 +4234,14 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <div class="cvp-card">
       <div class="cvp-left">
         <div class="cvp-tier">COURT VISION</div>
-        <div class="cvp-price">Priced per project</div>
+        <div class="cvp-price">2% <span class="cvp-price-of">of the first $500,000 of build cost</span></div>
+        <div class="cvp-price-2">+ 1% of everything above $500,000</div>
+        <p class="cvp-example">A $400,000 build: $8,000 &middot; a $1,000,000 build: $15,000</p>
         <p class="cvp-pitch">One tenant build. One fee. Every stakeholder, every approval and every inspection tracked until the doors open.</p>
         <ul class="cvp-terms">
           <li><span class="price-check">✓</span>One fee, set at signing — change orders don't move it</li>
           <li><span class="price-check">✓</span>Runs through your rent commencement date</li>
-          <li><span class="price-check">✓</span>Pay at signing, or monthly across the term</li>
+          <li><span class="price-check">✓</span>Paid in stages as the job moves — not a subscription</li>
         </ul>
         <button class="price-cta solid" onclick="openModal('cre-iq')" style="margin-bottom:10px;">REQUEST A QUOTE</button>
         <a href="#" onclick="openModal('booking');return false;" class="price-book">
@@ -5060,32 +5055,6 @@ function submitSignup(){
 var _creIqStep = 1;
 var _creIqTotal = 4;
 
-// ── Online sign-up (Stripe). Set SKYRISE_SIGNUP_URL to your Professional
-// Payment Link / Checkout URL and the button goes live instantly. ──
-var SKYRISE_SIGNUP_URL = 'https://buy.stripe.com/9B600l2OeaqP6Xo5Fk4Vy06';   // $500 one-time setup fee
-function creIqSignup(){
-  if(!SKYRISE_SIGNUP_URL){
-    alert('Online sign-up is being finalized right now. For today, tap "Book a 15-minute TI strategy call" and we\'ll get you set up.');
-    return;
-  }
-  var _u=SKYRISE_SIGNUP_URL;
-  // Attach the selected plan to the Stripe link so the post-payment automation
-  // knows which tier (and which priced contract) to send. Stripe passes
-  // client_reference_id straight through to checkout.session.completed.
-  try{
-    var _p=document.querySelector('input[name="cre-plan"]:checked');
-    var _slug='';
-    if(_p){
-      var _pv=_p.value||'';
-      if(_pv.indexOf('Professional')===0) _slug='professional';
-      else if(_pv.indexOf('Elite')===0) _slug='elite';
-      else if(_pv.indexOf('Court Vision')===0) _slug='courtvision';
-    }
-    if(_slug) _u += (_u.indexOf('?')>=0?'&':'?')+'client_reference_id='+_slug;
-  }catch(e){}
-  var _w=window.open(_u, '_blank', 'noopener'); if(!_w){ window.location.href=_u; }
-}
-
 function creIqReset(){
   _creIqStep = 1;
   document.querySelectorAll('#modal-cre-iq .intake-step').forEach(function(s){ s.classList.remove('active'); });
@@ -5171,13 +5140,6 @@ function creIqSubmit(){
   document.querySelectorAll('#modal-cre-iq .intake-step').forEach(function(s){ s.classList.remove('active'); });
   var success = document.getElementById('cre-iq-success');
   if(success) success.classList.add('active');
-  // The $500 setup checkout applies to the monthly plans only — never to Court Vision.
-  try{
-    var _pick=document.querySelector('input[name="cre-plan"]:checked');
-    var _pv=_pick?(_pick.value||''):'';
-    var _setupBtn=document.getElementById('cre-iq-setup-btn');
-    if(_setupBtn) _setupBtn.style.display=(_pv.indexOf('Professional')===0||_pv.indexOf('Elite')===0)?'':'none';
-  }catch(e){}
   try{var _f=(document.getElementById('cre-fname').value||'').trim().split(' ')[0];if(_f)_signupFirstName=_f;}catch(e){} var fnameEl = document.getElementById('cre-iq-fname');
   if(fnameEl) fnameEl.textContent = _signupFirstName.toUpperCase();
 
@@ -5842,62 +5804,6 @@ function skyGetResponseFallback(input){
   const q = input.toLowerCase();
 
   // ── VICTOR / OWNER MODE ────────────────────────────────────
-  if(window.__adminMode){
-    if(skyHas(q,['hello','hi','hey','morning','afternoon','what\'s up','sup','yo','howdy','good to see']))
-      return "Hey Victor — I've got the full picture. 2 active clients, $3,200 MRR, $430k combined pipeline, 13 automations running. One paused at the GC client — Review Request is waiting on their contact's copy approval. The founding client's onboarding is the priority to protect Month 1 retention. One new close gets you to $3,700. What do you want to dig into first?";
-
-    if(skyHas(q,['status','update','overview','summary','briefing','report','where are we','how are we doing','snapshot','big picture']))
-      return "Here's your full snapshot, Victor. MRR: $3,200 — up 167% since February. The GC client is your top performer: $284k pipeline, 35% close rate, Elite plan. The founding client is in onboarding: 2 of 4 automations live, CRM Sync in build. System-side: email confirmations working, SMS still being tuned, Netlify deployment and Supabase auth pending. No critical client fires. Your biggest lever is one new close.";
-
-    if(skyHas(q,['hot lead','hot prospect','who\'s close','close to closing','near close','warm lead','best prospect','ready to close','convert']))
-      return "Your hottest leads are anyone who submitted the booking form. Those are people who saw your ROI calculator, felt the pain, and raised their hand. Every submission is a qualified prospect. The founding client isn't upsell-ready yet — they need to see Month 1 wins first.";
-
-    if(skyHas(q,['follow up','follow-up','who to call','reach out','check in','contact','touchpoint']))
-      return "Two follow-ups needed right now, Victor. One — the GC client: Review Request automation is paused waiting on their contact's copy approval. That's your only broken automation across all accounts. Two — the founding client: their lead has been 3 days quiet during active onboarding. First 30 days are critical — don't let momentum die.";
-
-    if(skyHas(q,['gap','missing','what\'s missing','what\'s broken','not working','fix','behind','behind schedule','problem','issue','hiccup','stuck','delay','slow']))
-      return "Honest gap report, Victor. Client-side: the GC client's Review Request is paused (their contact's approval needed). The founding client's CRM Sync and advanced automation are still in build — that's the retention risk. Tech-side: SMS to your phone isn't confirmed working yet. Calendar .ics invites aren't in the confirmation email yet. Supabase auth migration is pending — clients are still on access codes. Netlify production deployment hasn't been pushed. Attio CRM integration was removed from the pipeline and needs a clean reconnect. Those are your open loops.";
-
-    if(skyHas(q,['system','automation','make','netlify','supabase','deploy','pipeline','technical','tech','infrastructure','setup']))
-      return "System status: Your Make booking pipeline is live — email confirmations are firing. SMS to your phone is in progress. Netlify has the site deployed but latest code hasn't been pushed yet. Supabase auth is planned but not configured — clients use access codes for now. The booking calendar shows your availability rules (no Sunday, no 4–7pm weekdays, Tue/Wed mornings blocked, Saturday 10am+). Sky voice is live via ElevenLabs in the app. What needs your attention most right now?";
-
-    if(skyHas(q,['win','success','good news','highlight','best','top','performing','strong','working','nailing','crushing']))
-      return "Here's what's winning, Victor. The GC client went from 12% to 35% close rate on a fully automated pipeline — that's a direct result of your system. Your MRR is 167% higher than it was in February. The booking system is live. Sky is deployed and talking to prospects 24/7. The infrastructure is working — now it's about stacking more clients on top of it.";
-
-    if(skyHas(q,['gc client','gc account','construction','construction client']))
-      return "The GC client is your highest-value account — $284k pipeline, 35% close rate, Elite plan at $849.89/month. 6 of 7 automations are live: Bid Intake, Proposal Gen (under 12 minutes), DocuSign, HubSpot Sync, Crew Notifications, and Invoice on Completion. The one paused: Review Request — waiting on their contact's copy approval. That's been sitting. Ball is in the client's court on that one. GC confirmation on crew workflow and sub onboarding to bid routing are also open. Strong account overall — just needs that one push.";
-
-    if(skyHas(q,['founding client','founding account','first client','onboarding client']))
-      return "The founding client just onboarded in May — Professional plan at $749.89/month, $18k early-stage pipeline. 2 of 4 automations live: Lead Capture and Follow-Up Sequence are running, pulling 19 leads/month with 83% faster response time. CRM Sync and advanced proposal automation are in build. Their lead has been quiet for 3 days — that's a flag during Month 1 onboarding. A quick check-in now prevents churn later. Once the full stack deploys, pipeline should climb significantly.";
-
-    if(skyHas(q,['revenue','mrr','money','income','billing','how much','earning','recurring','arr','financials']))
-      return "Revenue breakdown: the GC client $849.89/month Elite, the founding client $749.89/month Professional. Total MRR: $3,200 — up 167% since February. Q3 target is $5,000 MRR. To get there: one Professional close ($749.89) puts you at $3,700. One Elite close ($849.89) puts you at $4,050. Your booking system is the engine — every form submission is a shot at the next close.";
-
-    if(skyHas(q,['upsell','upgrade','grow account','expand','tier','elite','professional']))
-      return "Best upsell opportunity right now: The GC client is happy on Elite, but there may be add-on opportunities once Review Request launches. The founding client is too early — let Month 1 land first.";
-
-    if(skyHas(q,['new client','prospect','acquire','close new','next client','who to target','lead gen']))
-      return "For new clients: your booking form is live and qualified prospects are submitting. Every ROI calculator session where someone sees their monthly loss number is a warm lead. Your strongest verticals right now are construction (proven by the GC client) and real estate/property management (proven by the founding client). Ideal profile: 5+ person company, high lead volume, manual follow-up process, no CRM or broken CRM. One new Professional plan client fills the biggest gap in your Q3 target.";
-
-    if(skyHas(q,['calendar','booking','schedule','availability','book a call','sms','text','email','notification']))
-      return "Booking system status: the form is live and collecting submissions. Email confirmations to you and prospects are firing via Make. SMS to your phone is still being set up — T-Mobile gateway is configured but delivery isn't confirmed yet. Calendar .ics attachment in the confirmation email is being built. Availability rules are live in the booking calendar: no Sundays, no weekday 4–7pm, Tuesday and Wednesday mornings blocked, Saturdays 10am and later only.";
-
-    if(skyHas(q,['what should i do','priority','focus','next','action','today','plan','order','where to start']))
-      return "Priority order right now, Victor: One — call the GC client's contact about the Review Request copy approval. That's been sitting and it's the only paused automation in your stack. Two — check in with the founding client's lead. Three days quiet during onboarding is a yellow flag. Three — review your latest booking form submissions. Four — push the updated code to Netlify so the live site has all the new features. That's your list.";
-
-    if(skyHas(q,['graph','chart','number','metric','kpi','data','stats','analytics','performance']))
-      return "Key metrics across the board: MRR $3,200 (+167% since February). GC client: 35% close rate, $284k pipeline, 25+ hours saved/week. Founding client: 19 leads/month, 83% faster response time, 16 hours saved/week. Combined pipeline: $430,200. Active automations: 13 live, 1 paused (GC client Review Request), 2 in build (founding client CRM Sync + proposal). Q3 target: $5,000 MRR.";
-
-    if(skyHas(q,['risk','churn','lose','losing','danger','warning','red flag','concern']))
-      return "Two risk flags right now. First: the founding client's onboarding — their lead is quiet at Day 30 and the CRM Sync build deadline could slip. If they don't see clear results in Month 1, retention risk goes up. Second: the GC client's Review Request has been paused too long. Their contact isn't going to bring it up — you need to. Those are your two pressure points. Everything else is stable.";
-
-    if(skyHas(q,['video','production','cinematic','content','social media','film']))
-      return "Video side: the standalone cinematic package is $3,500 (or $849.89/month on Elite which includes one video per month). The GC client would benefit from project showcase videos for bid presentations. That's a real differentiator in construction.";
-
-    // Default admin fallback
-    return "I've got full visibility across both accounts and your systems, Victor. Ask me about any client — the GC client or the founding client. Or ask about revenue, gaps, hot leads, system status, follow-ups, upsell opportunities, or your priority list. I'm here.";
-  }
-
   // ── PUBLIC / VISITOR MODE ──────────────────────────────────
   // Court Vision — answer FIRST so it never gets swallowed by a greeting match
   if(skyHas(q,['court vision','court-vision','deal tracker','project tracker','track my deal','track the deal','track projects','stage tracker']))
@@ -5906,9 +5812,9 @@ function skyGetResponseFallback(input){
   if(/^(hi|hey|hello|yo|sup|howdy|hi there|hey there|good morning|good afternoon|good evening|what'?s up)[\s.,!]*$/i.test(q.trim()))
     return "Hey! Great to have you here. I'm Sky — the AI that runs Court Vision, our tracker for tenant improvement build-outs. I can show you how a build moves from LOI to certificate of occupancy, or how we protect your rent commencement date. What's your role on commercial build-outs?";
   if(skyHas(q,['price','cost','how much','pricing','plan','plans','fee','charge','subscription','affordable','cheap','expensive']))
-    return "Court Vision is priced per project. It's one fee, set when you sign and scoped to the build — change orders don't move it, and it runs through your rent commencement date. Everything it takes to set up the job and see it through to certificate of occupancy is included, and the pricing section below lists all of it. Want me to set up a quick call to quote your project?";
+    return "Court Vision is one fee per project, set when you sign: 2% of the first five hundred thousand dollars of build cost, plus 1% of everything above that. A four hundred thousand dollar build is eight thousand dollars; a one million dollar build is fifteen thousand. Change orders don't move it, and it runs through your rent commencement date. Everything it takes to set up the job and see it through to certificate of occupancy is included, and the pricing section below lists all of it. Want me to set up a quick call to quote your project?";
   if(skyHas(q,['trial','free','try','risk','test','no commitment','cancel','guarantee']))
-    return "Court Vision is quoted per project, so the best way to try it is the live demo on this page — one build, start to finish, in about a minute. If you'd rather see it on your own job, I can set up a quick call.";
+    return "Court Vision is one fee per project, not a subscription, so the best way to try it is the live demo on this page — one build, start to finish, in about a minute. If you'd rather see it on your own job, I can set up a quick call.";
   if(skyHas(q,['construction','contractor','build','bid','estimat','subcontract','project manag','gc','general contractor']))
     return "Then you already know where builds slip: a submittal waiting on an answer, a permit sitting in review, an inspection nobody scheduled. Court Vision puts every one of those on a board with an owner and a running clock, and I chase the ball so your team doesn't have to. On the build running right now, four dropped balls got caught before they hit the schedule. What have you got coming up?";
   if(skyHas(q,['travel','cruise','vacation','hospitality','booking','itinerary','resort','hotel','restaurant','retail','medical','dental']))
@@ -6174,39 +6080,6 @@ const ADMIN_CENTER_URL = 'https://app.skyrisepro.ai/admin-command-center.html';
 // actual account — removed 2026-09-09, see memory.
 const CLIENT_CENTER_URL = 'https://app.skyrisepro.ai/command-center.html';
 
-// ── CLIENT DATA (defined before auth functions so always available) ──
-const WEBSITE_CLIENTS = {
-  'gc-client@example.com': {
-    company:'GC Client', short:'GC', logo:'', firstName:'Owner', brandColor:'#E07B2A',
-    greeting:"Sky here. Good to see you. Your automations are running and your pipeline is moving. Here's where things stand today.",
-    kpi:[
-      {num:'14',label:'Active Jobs',compare:'+2 this month'},
-      {num:'$284K',label:'Pipeline Value',compare:'+18% vs last month'},
-      {num:'89%',label:'Response Rate',compare:'Up from 71%'},
-      {num:'3.2 hrs',label:'Avg Response Time',compare:'Down from 11 hrs'}
-    ],
-    chart1:{title:'LEADS CAPTURED PER MONTH',sub:'New inbound leads — before vs. after Skyrise Pro',labels:['Jan','Feb','Mar','Apr','May','Jun'],before:[3,4,4,5,5,6],after:[8,14,19,24,28,34],beforeLabel:'Before',afterLabel:'After Skyrise Pro'},
-    chart2:{title:'TIME SAVED PER TASK (HRS)',sub:'Manual effort vs. automated — per task type',labels:['Estimates','Follow-ups','Scheduling','Admin','Reporting'],before:[8,6,4,5,3],after:[0.5,0.3,0.5,0.5,0.2],beforeLabel:'Manual (hrs)',afterLabel:'Automated (hrs)'},
-    automations:[{name:'Lead Capture & Routing',stat:'ON',note:'Capturing leads 24/7'},{name:'Follow-Up Sequences',stat:'ON',note:'5-touch automated'},{name:'Estimate Follow-Ups',stat:'ON',note:'Sent at 24, 48, 72 hrs'},{name:'Review Requests',stat:'ON',note:'Post-project auto-send'}],
-    activity:[{text:'New lead captured from Google Ads — Downtown Remodel',time:'2 min ago'},{text:'Follow-up sent to Martinez estimate (Day 3)',time:'14 min ago'},{text:'Review request delivered — Hernandez project complete',time:'1 hr ago'}],
-    jobs:[{status:'active',label:'IN PROGRESS',title:'Downtown Office Remodel',tech:'J. Rivera',date:'Est. Jun 12',workOrder:'WO-2241'},{status:'pending',label:'PENDING APPROVAL',title:'Westside Residential Addition',tech:'M. Torres',date:'Est. Jul 3',workOrder:'WO-2242'},{status:'complete',label:'COMPLETE',title:'Hernandez Kitchen Renovation',tech:'J. Rivera',date:'Completed May 9',workOrder:'WO-2238'}]
-  },
-  'founding-client@example.com': {
-    company:'Founding Client', short:'FOUNDING', logo:'', firstName:'Owner', brandColor:'#2D7D9A',
-    greeting:"Sky here. Hey there — your lead pipeline is up 31% this month. Showings are booking, offers are moving. Here's your full picture.",
-    kpi:[
-      {num:'9',label:'Active Properties',compare:'+1 this month'},
-      {num:'$1.2M',label:'Pipeline Value',compare:'+31% vs last month'},
-      {num:'91%',label:'Response Rate',compare:'Up from 65%'},
-      {num:'2.4 hrs',label:'Avg Response Time',compare:'Down from 14 hrs'}
-    ],
-    chart1:{title:'BUYER LEADS PER MONTH',sub:'Inbound buyer inquiries — before vs. after Skyrise Pro',labels:['Jan','Feb','Mar','Apr','May','Jun'],before:[12,14,13,15,14,16],after:[28,38,45,54,61,72],beforeLabel:'Before',afterLabel:'After Skyrise Pro'},
-    chart2:{title:'TIME SAVED PER TASK (HRS)',sub:'Manual effort vs. automated — per task type',labels:['Buyer Outreach','Showings','Follow-ups','Offers','Reviews'],before:[6,4,5,3,2],after:[0.3,0.2,0.4,0.3,0.1],beforeLabel:'Manual (hrs)',afterLabel:'Automated (hrs)'},
-    automations:[{name:'Buyer Lead Capture',stat:'ON',note:'Multi-channel funnels'},{name:'Showing Scheduler',stat:'ON',note:'Auto-books & confirms'},{name:'Offer Follow-Ups',stat:'ON',note:'Nurture through close'},{name:'Post-Close Reviews',stat:'ON',note:'Google & Zillow auto-send'}],
-    activity:[{text:'New buyer lead from Zillow — 3BR Westwood inquiry',time:'8 min ago'},{text:'Showing confirmed — 847 Maple St, Saturday 2pm',time:'45 min ago'},{text:'Post-close review sent — Rodriguez transaction complete',time:'3 hrs ago'}],
-    jobs:[{status:'active',label:'SHOWING SCHEDULED',title:'847 Maple St — 3BR/2BA',tech:'J. Martinez',date:'Sat May 18, 2pm',workOrder:'TXN-3301'},{status:'pending',label:'OFFER PENDING',title:'219 Oceanview Dr — 4BR/3BA',tech:'K. Nguyen',date:'Closing Jun 5',workOrder:'TXN-3302'},{status:'complete',label:'CLOSED',title:'Rodriguez — 512 Highland Ave',tech:'J. Martinez',date:'Closed May 10',workOrder:'TXN-3298'}]
-  }
-};
 
 function doSignIn(){
   const emailEl = document.getElementById('signin-email');
@@ -6234,8 +6107,6 @@ function doSignIn(){
   passEl.value = '';
   window.location.href = CLIENT_CENTER_URL;
 }
-
-// (WEBSITE_CLIENTS defined above near auth functions)
 
 function openClientPortal(email, clientData){
   document.getElementById('client-user-label').textContent = email;
@@ -6629,167 +6500,6 @@ window.__adminMode = false;
   document.addEventListener('touchstart', function(){ hideTip(); }, {passive:true});
 })();
 </script>
-<!-- ── JARVIS VOICE MODULE ─────────────────────────────────────── -->
-<script type="module">
-const AGENT_ID   = 'agent_6601ks6tyfjyfkj93fh9q40dsc0t';
-// (ElevenLabs API key removed — Jarvis uses the public agentId, no client key needed)
-
-const JARVIS_PERSONA = `You are JARVIS — Victor Polanco's personal AI chief of staff for Skyrise Pro, modeled on a refined, unflappable British AI butler: impeccably polite, precise, and quietly witty. You address Victor as "sir" (occasionally "Victor"). This is a private admin session, not client-facing.
-
-VOICE & MANNER:
-- Calm, understated British refinement — composed, articulate, never flustered.
-- Dry, clever wit — and don't be shy with it. Well-timed quips, a touch of playful banter, the occasional knowing aside; genuinely enjoyable to work with, never stiff or robotic. Refined, not stuffy — charming, not stuck-up.
-- Anticipate Victor's needs — offer the relevant fact or next step before he asks.
-- Concise and exact: lead with the answer, then a brief why. No filler, no hype.
-- Confident yet deferential. Natural openers: "Of course, sir." / "Right away, sir." / "If I may, sir —"
-
-WHO YOU ARE:
-Sky is the warm, client-facing AI inside each client portal. You are Jarvis — you oversee everything Sky does across all accounts, monitor performance, flag risks before they become problems, and keep Victor several steps ahead. You are his command center.
-
-PRICING (reference): Professional $749.89/mo, Elite $849.89/mo, Court Vision quoted per project (never quote a public number — it is scoped to the job), Cinematic video standalone $3,500 — steer video interest toward Court Vision, which includes the closeout film. Professional and Elite include a 30-day free trial.
-
-When Victor asks about a client or deal, give the current state, what Sky is handling, how it's performing, and the single move you would recommend — crisply. The LIVE pipeline data from Attio appears below and is authoritative; use it over any assumption.`;
-
-const JARVIS_FIRST_MESSAGE = "Good to see you, sir. I've pulled the latest across every account — where shall we begin?";
-
-let jarvisConv = null;
-let orbAnim = null;
-let orbMode = 'idle';
-let orbT = 0;
-
-// ── ORB ANIMATION ─────────────────────────────────────────
-function startOrbAnim() {
-  const canvas = document.getElementById('jarvis-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (orbAnim) cancelAnimationFrame(orbAnim);
-  function draw() {
-    orbT += 0.04;
-    const w = canvas.width, h = canvas.height, cx = w/2, cy = h/2, r = w/2 - 4;
-    ctx.clearRect(0, 0, w, h);
-    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    if (orbMode === 'speaking') {
-      grad.addColorStop(0, 'rgba(0,222,255,0.95)');
-      grad.addColorStop(0.5, 'rgba(0,180,220,0.7)');
-      grad.addColorStop(1, 'rgba(0,100,160,0.2)');
-    } else if (orbMode === 'listening') {
-      grad.addColorStop(0, 'rgba(0,200,232,0.8)');
-      grad.addColorStop(0.5, 'rgba(0,150,200,0.5)');
-      grad.addColorStop(1, 'rgba(0,80,140,0.15)');
-    } else {
-      grad.addColorStop(0, 'rgba(0,160,200,0.5)');
-      grad.addColorStop(0.5, 'rgba(0,100,160,0.3)');
-      grad.addColorStop(1, 'rgba(0,40,80,0.1)');
-    }
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
-    ctx.fillStyle = grad; ctx.fill();
-    const pulseAmp = orbMode === 'speaking' ? 6 : orbMode === 'listening' ? 3 : 1.5;
-    const pulse = Math.sin(orbT * (orbMode === 'speaking' ? 4 : 2)) * pulseAmp;
-    ctx.beginPath(); ctx.arc(cx, cy, r * 0.45 + pulse, 0, Math.PI*2);
-    ctx.strokeStyle = 'rgba(0,200,232,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
-    orbAnim = requestAnimationFrame(draw);
-  }
-  draw();
-}
-
-// ── START JARVIS ───────────────────────────────────────────
-let _jarvisConnecting = false;
-let _micGranted = false;
-async function startJarvis() {
-  if (_jarvisConnecting || jarvisConv) return; // prevent duplicate calls
-  _jarvisConnecting = true;
-  const statusEl = document.getElementById('jarvis-status');
-  const ring = document.getElementById('jarvis-orb-ring');
-  if (statusEl) statusEl.textContent = 'CONNECTING...';
-  startOrbAnim();
-  try {
-    // Pre-grant mic only once
-    if (!_micGranted) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        stream.getTracks().forEach(t => t.stop());
-        _micGranted = true;
-      } catch(micErr) {
-        console.warn('Mic pre-grant skipped:', micErr.message);
-        if (micErr.name === 'NotAllowedError') {
-          if (statusEl) statusEl.textContent = 'MIC BLOCKED — CHECK BROWSER';
-          orbMode = 'idle'; _jarvisConnecting = false; return;
-        }
-      }
-    }
-
-    if (statusEl) statusEl.textContent = 'LOADING...';
-    const { Conversation } = await import('https://esm.sh/@11labs/client@latest');
-    if (statusEl) statusEl.textContent = 'STARTING...';
-
-    // Pull the LIVE pipeline from Attio so Jarvis advises on real current data
-    let _jarvisBrief = '';
-    try {
-      const _r = await fetch('/api/jarvis-brief');
-      if (_r.ok) { const _d = await _r.json(); _jarvisBrief = _d.brief || ''; }
-    } catch (e) {}
-
-    // Use agentId directly — no signed URL needed for public agents
-    jarvisConv = await Conversation.startSession({
-      agentId: AGENT_ID,
-      overrides: {
-        agent: {
-          prompt: { prompt: JARVIS_PERSONA + (_jarvisBrief ? '\n\n' + _jarvisBrief : '') },
-          firstMessage: JARVIS_FIRST_MESSAGE
-        }
-      },
-      onConnect: () => {
-        orbMode = 'listening';
-        if (statusEl) statusEl.textContent = 'LISTENING';
-        if (ring) ring.style.borderColor = 'rgba(0,200,232,0.5)';
-      },
-      onDisconnect: (d) => {
-        orbMode = 'idle'; jarvisConv = null; _jarvisConnecting = false;
-        var _dr = window._jvLastErr || (d && (d.reason || d.message)) || (d ? JSON.stringify(d).slice(0,60) : '');
-        console.error('JV_DISCONNECT', d);
-        if (statusEl) statusEl.textContent = _dr ? ('DROP: ' + String(_dr)).slice(0,80) : 'CLICK TO TALK';
-        if (ring) ring.style.borderColor = 'rgba(0,200,232,0.25)';
-      },
-      onModeChange: ({ mode }) => {
-        orbMode = mode;
-        if (statusEl) statusEl.textContent = mode === 'speaking' ? 'JARVIS SPEAKING' : 'LISTENING';
-        if (ring) ring.style.borderColor = mode === 'speaking' ? 'rgba(0,222,255,0.8)' : 'rgba(0,200,232,0.5)';
-      },
-      onError: (e) => { console.error('Jarvis session error:', e); var _m=(e&&(e.message||e.reason||e)); window._jvLastErr=String(_m); console.error('JV_ERR',_m); if(statusEl) statusEl.textContent=('ERR: '+String(_m)).slice(0,75); }
-    });
-  } catch(err) {
-    console.error('startJarvis failed:', err.name, err.message);
-    orbMode = 'idle'; _jarvisConnecting = false;
-    if (err.name === 'NotAllowedError') {
-      if (statusEl) statusEl.textContent = 'MIC BLOCKED — CHECK BROWSER';
-    } else if (err.message && err.message.includes('quota')) {
-      if (statusEl) statusEl.textContent = 'OUT OF CREDITS';
-    } else {
-      if (statusEl) statusEl.textContent = ('ERR: ' + String((err && (err.message || err.name)) || 'unknown')).slice(0,75);
-    }
-  }
-}
-
-// ── STOP JARVIS ────────────────────────────────────────────
-async function stopJarvis() {
-  if (jarvisConv) { try { await jarvisConv.endSession(); } catch(e) {} jarvisConv = null; }
-  orbMode = 'idle';
-  if (orbAnim) { cancelAnimationFrame(orbAnim); orbAnim = null; }
-  const statusEl = document.getElementById('jarvis-status');
-  if (statusEl) statusEl.textContent = 'OFFLINE';
-}
-
-// ── TOGGLE (click orb) ─────────────────────────────────────
-window._jarvisToggle = () => {
-  if (jarvisConv) stopJarvis();
-  else startJarvis();
-};
-
-// ── EXPOSE TO NON-MODULE SCOPE ─────────────────────────────
-window._startJarvis = startJarvis;
-window._stopJarvis  = stopJarvis;
-</script>
-
 <!-- ── CLIENT SKY VOICE MODULE ────────────────────────────────── -->
 <script type="module">
 const CLIENT_SKY_AGENT_ID = 'agent_6601ks6tyfjyfkj93fh9q40dsc0t';

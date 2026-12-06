@@ -636,7 +636,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
     <div class="snap-header">
       <div class="snap-badge">POST-PROJECT ANALYTICS</div>
       <div class="snap-title">PROJECT PERFORMANCE SNAPSHOT</div>
-      <div class="snap-sub">12,250 sq ft Tenant Improvement Build-Out — Final Project Report</div>
+      <div class="snap-sub">4,250 sq ft Tenant Improvement Build-Out — Final Project Report</div>
     </div>
 
     <!-- KPI Cards -->
@@ -644,22 +644,22 @@ textarea.ff-input{resize:none;line-height:1.6;}
       <div class="snap-kpi green">
         <div class="snap-kpi-label">FINAL COST / SQ FT</div>
         <div class="snap-kpi-value">$120.56</div>
-        <div class="snap-kpi-sub">After all change orders<br>Base contract was $114.00/sqft</div>
+        <div class="snap-kpi-sub">After all change orders<br>Base contract was $114.12/sqft</div>
       </div>
       <div class="snap-kpi green">
         <div class="snap-kpi-label">TENANT DELIVERY</div>
         <div class="snap-kpi-value">ON TIME ✓</div>
-        <div class="snap-kpi-sub">Delivered 1 week ahead of<br>lease RCD stipulation (Wk 17 of 18)</div>
+        <div class="snap-kpi-sub">Done in week 17, ahead of the<br>lease RCD deadline in week 18</div>
       </div>
       <div class="snap-kpi yellow">
         <div class="snap-kpi-label">TOTAL CHANGE ORDERS</div>
         <div class="snap-kpi-value">$27,400</div>
-        <div class="snap-kpi-sub">+5.7% over base contract<br>3 approved change orders</div>
+        <div class="snap-kpi-sub">+5.6% over base contract<br>3 approved change orders</div>
       </div>
       <div class="snap-kpi red-flag">
         <div class="snap-kpi-label">TOTAL DAYS DELAYED</div>
         <div class="snap-kpi-value">24 Days</div>
-        <div class="snap-kpi-sub">Recovered 7 days in construction<br>Net delay: 17 days vs original plan</div>
+        <div class="snap-kpi-sub">Recovered 7 days in construction<br>Net: 17 days past the original plan,<br>still inside the lease deadline</div>
       </div>
     </div>
 
@@ -1589,7 +1589,7 @@ function buildSnapCharts(){
       labels:['LOI → Pre-Con','Permitting','Construction','Inspection & Punch','Total Project'],
       datasets:[
         {label:'Planned (wks)',data:[3,4,5,2,14],backgroundColor:'rgba(0,200,232,.3)',borderColor:'rgba(0,200,232,.8)',borderWidth:1.5,borderRadius:4},
-        {label:'Actual (wks)',data:[3,6.4,5,2.6,17],backgroundColor:'rgba(255,115,32,.35)',borderColor:'rgba(255,115,32,.9)',borderWidth:1.5,borderRadius:4}
+        {label:'Actual (wks)',data:[3,6.4,4,3,16.4],backgroundColor:'rgba(255,115,32,.35)',borderColor:'rgba(255,115,32,.9)',borderWidth:1.5,borderRadius:4}
       ]
     },
     options:{
@@ -2037,7 +2037,7 @@ function csNarrateSnapshot(){
   skySpeakPaced(intro,function(){
     setTimeout(function(){
       // KPIs
-      var kpis='Final cost came in at one hundred twenty dollars and fifty-six cents per square foot — up from the base contract of one fourteen, a five point seven percent increase. Three approved change orders totaling twenty-seven thousand four hundred dollars. Delivery was on time — actually one week ahead of the lease R C D stipulation. Twenty-four days of delays occurred during the project, but the team recovered seven of those in construction. Net delay: seventeen days against the original plan.';
+      var kpis='Final cost came in at one hundred twenty dollars and fifty-six cents per square foot — up from the base contract of one fourteen twelve, a five point six percent increase. Three approved change orders totaling twenty-seven thousand four hundred dollars. Twenty-four days of delays occurred during the project, and the team recovered seven of those in construction — a net seventeen days past the original plan. The plan had room for it: the job was done in week seventeen, still ahead of the lease R C D deadline in week eighteen.';
       if(snapNarr)snapNarr.textContent=kpis;
       skySpeakPaced(kpis,function(){
         setTimeout(function(){
@@ -2547,7 +2547,7 @@ var _demoFired=false;
           <span style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;letter-spacing:1.5px;color:rgba(10,22,40,.4);padding-top:2px;">TO</span>
           <span style="color:rgba(10,22,40,.75);">PM &middot; GC &middot; Architect &middot; Landlord &middot; Tenant</span>
           <span style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;letter-spacing:1.5px;color:rgba(10,22,40,.4);padding-top:2px;">SUBJECT</span>
-          <span style="color:rgba(10,22,40,.85);font-weight:600;">Lessons Learned — 12,250 sq ft TI Build-Out &middot; Project Close Report</span>
+          <span style="color:rgba(10,22,40,.85);font-weight:600;">Lessons Learned — 4,250 sq ft TI Build-Out &middot; Project Close Report</span>
         </div>
       </div>
 

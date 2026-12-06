@@ -38,7 +38,7 @@ Almost no manual input. Sky reads the mail and keeps the clock.
 - Does it replace the project manager? No. It runs alongside whoever manages the job, a professional PM or an in-house employee.
 - How long does setup take? Typically two to three weeks, depending on the size and complexity of the build.
 - Who owns the record? The owner. At closeout the full record of approvals, submittals, permits and inspections is exported and handed over, along with a closeout film cut from the phase-tagged field photos.
-- How is it priced? Per project. Quotes come from a 15-minute TI strategy call; there is no public price list.
+- How is it priced? One fee per project, set at signing: 2% of the first $500,000 of total build cost, plus 1% of everything above $500,000. A $400,000 build is $8,000; a $1,000,000 build is $15,000. Not a subscription.
 
 ## Pages
 

@@ -1221,11 +1221,10 @@ canvas.orb-canvas{border-radius:50%;display:block;}
   <div class="vdemo-final-cta" id="vdemo-final-cta">
     <div class="vfinal-badge">✦ COURT VISION</div>
     <div class="vfinal-headline">ONE BUILD.<br>TRACKED, RUN AND FILMED.</div>
-    <div class="vfinal-sub">Priced per project — everything it takes to set up the job and see it through to Certificate of Occupancy.</div>
+    <div class="vfinal-sub">One fee per project: 2% of the first $500,000 of build cost, 1% above — everything it takes to set up the job and see it through to Certificate of Occupancy.</div>
     <div class="vfinal-sub" style="margin-top:-10px;color:rgba(0,200,232,.85);">Setup runs 2&ndash;3 weeks: the lease details and plan set get loaded, every stakeholder signs on, and the board is live before your first major milestone.</div>
     <a href="index.html#pricing" class="vfinal-btn-primary" style="background:var(--navy,#0a1628);color:#fff;margin-bottom:8px;">SEE WHAT'S INCLUDED</a>
     <a href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener" class="vfinal-btn-sec">BOOK A 15-MINUTE TI STRATEGY CALL</a>
-    <button onclick="replayReel()" class="vfinal-btn-sec">▶ WATCH THE REEL AGAIN</button>
     <button onclick="showChooser()" class="vfinal-btn-sec" style="margin-top:4px;">↺ REPLAY THE DEMO</button>
   </div>
 </div>
@@ -2043,7 +2042,7 @@ function playVidShowreel() {
     setTimeout(() => {
       if (statusEl) { statusEl.textContent = 'Sky is speaking'; statusEl.classList.add('speaking'); }
       skySpeak(
-        "That is the whole demo. One tenant build, tracked from the lease to the certificate of occupancy, run by the automation behind the board, and closed out with a film of the finished space and the players who built it. Court Vision is priced per project. If you have a build coming up, book a 15-minute TI strategy call and we will quote it.",
+        "That is the whole demo. One tenant build, tracked from the lease to the certificate of occupancy, run by the automation behind the board, and closed out with a film of the finished space and the players who built it. Court Vision is one fee per project: two percent of the first five hundred thousand dollars of build cost, and one percent above that. If you have a build coming up, book a 15-minute TI strategy call and we will run your number.",
         'vdemo-orb-wrap',
         () => {
           if (statusEl) statusEl.classList.remove('speaking');
@@ -2052,6 +2051,10 @@ function playVidShowreel() {
       );
     }, 600);
   }
+
+  // No film on the page (withdrawn 2026-12-05): go straight to the close.
+  const _film = document.getElementById('vdemo-showreel');
+  if (!_film || !_film.getAttribute('src')) { vidOutro(); return; }
 
   skySpeak(
     "That is how a build becomes a film. Here is the look every closeout film is cut to.",
@@ -2393,7 +2396,8 @@ window.addEventListener('DOMContentLoaded', () => {
   <div class="vdemo-video-king">VIDEO VAULT</div>
   <div class="vdemo-video-label">✦ Client Case Study</div>
   <div class="vdemo-video-wrap">
-    <video id="vdemo-showreel" src="fulcrum-final.mp4"
+    <!-- Case-study film withdrawn 2026-12-05: it showed a client's and a tenant's names. A clean cut can go back here. -->
+    <video id="vdemo-showreel"
            playsinline preload="auto" controls
            style="width:100%;display:block;"></video>
   </div>

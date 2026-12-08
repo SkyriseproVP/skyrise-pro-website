@@ -118,7 +118,7 @@
           "name": "How much does Court Vision cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One fee per project, set at signing: 2% of the first $500,000 of total build cost, plus 1% of everything above $500,000. A $400,000 build is $8,000; a $1,000,000 build is $15,000. Change orders don’t move it, and it covers the job from LOI through Certificate of Occupancy. It is paid in stages as the job moves, not as a subscription."
+            "text": "One price per project, based on the size of your build. No monthly fees, no per-user fees. It is set at signing, change orders don’t move it, and it covers the job from LOI through Certificate of Occupancy. We’ll walk you through it on a short strategy call."
           }
         },
         {
@@ -206,7 +206,7 @@
   ]
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <!-- The TI cost chart shown in Book-a-call, Get Started and /cost.html (same math as the TI ROI calculator). -->
 <script src="/cost-calc.js"></script>
@@ -474,6 +474,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   box-shadow:0 0 0 0 rgba(18,184,134,.5);animation:lbPulse 2s infinite;}
 @media(max-width:640px){.rcd{grid-template-columns:1fr;justify-items:center;text-align:center;gap:18px;padding:22px 20px;}
   .rcd-units{justify-content:center;}}
+/* Top card: the clock with its hours/min/sec and days-ahead boxes beside it on the left; the lease paragraph on the right (Victor 2026-12-08).
+   Tablets stack the two halves, centered; phones also stack the boxes under the clock. */
+.rcd-left{display:flex;align-items:center;gap:22px;}
+.rcd-u-days{margin-left:0;}
+.rcd-body{text-align:left;}
+@media(max-width:1024px){.rcd{grid-template-columns:1fr;justify-items:center;}.rcd-body{text-align:center;}}
+@media(max-width:640px){.rcd-left{flex-direction:column;gap:18px;}.rcd-units{justify-content:center;}}
 .lb-tabs{display:flex;gap:4px;margin:30px 0 0;border-bottom:1px solid rgba(10,22,40,.12);}
 .lb-tab{appearance:none;background:none;border:none;cursor:pointer;font-family:'Orbitron',sans-serif;
   font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(10,22,40,.42);
@@ -894,6 +901,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 /* Court outer box — matches demo .court-outer-box */
 .home-court-dark .court-outer-box{border:none;border-radius:14px;padding:0 0 12px 0;background:transparent;box-shadow:none;margin-bottom:0;overflow:hidden;}
 /* Tenant build out — white border */
+/* One width for every section on desktop: 1300px, the width of the Court Vision card (Victor 2026-12-07/08).
+   The court gets a tighter frame so it fills its card; the estimator keeps its own 60px side padding, so its wrap is 1420px. */
+@media (min-width:1025px){
+  #court-demo .pipeline-inner,#live-build .lb-inner,#services .services-new-inner,#cred .cr-inner,#dashboard .dashboard-inner,#ti-workflow .pipeline-inner,
+  #demo-section .demo-inner,#demo-section .demo-parts,#pricing .pricing-inner,#pricing .cvp-card,footer .footer-inner,footer .footer-bottom{max-width:1300px;}
+  section#sprc .wrap{max-width:1420px;}
+  #court-demo .pipeline-diagram-wrap{padding:24px;}
+  #demo-section .demo-part{max-width:none;}
+}
+/* Tablets: the estimator uses the same 24px side margin as the other sections */
+@media (min-width:701px) and (max-width:1024px){section#sprc .wrap{padding-left:24px;padding-right:24px;}}
 .home-stages-box{width:100%;background:rgba(10,22,40,.6);border:2px solid rgba(255,255,255,0.75);border-radius:12px;padding:14px 18px 12px;margin-bottom:14px;box-sizing:border-box;box-shadow:0 0 12px rgba(255,255,255,.08);}
 .pipe-demo-btn{display:flex;align-items:center;justify-content:center;margin-top:20px;}
 .pipe-demo-link{border:1.5px solid var(--cyan);border-radius:20px;padding:8px 24px;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--cyan);text-decoration:none;cursor:pointer;background:none;transition:all .2s;font-family:'Orbitron',sans-serif;display:flex;align-items:center;gap:8px;}
@@ -1046,6 +1064,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   .demo-part{max-width:none;width:100%;}
   .demo-part-arrow{transform:rotate(90deg);}
 }
+/* Demo section on navy; its three boxes are the sky blue of the Core Strengths background, with navy text. The SEE IT WORK button matches the hero SEE HOW IT WORKS button: cyan, navy outline (Victor 2026-12-07/08) */
+#demo-section .demo-launch-btn{background:var(--cyan);color:#000;border:2px solid var(--navy2);border-radius:8px;font-weight:800;box-shadow:0 4px 20px rgba(0,200,232,.35);}
+#demo-section .demo-launch-btn:hover{background:var(--cyan2);border-color:var(--navy2);box-shadow:0 4px 20px rgba(0,200,232,.35);transform:translateY(-1px);}
+#demo-section .demo-launch-btn .play-icon{border-color:#000;}
+#demo-section{background:linear-gradient(160deg,#0a1628 0%,#102743 55%,#0a1628 100%);}
+#demo-section .demo-title{color:#fff;}
+#demo-section .demo-sub{color:rgba(226,240,250,.8);}
+#demo-section .demo-book-btn{border-color:var(--cyan);color:var(--cyan);}
+#demo-section .demo-parts-label,#demo-section .demo-part-arrow{color:var(--cyan);}
+#demo-section .demo-part{background:#c5e8f5;border:1.5px solid var(--cyan);border-radius:22px;box-shadow:0 0 28px rgba(0,200,232,.3);}
+#demo-section .demo-part:hover{background:#d6eef8;border-color:var(--cyan);box-shadow:0 0 40px rgba(0,200,232,.5);}
+#demo-section .demo-part-num{color:#0a1628;}
+#demo-section .demo-part-name{color:#0a1628;}
+#demo-section .demo-part-desc{color:rgba(10,22,40,.85);}
 .cvp-card .price-book{border-color:var(--cyan2);color:var(--cyan2);}
 .cvp-card .price-book:hover{background:rgba(0,222,255,0.1);}
 .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;max-width:980px;margin-left:auto;margin-right:auto;align-items:stretch;}
@@ -1861,7 +1893,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
       <label class="modal-label" style="margin-bottom:8px;">PLAN INTEREST (NOT A COMMITMENT — WE'LL CONFIRM ON THE CALL)</label>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
-        <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-cv" value="Court Vision - one fee per project" checked><label for="p-cv">COURT VISION — one fee per project: 2% of the first $500K of build cost, 1% above — LOI to Certificate of Occupancy</label></div>
+        <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-cv" value="Court Vision - one fee per project" checked><label for="p-cv">COURT VISION — one price per project, based on the size of your build — LOI to Certificate of Occupancy</label></div>
         <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-video" value="Cinematic Video Only $3500"><label for="p-video">CINEMATIC VIDEO ONLY — one production</label></div>
         <div class="intake-check-item"><input type="radio" name="cre-plan" id="p-unsure" value="Not sure yet"><label for="p-unsure">NOT SURE YET — recommend the right fit on the call</label></div>
       </div>
@@ -2179,25 +2211,25 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS WORK FOR EVERY PARTY<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
     <span class="ticker-item">LOI TO CERTIFICATE OF OCCUPANCY<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">RFIS &amp; SUBMITTALS<span class="sep">//</span></span>
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS WORK FOR EVERY PARTY<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
     <span class="ticker-item">LOI TO CERTIFICATE OF OCCUPANCY<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">RFIS &amp; SUBMITTALS<span class="sep">//</span></span>
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS WORK FOR EVERY PARTY<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
     <span class="ticker-item">LOI TO CERTIFICATE OF OCCUPANCY<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">RFIS &amp; SUBMITTALS<span class="sep">//</span></span>
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS WORK FOR EVERY PARTY<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
   </div>
 </div>
 
@@ -2212,6 +2244,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <p class="lb-track">Commercial asset &middot; Orlando &middot; Construction start: June 2026</p>
 
     <div class="rcd" role="group" aria-label="Countdown to commencement: the TCO, from the project record">
+      <div class="rcd-left">
       <div class="rcd-ring">
         <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
           <defs><linearGradient id="rcdGrad" x1="0" y1="0" x2="1" y2="1">
@@ -2237,19 +2270,20 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           <div class="rcd-clock-l" id="lpDialL">days to TCO</div>
         </div>
       </div>
+      <div class="rcd-units">
+        <div class="rcd-u"><div class="rcd-u-n" id="rcdH">&mdash;</div><div class="rcd-u-l">hours</div></div>
+        <div class="rcd-u"><div class="rcd-u-n" id="rcdM">&mdash;</div><div class="rcd-u-l">min</div></div>
+        <div class="rcd-u"><div class="rcd-u-n" id="rcdS">&mdash;</div><div class="rcd-u-l">sec</div></div>
+        <!-- Days moved off the dial and onto the right of this bar, where
+             there was dead space. It is the headline number, so it keeps
+             the emphasis treatment the dial used to give it. -->
+        <div class="rcd-u rcd-u-days"><div class="rcd-u-n" id="lpAhead">&mdash;</div><div class="rcd-u-l" id="lpAheadL">days ahead of deadline</div></div>
+      </div>
+      </div><!-- /rcd-left -->
       <div class="rcd-body">
         <div class="rcd-k" id="lpKicker">Commencement &middot; TCO</div>
         <h3 class="rcd-h" id="lpTco">&mdash;</h3>
         <p class="rcd-sub">Under the lease, commencement is the day the landlord receives the TCO. Lease deadline: <b data-lp="deadline">&mdash;</b>; every 15 days past it credits <b>$38,634.92</b> of free rent.</p>
-        <div class="rcd-units">
-          <div class="rcd-u"><div class="rcd-u-n" id="rcdH">&mdash;</div><div class="rcd-u-l">hours</div></div>
-          <div class="rcd-u"><div class="rcd-u-n" id="rcdM">&mdash;</div><div class="rcd-u-l">min</div></div>
-          <div class="rcd-u"><div class="rcd-u-n" id="rcdS">&mdash;</div><div class="rcd-u-l">sec</div></div>
-          <!-- Days moved off the dial and onto the right of this bar, where
-               there was dead space. It is the headline number, so it keeps
-               the emphasis treatment the dial used to give it. -->
-          <div class="rcd-u rcd-u-days"><div class="rcd-u-n" id="lpAhead">&mdash;</div><div class="rcd-u-l" id="lpAheadL">days ahead of deadline</div></div>
-        </div>
         <div class="rcd-flag" id="lpFlagBox"><i></i><span id="lpFlag">Reading the project record&hellip;</span></div>
         <div class="rcd-asof" id="lpAsOf"></div>
       </div>
@@ -2339,7 +2373,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         </div>
 
         <div class="srv-box">
-          <div class="srv-box-title">LESS WORK FOR EVERY PARTY</div>
+          <div class="srv-box-title">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU</div>
           <p class="srv-box-body">Not another platform to manage. Sky reads the project mail, logs what moved, and emails whoever holds the ball until it moves. The architect and engineer get a morning briefing; owners and landlords get a plain-language update — nobody has to chase status.</p>
         </div>
 
@@ -2533,7 +2567,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
     <div class="cr-panel" id="crpanel-faq" role="tabpanel" aria-labelledby="crtab-faq" hidden>
       <p class="cr-lead cr-q"><b>How much does Court Vision cost?</b></p>
-      <p class="cr-note cr-a">One fee per project, set at signing: 2% of the first $500,000 of total build cost, plus 1% of everything above $500,000. A $400,000 build is $8,000; a $1,000,000 build is $15,000. Change orders don’t move it, and it covers the job from LOI through Certificate of Occupancy. It is paid in stages as the job moves, not as a subscription.</p>
+      <p class="cr-note cr-a">One price per project, based on the size of your build. No monthly fees, no per-user fees. It is set at signing, change orders don’t move it, and it covers the job from LOI through Certificate of Occupancy. We’ll walk you through it on a short strategy call.</p>
 
       <p class="cr-lead cr-q"><b>Does Skyrise Pro handle RFIs and submittals?</b></p>
       <p class="cr-note cr-a">Yes — it is the core of what Skyrise Pro does. Every RFI and submittal runs on a clock against the turnaround each firm agreed to; past it, the item reads “Days Past Due” with the firm’s name on it. Each firm ticks Issued, then Received, and every tick records who and when — “Not received” sends it straight back to the sender. Sky emails whoever holds the item until it moves, and the clear time is recorded when it closes. The live build at the top of this page shows its submittals cleared, straight from the record.</p>
@@ -2592,6 +2626,23 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   #skyChatHistory::-webkit-scrollbar{width:4px;}
   #skyChatHistory::-webkit-scrollbar-track{background:transparent;}
   #skyChatHistory::-webkit-scrollbar-thumb{background:rgba(0,200,232,.25);border-radius:4px;}
+  /* Arena court players (Victor 2026-12-08): a glowing floor ring at (--x,--y), a light beam up, the name on top. The two city roles glow orange. Tap a player for their role. */
+  #csCourtWrap .cs-pin{position:absolute;left:var(--x);top:var(--y);width:0;height:0;z-index:1;cursor:pointer;--glow:#2f7dff;--ring:rgba(200,236,255,.95);}
+  #csCourtWrap .cs-pin.city{--glow:#ff9a1f;--ring:rgba(255,222,160,.98);}
+  #csCourtWrap .cs-pin .ring{position:absolute;left:0;top:0;width:5.4cqw;height:1.9cqw;transform:translate(-50%,-50%);border-radius:50%;border:max(1px,.2cqw) solid var(--ring);box-shadow:0 0 .7cqw var(--glow),0 0 1.6cqw var(--glow),inset 0 0 .6cqw var(--glow);transition:box-shadow .25s;}
+  #csCourtWrap .cs-pin .ring::before{content:'';position:absolute;inset:22% 24%;border-radius:50%;border:max(1px,.14cqw) solid var(--ring);box-shadow:0 0 .5cqw var(--glow);}
+  #csCourtWrap .cs-pin .ring::after{content:'';position:absolute;left:50%;top:50%;width:.7cqw;height:.42cqw;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 .6cqw #fff,0 0 1.2cqw var(--glow);}
+  #csCourtWrap .cs-pin .beam{position:absolute;left:0;bottom:0;width:max(1px,.16cqw);height:var(--beam,6.2cqw);transform:translateX(-50%);background:linear-gradient(to top,rgba(255,255,255,.95),var(--glow) 55%,rgba(255,255,255,0));box-shadow:0 0 .5cqw var(--glow);}
+  #csCourtWrap .cs-pin .name{position:absolute;left:0;bottom:calc(var(--beam,6.2cqw) + .3cqw);transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:max(1.5cqw,7px);line-height:1.05;letter-spacing:.03cqw;color:#fff;text-transform:uppercase;text-shadow:0 0 .35cqw var(--glow),0 0 .9cqw var(--glow),0 0 1.6cqw var(--glow);}
+  #csCourtWrap .cs-pin .name small{display:block;font-size:.72em;font-weight:600;text-transform:none;}
+  #csCourtWrap .cs-pin .hit{position:absolute;left:-4cqw;width:8cqw;bottom:-1.4cqw;height:calc(var(--beam,6.2cqw) + 5.2cqw);}
+  #csCourtWrap .cs-pin:hover .ring,#csCourtWrap .cs-pin:focus-visible .ring{box-shadow:0 0 1cqw var(--glow),0 0 2.4cqw var(--glow),inset 0 0 .9cqw var(--glow);}
+  #csCourtWrap .cs-pin:focus-visible{outline:none;}
+  @container (max-width:480px){
+    #csCourtWrap .cs-pin{--beam:3.2cqw;}
+    #csCourtWrap .cs-pin[data-who="inspector"]{--beam:1.6cqw !important;}
+    #csPlayerLabel{bottom:1.5% !important;}
+  }
   </style>
 
   <div class="pipeline-diagram-wrap">
@@ -2615,12 +2666,12 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
   <!-- COURT — matching demo exactly -->
   <div class="court-outer-box">
-  <div id="csCourtWrap" style="position:relative;width:100%;margin:0 auto 16px;border-radius:14px;overflow:hidden;border:none;box-shadow:0 0 28px rgba(0,200,232,.22),0 8px 32px rgba(0,0,0,.28);">
-    <img src="Skyrise Pro Basketball court.jpg" alt="Court Vision" style="width:100%;display:block;border-radius:14px;" onerror="this.style.background='linear-gradient(135deg,#1a3a6e,#0f2040)';this.style.minHeight='420px';">
+  <div id="csCourtWrap" style="position:relative;container-type:inline-size;width:100%;margin:0 auto 16px;border-radius:14px;overflow:hidden;border:none;box-shadow:0 0 28px rgba(0,200,232,.22),0 8px 32px rgba(0,0,0,.28);">
+    <img src="court-vision-arena.jpg" alt="Court Vision" style="width:100%;display:block;border-radius:14px;" onerror="this.style.background='linear-gradient(135deg,#1a3a6e,#0f2040)';this.style.minHeight='420px';">
     <!-- Edge fade — matches demo -->
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at center,transparent 0%,transparent 55%,rgba(6,12,26,.08) 75%,rgba(6,12,26,.22) 100%);pointer-events:none;border-radius:14px;"></div>
     <!-- Stage badge -->
-    <div id="court-active-badge" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(0,8,22,.88);backdrop-filter:blur(10px);border:1px solid var(--cyan);border-radius:8px;padding:6px 18px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;color:var(--cyan);letter-spacing:1.5px;white-space:nowrap;transition:all .4s;opacity:0;"></div>
+    <div id="court-active-badge" style="position:absolute;top:14px;left:16px;z-index:3;background:rgba(0,8,22,.88);backdrop-filter:blur(10px);border:1px solid var(--cyan);border-radius:8px;padding:6px 18px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;color:var(--cyan);letter-spacing:1.5px;white-space:nowrap;transition:all .4s;opacity:0;"></div>
     <!-- Bouncing ball -->
     <div id="csBall" style="display:none;position:absolute;bottom:24%;left:27%;transform:translate(-50%,0);font-size:clamp(13px,2vw,20px);animation:csBounce .72s ease-in-out infinite;pointer-events:none;z-index:2;transition:left 1.6s cubic-bezier(.25,.1,.25,1),bottom 1.6s cubic-bezier(.25,.1,.25,1);will-change:left,bottom;">🏀</div>
     <!-- Player name label -->
@@ -2630,17 +2681,17 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <!-- Steal flash overlay -->
     <div id="csStealOverlay" style="display:none;position:absolute;inset:0;background:rgba(229,62,62,.22);border-radius:14px;pointer-events:none;animation:csRedFlash .45s ease-in-out 3;z-index:3;"></div>
     <!-- Basket hoop ring -->
-    <div id="csHoopRing" style="display:none;position:absolute;left:15%;bottom:78%;transform:translate(-50%,50%);width:28px;height:14px;border:3.5px solid var(--gold);border-radius:50%;z-index:6;pointer-events:none;box-shadow:0 0 14px rgba(255,215,0,.8);"></div>
-    <div id="csHoopNet"  style="display:none;position:absolute;left:15%;bottom:74%;transform:translate(-50%,0);width:18px;height:10px;border:2px solid rgba(255,215,0,.6);border-top:none;border-radius:0 0 8px 8px;z-index:6;pointer-events:none;opacity:0;"></div>
-    <!-- Player hotspots -->
-    <div onclick="csOpenPlayerPanel('leasing')"   style="position:absolute;left:23%;bottom:22%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
-    <div onclick="csOpenPlayerPanel('landlord')"  style="position:absolute;left:56%;bottom:68%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
-    <div onclick="csOpenPlayerPanel('architect')" style="position:absolute;left:78%;bottom:15%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
-    <div onclick="csOpenPlayerPanel('gc')"        style="position:absolute;left:39%;bottom:68%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
-    <div onclick="csOpenPlayerPanel('permit')"    style="position:absolute;left:4%;bottom:32%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
-    <div onclick="csOpenPlayerPanel('inspector')" style="position:absolute;left:26%;bottom:63%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
-    <div onclick="csOpenPlayerPanel('engineer')"  style="position:absolute;left:79%;bottom:50%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
-    <div onclick="csOpenPlayerPanel('tenant')"    style="position:absolute;left:47%;bottom:25%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
+    <div id="csHoopRing" style="display:none;position:absolute;left:24.75%;bottom:62.3%;transform:translate(-50%,50%);width:2.8cqw;height:.95cqw;border:max(2px,.28cqw) solid var(--gold);border-radius:50%;z-index:6;pointer-events:none;box-shadow:0 0 14px rgba(255,215,0,.8);"></div>
+    <div id="csHoopNet"  style="display:none;position:absolute;left:24.75%;top:38.2%;transform:translate(-50%,0);transform-origin:50% 0;width:2cqw;height:1.9cqw;border:max(1.5px,.2cqw) solid rgba(255,215,0,.75);border-top:none;border-radius:0 0 .9cqw .9cqw;z-index:6;pointer-events:none;opacity:0;"></div>
+    <!-- The eight players on the arena floor (Victor 2026-12-08). The ball positions in AUTO_PASSES sit on these rings. -->
+    <div class="cs-pin" data-who="gc" role="button" tabindex="0" aria-label="General Contractor" style="--x:47.7%;--y:28.8%;" onclick="csOpenPlayerPanel('gc')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('gc');}"><span class="ring"></span><span class="beam"></span><span class="name">General<br>Contractor</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="landlord" role="button" tabindex="0" aria-label="Landlord (Project Manager)" style="--x:65%;--y:20.5%;" onclick="csOpenPlayerPanel('landlord')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('landlord');}"><span class="ring"></span><span class="beam"></span><span class="name">Landlord<small>(Project Manager)</small></span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="engineer" role="button" tabindex="0" aria-label="Engineer" style="--x:86%;--y:41%;" onclick="csOpenPlayerPanel('engineer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('engineer');}"><span class="ring"></span><span class="beam"></span><span class="name">Engineer</span><span class="hit"></span></div>
+    <div class="cs-pin city" data-who="permit" role="button" tabindex="0" aria-label="Permit Office" style="--x:38.5%;--y:42%;" onclick="csOpenPlayerPanel('permit')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('permit');}"><span class="ring"></span><span class="beam"></span><span class="name">Permit<br>Office</span><span class="hit"></span></div>
+    <div class="cs-pin city" data-who="inspector" role="button" tabindex="0" aria-label="Inspector" style="--x:37.5%;--y:55%;--beam:3cqw;" onclick="csOpenPlayerPanel('inspector')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('inspector');}"><span class="ring"></span><span class="beam"></span><span class="name">Inspector</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="leasing" role="button" tabindex="0" aria-label="Leasing Agent" style="--x:41%;--y:77%;" onclick="csOpenPlayerPanel('leasing')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('leasing');}"><span class="ring"></span><span class="beam"></span><span class="name">Leasing<br>Agent</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="tenant" role="button" tabindex="0" aria-label="Tenant" style="--x:58%;--y:74%;" onclick="csOpenPlayerPanel('tenant')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('tenant');}"><span class="ring"></span><span class="beam"></span><span class="name">Tenant</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="architect" role="button" tabindex="0" aria-label="Architect" style="--x:75.5%;--y:55%;" onclick="csOpenPlayerPanel('architect')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('architect');}"><span class="ring"></span><span class="beam"></span><span class="name">Architect</span><span class="hit"></span></div>
   </div>
 
   <!-- Sky Narrator — inside court-outer-box matching demo -->
@@ -2762,11 +2813,11 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       if(dotsEl){
         var makeDot=function(st,i){
           var bg,col,bdr;
-          if(i<_s){bg='#00c8e8';col='#ffffff';bdr='#00c8e8';}
+          if(i<_s){bg='#c5e8f5';col='#0a1628';bdr='#00c8e8';}
           else if(i===_s){
             if(_delayed){bg='rgba(229,62,62,.85)';col='#ffffff';bdr='#e53e3e';}
-            else{bg='#00c8e8';col='#ffffff';bdr='#00c8e8';}
-          }else{bg='rgba(0,200,232,.12)';col='rgba(255,255,255,.5)';bdr='rgba(0,200,232,.25)';}
+            else{bg='#c5e8f5';col='#0a1628';bdr='#00c8e8';}
+          }else{bg='#c5e8f5';col='rgba(10,22,40,.5)';bdr='rgba(0,200,232,.35)';}
           var ico=i===STAGES.length-1?'🏆':i===STAGES.length-2?'🎯':i<_s?'✓':i===_s&&_delayed?'🚨':''+(i+1);
           var stealBadge=st.steal?'<span style="position:absolute;top:-5px;right:-5px;font-size:9px;line-height:1;">⚡</span>':'';
           return '<div onclick="csOpenModal('+i+')" style="position:relative;background:'+bg+';border:1px solid '+bdr+';border-radius:6px;padding:6px 11px;font-family:\'Orbitron\',sans-serif;font-size:8px;font-weight:700;color:'+col+';letter-spacing:.5px;cursor:pointer;transition:all .3s;user-select:none;" onmouseover="this.style.transform=\'scale(1.05)\'" onmouseout="this.style.transform=\'scale(1)\'">'+ico+' '+st.name.toUpperCase()+stealBadge+'</div>';
@@ -2971,29 +3022,29 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     window.csStopDemo=csStopDemo;
 
     /* ─── AUTO-PASS SEQUENCE (loops when section is in view) ─── */
-    /* Ball positions mapped to ACTUAL player dots in the NEW court image.
+    /* Ball positions sit on the player rings of the arena court (Victor 2026-12-08).
        Flow: Leasing Agent → Landlord/PM → GC → Permit Office → Inspector
              → GC (C of O flash) → Landlord/PM SHOOTS for RCD 🏆 */
     var AUTO_PASSES=[
-      /* 0  */ {player:'Leasing Agent',               left:'27%', bottom:'24%', label:'📝 LEASING AGENT',                    stageIdx:0},
-      /* 1  */ {player:'Landlord / PM',               left:'60%', bottom:'69%', label:'🏢 LANDLORD / PROJECT MGR',           stageIdx:1},
-      /* 2  */ {player:'General Contractor',          left:'43%', bottom:'69%', label:'🔨 GENERAL CONTRACTOR',               stageIdx:2},
+      /* 0  */ {player:'Leasing Agent',               left:'41%', bottom:'25%', label:'📝 LEASING AGENT',                    stageIdx:0},
+      /* 1  */ {player:'Landlord / PM',               left:'65%', bottom:'81.5%', label:'🏢 LANDLORD / PROJECT MGR',           stageIdx:1},
+      /* 2  */ {player:'General Contractor',          left:'47.7%', bottom:'73.2%', label:'🔨 GENERAL CONTRACTOR',               stageIdx:2},
       /* 3  STEAL — Plan Examiner rejects → back to Architect */
-               {player:'Permit Office (Plan Examiner)',left:'8%',  bottom:'35%', label:'🏛️ PERMIT OFFICE — PLAN EXAMINER',  stageIdx:5,
+               {player:'Permit Office (Plan Examiner)',left:'38.5%', bottom:'60%', label:'🏛️ PERMIT OFFICE — PLAN EXAMINER',  stageIdx:5,
                 steal:true, stealBadge:'🚨 PLANS REJECTED — RETURNED TO ARCHITECT', stealLabel:'📋 PLANS REJECTED — ARCHITECT REVISING'},
-      /* 4  */ {player:'Architect',                   left:'82%', bottom:'17%', label:'📐 ARCHITECT — REVISING PLANS',       stageIdx:4},
+      /* 4  */ {player:'Architect',                   left:'75.5%', bottom:'47%', label:'📐 ARCHITECT — REVISING PLANS',       stageIdx:4},
       /* 5  Resubmission — approved */
-               {player:'Permit Office (Plan Examiner)',left:'8%',  bottom:'35%', label:'✅ PERMIT OFFICE — PLANS APPROVED',  stageIdx:5},
+               {player:'Permit Office (Plan Examiner)',left:'38.5%', bottom:'60%', label:'✅ PERMIT OFFICE — PLANS APPROVED',  stageIdx:5},
       /* 6  STEAL — Inspector fails → back to GC */
-               {player:'Inspector',                   left:'30%', bottom:'63%', label:'🔍 INSPECTOR',                        stageIdx:7,
+               {player:'Inspector',                   left:'37.5%', bottom:'47%', label:'🔍 INSPECTOR',                        stageIdx:7,
                 steal:true, stealBadge:'🚨 NOT MATCHING DRAWINGS — MUST REINSPECT', stealLabel:'⚠️ GC BUILD NOT MATCHING DRAWINGS. MUST REINSPECT.'},
-      /* 7  */ {player:'General Contractor',          left:'43%', bottom:'69%', label:'🔨 GC — CORRECTING VIOLATIONS',       stageIdx:6},
+      /* 7  */ {player:'General Contractor',          left:'47.7%', bottom:'73.2%', label:'🔨 GC — CORRECTING VIOLATIONS',       stageIdx:6},
       /* 8  Re-inspection passes */
-               {player:'Inspector',                   left:'30%', bottom:'63%', label:'✅ INSPECTOR — RE-INSPECTION PASSED',  stageIdx:7},
+               {player:'Inspector',                   left:'37.5%', bottom:'47%', label:'✅ INSPECTOR — RE-INSPECTION PASSED',  stageIdx:7},
       /* 9  Punch List / C of O flash at GC */
-               {player:'General Contractor',          left:'43%', bottom:'69%', label:'🏗️ GC — PUNCH LIST & C OF O COMPLETE', stageIdx:8, coAchieved:true},
+               {player:'General Contractor',          left:'47.7%', bottom:'73.2%', label:'🏗️ GC — PUNCH LIST & C OF O COMPLETE', stageIdx:8, coAchieved:true},
       /* 10 Landlord/PM shoots for RCD */
-               {player:'Landlord / PM',               left:'60%', bottom:'69%', label:'🏆 LANDLORD (PROJECT MANAGER) — SHOOTS!', stageIdx:10, swish:true}
+               {player:'Landlord / PM',               left:'65%', bottom:'81.5%', label:'🏆 LANDLORD (PROJECT MANAGER) — SHOOTS!', stageIdx:10, swish:true}
     ];
     var _apTimer=null, _apRunning=false, _apIdx=0;
 
@@ -3006,21 +3057,21 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       for(var i=0;i<items.length;i++){
         var el=items[i];
         if(i===stageIdx){
-          el.style.background='#00c8e8';
+          el.style.background='#c5e8f5';
           el.style.borderColor='#00c8e8';
-          el.style.color='#ffffff';
+          el.style.color='#0a1628';
           el.style.transform='scale(1.08)';
           el.style.boxShadow='0 0 14px rgba(0,200,232,.6)';
         }else if(i<stageIdx){
-          el.style.background='#00c8e8';
+          el.style.background='#c5e8f5';
           el.style.borderColor='#00c8e8';
-          el.style.color='#ffffff';
+          el.style.color='#0a1628';
           el.style.transform='scale(1)';
           el.style.boxShadow='none';
         }else{
-          el.style.background='rgba(0,200,232,.12)';
-          el.style.borderColor='rgba(0,200,232,.25)';
-          el.style.color='rgba(255,255,255,.5)';
+          el.style.background='#c5e8f5';
+          el.style.borderColor='rgba(0,200,232,.35)';
+          el.style.color='rgba(10,22,40,.5)';
           el.style.transform='scale(1)';
           el.style.boxShadow='none';
         }
@@ -3031,11 +3082,15 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     function csDoBasketShot(ball, onDone){
       ball.style.transition='none';
       ball.style.animation='none';
+      var myShot=ball._csShot=(ball._csShot||0)+1; /* a newer shot or a restart cancels this one */
 
-      /* Shot path: Landlord/PM → LEFT-side hoop (half-court looping shot) */
-      var sx=60, sy=69;   /* start  left%, bottom% — Landlord/PM          */
-      var tx=15, ty=78;   /* target left%, bottom% — LEFT hoop rim (matches demo) */
-      var archH=30;        /* big dramatic arch */
+      /* Shot path: Landlord/PM → the arena's LEFT rim. The ball's centre is aimed at the rim centre, so it goes in at any screen size (Victor 2026-12-08) */
+      var wrap=ball.parentNode;
+      var halfBall=(wrap&&wrap.offsetHeight)?(ball.offsetHeight/2)/wrap.offsetHeight*100:1.5;
+      var sx=65, sy=81.5; /* start  left%, bottom% — Landlord/PM          */
+      var RIM_X=24.75, RIM_Y=62.3; /* rim centre, left% / bottom% of the court */
+      var tx=RIM_X, ty=RIM_Y-halfBall; /* target: ball centre on the rim  */
+      var archH=20;        /* high arch that stays inside the court */
       var duration=2500;   /* longer total so slow-start is dramatic        */
       var startTs=null;
 
@@ -3077,6 +3132,13 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       }
 
       function frame(ts){
+        if(ball._csShot!==myShot){ /* cancelled: clear the trail and the hoop */
+          for(var q=0;q<pArr.length;q++){var pe=pArr[q].el;pe.parentNode&&pe.parentNode.removeChild(pe);}
+          pArr.length=0;
+          if(hoop){hoop.style.display='none';hoop.style.animation='none';}
+          if(net) {net.style.display='none';net.style.animation='none';}
+          return;
+        }
         if(!startTs)startTs=ts;
         var raw=Math.min((ts-startTs)/duration,1);
 
@@ -3111,13 +3173,28 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           requestAnimationFrame(frame);
         }else{
           tickParticles();
-          /* Snap ball exactly onto hoop center */
+          /* Snap ball exactly onto the rim centre */
           ball.style.left=tx+'%';
           ball.style.bottom=ty+'%';
           ball.style.transform='translate(-50%,0)';
-          /* Ball landed — hoop flash + net drop */
+          /* Ball goes in — hoop flash + net swish */
           if(hoop){hoop.style.animation='csHoopPulse .6s ease-out 1 forwards';}
           if(net) {net.style.animation='csHoopNet .7s ease-out 1 forwards';}
+          /* ...and drops down through the net, out of sight under the rim */
+          (function(){
+            var d0=null,DROP=480,fall=4.5;
+            function drop(ts){
+              if(ball._csShot!==myShot)return;
+              if(!d0)d0=ts;
+              var k=Math.min((ts-d0)/DROP,1);
+              ball.style.bottom=(ty-fall*k*k)+'%';
+              ball.style.transform='translate(-50%,0) scale('+(1-0.22*k)+')';
+              ball.style.opacity=(k<0.45?1:Math.max(0,1-(k-0.45)/0.55)).toFixed(2);
+              if(k<1)requestAnimationFrame(drop);
+              else ball.style.transition='left 1.6s cubic-bezier(.25,.1,.25,1),bottom 1.6s cubic-bezier(.25,.1,.25,1)';
+            }
+            requestAnimationFrame(drop);
+          })();
           /* drain remaining particles */
           var drain=setInterval(function(){
             tickParticles();
@@ -3127,7 +3204,6 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
             if(hoop){hoop.style.display='none';hoop.style.animation='none';}
             if(net) {net.style.display='none';net.style.animation='none';}
           },900);
-          ball.style.transition='left 1.6s cubic-bezier(.25,.1,.25,1),bottom 1.6s cubic-bezier(.25,.1,.25,1)';
           if(onDone)onDone();
         }
       }
@@ -3243,10 +3319,15 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
               _apTimer=setTimeout(function(){
                 if(!_apRunning)return;
                 _apIdx=0;
+                ball._csShot=(ball._csShot||0)+1; /* end the drop if it is still running */
+                ball.style.transition='none';
                 ball.style.animation='csBounce .72s ease-in-out infinite';
                 ball.style.filter='drop-shadow(0 0 16px rgba(0,200,232,.9))';
                 ball.style.left=AUTO_PASSES[0].left;
                 ball.style.bottom=AUTO_PASSES[0].bottom;
+                void ball.offsetWidth;
+                ball.style.transition='left 1.6s cubic-bezier(.25,.1,.25,1),bottom 1.6s cubic-bezier(.25,.1,.25,1)';
+                ball.style.opacity='1';
                 if(lbl){lbl.style.opacity='0';}
                 _apTimer=setTimeout(csAutoPassStep,1800);
               },3000);
@@ -3266,7 +3347,10 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       var ball=document.getElementById('csBall');
       var lbl=document.getElementById('csPlayerLabel');
       if(ball){
+        ball._csShot=(ball._csShot||0)+1; /* cancel any shot left over from before */
+        ball.style.transition='left 1.6s cubic-bezier(.25,.1,.25,1),bottom 1.6s cubic-bezier(.25,.1,.25,1)';
         ball.style.display='block';
+        ball.style.opacity='1';
         ball.style.left=AUTO_PASSES[0].left;
         ball.style.bottom=AUTO_PASSES[0].bottom;
         ball.style.filter='drop-shadow(0 0 16px rgba(0,200,232,.9))';
@@ -3907,13 +3991,554 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
 </section>
 
-<!-- ── SECTION DIVIDER (right → left) ───────────────────────── -->
-<div style="width:100%;background:#f5fbff;padding:8px 0;">
-  <div style="height:2px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(0,200,232,0.35) 50%,var(--cyan) 100%);border-radius:2px;"></div>
+<!-- Skyrise Pro: Rent Commencement cost estimator (drop-in block, 2026-12-07)
+     Replaces the homepage section <section id="roi"> ("WHAT IS A SLIPPED TI BUILD COSTING YOUR PROJECT?").
+     Self-contained: every style is scoped under #sprc, every id is prefixed sprc-, the script only touches this block.
+     Fonts: uses the site's Orbitron + Inter (already loaded on skyrisepro.ai). -->
+<section id="sprc" aria-label="Rent Commencement cost estimator">
+<style>
+#sprc{
+  
+  --bg-deep:#f4f8fc; --bg-panel:#ffffff; --bg-sunken:#eef3f9; --bg-sunken-2:#e4ecf5;
+  --border:#d8e2ee; --border-soft:#e6edf5;
+  --text:#0c2245; --text-dim:#4a5d78; --text-faint:#8496ac;
+  
+  --accent:#00c8e8; --accent-soft:rgba(0,200,232,.12); --accent-dim:rgba(0,200,232,.5);
+  --accent-ink:#00c8e8; --accent-on:#04121e; --bar-a:rgba(0,200,232,.5); --bar-b:#00c8e8;
+  --good:#0ea371; --good-soft:rgba(14,163,113,.12);
+  --radius:8px; --radius-lg:14px;
+  --font-display:"Orbitron","Bahnschrift","Segoe UI Semibold",sans-serif;
+  --font-body:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,Menlo,monospace;
+  --shadow:0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20);
+}
+#sprc,#sprc *{box-sizing:border-box;}
+#sprc{margin:0;padding:0;}
+#sprc{
+  background:
+    radial-gradient(1100px 620px at 82% -8%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(0,200,232,.05), transparent 55%),
+    linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb);
+  color:var(--text); font-family:var(--font-body); line-height:1.5;
+  -webkit-font-smoothing:antialiased; 
+  transition:background .4s ease;
+}
+#sprc ::selection{background:var(--accent-soft);}
+#sprc .wrap{max-width:1180px;margin:0 auto;padding:34px 28px 72px;}
+#sprc .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:16px;flex-wrap:wrap;}
+#sprc .brand{display:flex;align-items:center;gap:0;}
+#sprc .brand img{height:54px;width:auto;display:block;}
+#sprc .hh-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.22em;background:url(data:image/png;base64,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) center/contain no-repeat;margin-right:.18em;}
+#sprc .topbar .kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint);}
+#sprc .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;display:flex;align-items:center;gap:10px;}
+#sprc .eyebrow::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+#sprc h1{font-family:var(--font-display);font-size:clamp(29px,4.3vw,46px);font-weight:700;margin:14px 0 12px;letter-spacing:-.01em;text-wrap:balance;max-width:18ch;}
+#sprc h1 em{color:var(--accent-ink);font-style:normal;}
+#sprc h1#sprc-hook{font-family:"Orbitron",var(--font-display);font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:1px;text-transform:uppercase;line-height:1.2;max-width:none;color:var(--text);}
+#sprc h1#sprc-hook span{color:var(--accent-ink);}
+#sprc .lede{color:var(--text-dim);max-width:64ch;font-size:16px;margin:0 0 6px;}
+#sprc .disclaimer{color:var(--text-faint);font-size:12.5px;max-width:64ch;margin:0 0 34px;}
+#sprc .roles{display:flex;gap:8px;margin:26px 0 38px;flex-wrap:wrap;}
+#sprc .role-btn{
+  font-family:var(--font-body);font-size:13.5px;font-weight:600;
+  padding:11px 17px;border-radius:var(--radius);
+  border:1px solid var(--border);background:var(--bg-panel);color:var(--text-dim);
+  cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:150px;
+}
+#sprc .role-btn span.who{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);letter-spacing:.02em;}
+#sprc .role-btn:hover{border-color:var(--accent-dim);color:var(--text);}
+#sprc .role-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--text);}
+#sprc .role-btn.active span.who{color:var(--accent-ink);}
+#sprc .role-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#sprc .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start;}
+@media (max-width:900px){#sprc .grid{grid-template-columns:1fr;}}
+#sprc .card{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:26px;}
+#sprc .card + .card{margin-top:22px;}
+#sprc .card h2{font-family:var(--font-display);font-size:15px;margin:0 0 22px;letter-spacing:.01em;color:var(--text);}
+#sprc .card h2 .sub{display:block;font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--text-faint);margin-top:3px;letter-spacing:0;}
+#sprc .field{margin-bottom:24px;}
+#sprc .field:last-child{margin-bottom:0;}
+#sprc .field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px;}
+#sprc .field-label{font-size:13.5px;color:var(--text);font-weight:600;}
+#sprc .field-value{font-family:var(--font-mono);font-size:14px;color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+#sprc .field-hint{font-size:11.5px;color:var(--text-faint);margin-top:6px;}
+#sprc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--bg-sunken-2);border-radius:3px;outline:none;margin:0;}
+#sprc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:4px;background:var(--accent);border:2px solid var(--bg-deep);cursor:pointer;box-shadow:0 0 0 1px var(--accent-dim),0 2px 8px rgba(0,0,0,.5);transition:transform .1s;}
+#sprc input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12);}
+#sprc input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:4px;background:var(--accent);border:2px solid var(--bg-deep);cursor:pointer;}
+#sprc input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+#sprc .headline-figure{margin-bottom:22px;}
+#sprc .hf-label{font-size:12.5px;color:var(--text-dim);margin-bottom:6px;}
+#sprc .hf-number{font-family:var(--font-display);font-weight:700;font-size:clamp(38px,5vw,54px);color:var(--accent-ink);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em;}
+#sprc .hf-number small{font-family:var(--font-body);font-size:16px;font-weight:500;color:var(--text-dim);margin-left:6px;}
+#sprc .hf-sub{font-size:13.5px;color:var(--text-dim);margin-top:8px;}
+#sprc .hf-sub b{color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums;}
+#sprc .context-strip{display:block;background:var(--bg-sunken);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:24px;font-size:13px;color:var(--text-dim);}
+#sprc .context-strip b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;}
+#sprc .bars{display:flex;flex-direction:column;gap:16px;}
+#sprc .bar-row{display:grid;grid-template-columns:170px 1fr 96px;align-items:center;gap:12px;}
+#sprc .bar-row .bar-label{font-size:12.5px;color:var(--text-dim);}
+#sprc .bar-track{height:9px;background:var(--bg-sunken-2);border-radius:5px;overflow:hidden;}
+#sprc .bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--bar-a),var(--bar-b));transition:width .25s ease;}
+#sprc .bar-row .bar-val{font-family:var(--font-mono);font-size:12.5px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums;}
+@media (max-width:520px){#sprc .bar-row{grid-template-columns:1fr 84px;}
+#sprc .bar-row .bar-track{grid-column:1 / -1;order:3;}}
+#sprc .chart-wrap{margin-top:6px;}
+#sprc .chart-legend{display:flex;gap:18px;margin-bottom:14px;flex-wrap:wrap;}
+#sprc .chart-legend span{font-size:12px;color:var(--text-dim);display:flex;align-items:center;gap:6px;}
+#sprc .chart-legend .dot{width:8px;height:8px;border-radius:2px;display:inline-block;background:var(--accent);}
+#sprc svg.chart{width:100%;height:auto;overflow:visible;}
+#sprc .axis-label{font-family:var(--font-mono);font-size:10px;fill:var(--text-faint);}
+#sprc .end-label{font-family:var(--font-mono);font-size:11px;fill:var(--accent-ink);font-weight:600;}
+#sprc .cta{margin-top:24px;background:linear-gradient(120deg,var(--bg-panel),var(--bg-sunken));border:1px solid var(--accent-dim);border-radius:var(--radius-lg);padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+#sprc .cta .cta-copy{max-width:52ch;}
+#sprc .cta .cta-copy h3{font-family:var(--font-display);font-size:19px;margin:0 0 6px;color:var(--text);}
+#sprc .cta .cta-copy p{margin:0;font-size:13.5px;color:var(--text-dim);}
+#sprc .cta a.btn{font-family:var(--font-body);font-weight:700;font-size:14px;text-decoration:none;background:var(--accent);color:var(--accent-on);padding:13px 22px;border-radius:var(--radius);white-space:nowrap;transition:transform .12s,box-shadow .12s;box-shadow:0 6px 20px -8px var(--accent-dim);}
+#sprc .cta a.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px var(--accent-dim);}
+#sprc footer{margin-top:34px;color:var(--text-faint);font-size:11.5px;max-width:72ch;}
+#sprc .brandline{font-family:var(--font-mono);letter-spacing:.22em;font-size:11px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px;}
+#sprc .brandline b{color:var(--accent-ink);font-weight:600;}
+@media (prefers-reduced-motion:reduce){#sprc,#sprc *{transition:none !important;}}
+/* ---- embed shell: isolate from site styles, match site section width (1100px) ---- */
+#sprc{display:block;position:relative;text-align:left;text-transform:none;letter-spacing:normal;font-size:16px;overflow:hidden;}
+#sprc *{text-transform:none;}
+#sprc h1#sprc-hook{text-transform:uppercase;}
+#sprc h1,#sprc h2,#sprc h3,#sprc p{padding:0;}
+#sprc button{text-transform:none;letter-spacing:normal;line-height:1.3;}
+#sprc footer{background:none;border:0;padding:0;}
+#sprc .wrap{max-width:1100px;padding:60px 60px 70px;}
+#sprc .eyebrow{justify-content:center;}
+#sprc h1#sprc-hook{text-align:center;margin-left:auto;margin-right:auto;}
+#sprc .lede,#sprc .disclaimer{text-align:center;margin-left:auto;margin-right:auto;}
+#sprc .roles{justify-content:center;}
+#sprc .card h2{font-family:"Inter",var(--font-body);font-size:16px;font-weight:700;}
+#sprc .hf-number{font-family:"Inter",var(--font-body);font-weight:800;}
+#sprc .cta .cta-copy h3{font-family:"Inter",var(--font-body);font-weight:800;}
+/* ---- phones ---- */
+@media (max-width:700px){
+  #sprc .wrap{padding:40px 18px 48px;}
+  #sprc h1#sprc-hook{font-size:22px;letter-spacing:.5px;}
+  #sprc .lede{font-size:15px;}
+  #sprc .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 26px;}
+  #sprc .role-btn{min-width:0;width:100%;padding:10px 12px;font-size:13px;}
+  #sprc .grid{grid-template-columns:1fr;gap:16px;}
+  #sprc .card{padding:18px 16px;}
+  #sprc .card + .card{margin-top:16px;}
+  #sprc .field-label{font-size:14px;}
+  #sprc .field-value{font-size:14px;}
+  #sprc .field-hint{font-size:12.5px;}
+  #sprc .hf-number{font-size:40px;}
+  #sprc .hf-sub,#sprc .context-strip{font-size:14px;}
+  #sprc .bar-row{grid-template-columns:1fr 92px;}
+  #sprc .bar-row .bar-track{grid-column:1 / -1;order:3;}
+  #sprc .bar-row .bar-label,#sprc .bar-row .bar-val{font-size:13px;}
+  #sprc .cta{flex-direction:column;align-items:stretch;padding:20px 18px;}
+  #sprc .cta a.btn{text-align:center;white-space:normal;}
+  #sprc input[type=range]{height:6px;}
+  #sprc input[type=range]::-webkit-slider-thumb{width:24px;height:24px;}
+  #sprc input[type=range]::-moz-range-thumb{width:22px;height:22px;}
+}
+
+#sprc[data-role="dev"] #sprc-controls{--text:#0c2245;--text-dim:#3f526d;--text-faint:#5f718b;--bg-sunken-2:#c5cfdb;--bg-deep:#0c2245;--accent:#00c8e8;--accent-ink:#007f99;--accent-dim:rgba(0,200,232,.6);background:#e4e9f0;border-color:#d3dbe5;color:#0c2245;}
+/* Headline: the PROTECT line is navy on every role, a second color apart from the COSTING line (Victor 2026-12-07) */
+#sprc h1#sprc-hook span span{color:#0c2245;}
+/* Headline: the PROTECT line stays on one line, centered under the first; the headline scales down just enough to fit (Victor 2026-12-07) */
+@media (min-width:701px){
+  #sprc .wrap{container-type:inline-size;}
+  #sprc h1#sprc-hook{font-size:min(40px,3.95cqi);}
+  #sprc h1#sprc-hook span span{white-space:nowrap;}
+}
+/* Landlord view: navy slider knobs, numbers and graph shading (Victor 2026-12-07) */
+#sprc[data-role="ll"] input[type=range]::-webkit-slider-thumb{background:#0c2245;box-shadow:0 0 0 1px rgba(12,34,69,.5),0 2px 8px rgba(12,34,69,.35);}
+#sprc[data-role="ll"] input[type=range]::-moz-range-thumb{background:#0c2245;}
+#sprc[data-role="ll"] .field-value,#sprc[data-role="ll"] .hf-number,#sprc[data-role="ll"] .hf-sub b{color:#0c2245;}
+#sprc[data-role="ll"] .end-label{fill:#0c2245;}
+/* Landlord graph shading: light sky blue like the selected Landlord button (Victor 2026-12-07) */
+#sprc[data-role="ll"] #sprc-grad-top,#sprc[data-role="ll"] #sprc-grad-bot{stop-color:#00c8e8;}
+#sprc[data-role="ll"] #sprc-grad-top{stop-opacity:.18;}
+#sprc[data-role="ll"] #sprc-grad-bot{stop-opacity:.06;}
+/* Footer sits in the left column, centered under the sliders, beside the chart (Victor 2026-12-07); phones keep it at the bottom */
+#sprc footer{text-align:center;margin-left:auto;margin-right:auto;}
+@media (min-width:901px){
+  #sprc .grid{grid-template-rows:auto 1fr;}
+  #sprc .grid > #sprc-controls{grid-column:1;grid-row:1;}
+  #sprc .grid > div:nth-child(2){grid-column:2;grid-row:1 / span 2;}
+  #sprc .grid > footer{grid-column:1;grid-row:2;align-self:start;margin-top:12px;}
+}
+</style>
+<div class="wrap">
+
+  <div class="eyebrow" id="sprc-eyebrow">🏢 For the Landlord / Developer</div>
+  <h1 id="sprc-hook">WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR PROJECT?<br><span>PROTECT YOUR RENT COMMENCEMENT?</span></span></h1>
+  <p class="lede" id="sprc-lede">Your build-out, your numbers. This is the rent and carrying cost a delay actually takes off the table.</p>
+  <p class="disclaimer">Illustrative estimate only, built from the assumptions shown next to each slider. Actual numbers vary by project, team, and how the work is run. No pricing here — that's a conversation for the walkthrough.</p>
+
+  <div class="roles" role="group" aria-label="Choose your role">
+    <button class="role-btn active" data-role="ll">🏢 Landlord<span class="who">You own the building</span></button>
+    <button class="role-btn" data-role="dev">🏗️ Developer<span class="who">You build to lease or sell</span></button>
+    <button class="role-btn" data-role="ae">📐 Architect / Engineer<span class="who">You design &amp; certify it</span></button>
+    <button class="role-btn" data-role="gc"><span class="hh-icon" aria-hidden="true"></span>General Contractor<span class="who">You run the build</span></button>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="sprc-controls">
+      <h2 id="sprc-controls-title">Your operation<span class="sub">Move any slider — everything on the right recalculates instantly.</span></h2>
+      <div id="sprc-fields"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>What it's costing you<span class="sub">Based on the sliders on the left.</span></h2>
+        <div class="headline-figure">
+          <div class="hf-label" id="sprc-hf-label">Cost of the dropped ball</div>
+          <div class="hf-number"><span id="sprc-out-headline">$0</span><small id="sprc-out-unit">/ month</small></div>
+          <div class="hf-sub" id="sprc-out-sub"></div>
+        </div>
+        <div class="context-strip" id="sprc-context-strip" style="display:none"></div>
+        <div class="bars" id="sprc-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="sprc-chart-title">12-month cost of doing nothing<span class="sub" id="sprc-chart-sub">Cumulative — every month it keeps adding up.</span></h2>
+        <div class="chart-legend"><span><i class="dot"></i><span id="sprc-chart-legend-text">Cumulative cost</span></span></div>
+        <div class="chart-wrap">
+          <svg class="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Cumulative cost chart">
+            <path id="sprc-area-fill" d="" stroke="none"/>
+            <path id="sprc-area-line" d="" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle id="sprc-end-dot" cx="0" cy="0" r="4" stroke="var(--bg-panel)" stroke-width="2" style="display:none"/>
+            <text id="sprc-end-text" class="end-label" x="0" y="0" style="display:none"></text>
+            <text id="sprc-x0" class="axis-label" x="8" y="236">0</text>
+            <text id="sprc-xmid" class="axis-label" x="320" y="236" text-anchor="middle"></text>
+            <text id="sprc-xend" class="axis-label" x="632" y="236" text-anchor="end"></text>
+            <defs><linearGradient id="sprc-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="sprc-grad-top" offset="0%" stop-opacity="0.30"/>
+              <stop id="sprc-grad-bot" offset="100%" stop-opacity="0"/>
+            </linearGradient></defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cta">
+        <div class="cta-copy">
+          <h3 id="sprc-cta-h">Catch the ball before it costs you this.</h3>
+          <p>Skyrise Pro is the AI that flags the slip, chases the answer, and keeps every stakeholder on the same page — automatically. See it on a real build-out.</p>
+        </div>
+        <a class="btn" href="https://skyrisepro.ai" target="_blank" rel="noopener" onclick="if(typeof openModal==='function'){event.preventDefault();openModal('booking');}">Book a 15-minute TI strategy call</a>
+      </div>
+    </div>
+    <footer>
+      <div class="brandline">Every TI build, documented from LOI to <b>Certificate of Occupancy.</b></div>
+      Every number above is generated live from the sliders — nothing here is a fixed claim or a real client figure. For a plan built around your actual numbers, that's what the walkthrough is for.
+    </footer>
+  </div>
 </div>
 
+<script>
+
+(function(){
+  var root=document.getElementById('sprc'); if(!root) return;
+  var money = function(n, dec){ return '$' + Math.round(n).toLocaleString('en-US', {minimumFractionDigits: dec||0, maximumFractionDigits: dec||0}); };
+  var moneyK = function(n){ return n >= 1000 ? '$' + (n/1000).toFixed(n>=10000?0:1) + 'k' : '$' + Math.round(n); };
+
+  // Per-role theme. Updated 2026-12-07 (Victor): every role uses the same white/light theme;
+  // each stakeholder keeps its own accent: LL cyan, Developer navy + cyan, Architect/Engineer yellow + red, GC orange.
+  var THEMES = {
+    ll: { light:true, accent:'#00c8e8', accentSoft:'rgba(0,200,232,.12)', accentDim:'rgba(0,200,232,.5)', accentInk:'#00c8e8', accentOn:'#04121e', barA:'rgba(0,200,232,.5)', barB:'#00c8e8',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(0,200,232,.10), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+    dev: { light:true, accent:'#0c2245', accentSoft:'rgba(12,34,69,.08)', accentDim:'rgba(12,34,69,.5)', accentInk:'#0099b8', accentOn:'#ffffff', barA:'rgba(0,200,232,.55)', barB:'#0c2245',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(0,200,232,.09), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+    ae: { light:true, accent:'#f5b400', accentSoft:'rgba(245,180,0,.14)', accentDim:'rgba(245,180,0,.6)', accentInk:'#d62828', accentOn:'#0c2245', barA:'#f5b400', barB:'#d62828',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(245,180,0,.12), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+    gc: { light:true, accent:'#f7841f', accentSoft:'rgba(247,132,31,.12)', accentDim:'rgba(247,132,31,.5)', accentInk:'#d9620a', accentOn:'#0c2245', barA:'rgba(247,132,31,.5)', barB:'#f7841f',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(247,132,31,.10), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+  };
+  var LOGO_LIGHT='', LOGO_DARK='';
+
+  var ROLES = {
+    gc: {
+      eyebrow:'<span class="hh-icon" aria-hidden="true"></span> For the General Contractor',
+      hook:'What\'s the <em>dropped ball</em> costing you on every job?',
+      lede:'Move the sliders to how you actually run jobs. The number updates live — this is your own math, not a sales claim.',
+      hfLabel:'Cost of the dropped ball',
+      unit:'/ month',
+      fields:[
+        {id:'jobs', label:'Active jobs running at once', min:1, max:25, step:1, value:8, fmt:function(v){return v+(v==1?' job':' jobs');}},
+        {id:'hours', label:'Hours/week per job chasing status &amp; follow-ups', min:0.5, max:8, step:0.5, value:3, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'Chasing subs for status, re-sending the same update, hunting a signature.'},
+        {id:'rate', label:'Loaded value of that time (PM / office)', min:35, max:150, step:5, value:65, fmt:function(v){return '$'+v+'/hr';}},
+        {id:'drops', label:'Dropped balls a month that turn into rework or delay', min:0, max:20, step:1, value:4, fmt:function(v){return v+'/mo';}, hint:'A missed RFI, a late change order, a slip nobody flagged in time.'},
+        {id:'avg', label:'Average cost when one actually lands', min:250, max:12000, step:250, value:1800, fmt:function(v){return money(v);}}
+      ],
+      compute:function(v){
+        var admin = v.jobs * v.hours * 4.33 * v.rate;
+        var drop  = v.drops * v.avg;
+        var total = admin + drop;
+        return {
+          headline: total, unit:'/ month',
+          sub:'Roughly <b>'+money(total*12)+'</b> a year across your current jobs.',
+          context:'',
+          bars:[
+            {label:'Admin &amp; chasing time', value:admin},
+            {label:'Rework &amp; delay from drops', value:drop}
+          ],
+          chart:{ title:'12-month cost of doing nothing', sub:'Cumulative — every month it keeps adding up.', legend:'Cumulative cost', xlabel:'months', xmax:12,
+                  points:(function(){var p=[];for(var m=0;m<=12;m++)p.push(m*total);return p;})() },
+          ctaH:'Catch the ball before it costs you '+money(total)+'/mo.'
+        };
+      }
+    },
+    ae: {
+      eyebrow:'📐 For the Architect / Engineer',
+      hook:'Every unanswered <em>RFI</em> is a design hour you\'ll never bill.',
+      lede:'Set it to how your studio actually runs. The number is billable time and rework you\'re absorbing — your own math.',
+      hfLabel:'Billable value you\'re absorbing',
+      unit:'/ month',
+      fields:[
+        {id:'rfis', label:'Open RFIs / submittals per project', min:5, max:120, step:1, value:30, fmt:function(v){return v+'';}},
+        {id:'turn', label:'Average days to get an answer back', min:1, max:30, step:1, value:9, fmt:function(v){return v+(v==1?' day':' days');}, hint:'Days a decision sits unanswered while your team waits.'},
+        {id:'chase', label:'Billable hrs/week chasing answers &amp; re-issuing markups', min:1, max:20, step:0.5, value:6, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'At 30 open items and 9-day answers. More items or slower answers scale the chasing up; fewer or faster scale it down.'},
+        {id:'rate', label:'Your billable rate', min:85, max:300, step:5, value:165, fmt:function(v){return '$'+v+'/hr';}},
+        {id:'rework', label:'Rework hours/month from a late or missed coordination item', min:0, max:40, step:1, value:8, fmt:function(v){return v+' hrs';}}
+      ],
+      compute:function(v){
+        // 2026-12-07: chasing scales with open items x days to answer (page defaults 30 items / 9 days = the hrs you set)
+        var load = (v.rfis * v.turn) / (30 * 9);
+        var chase = v.chase * 4.33 * v.rate * load;
+        var rework = v.rework * v.rate;
+        var total = chase + rework;
+        var waitingDays = Math.round(v.rfis * v.turn / 8); // rough "design-days waiting" context
+        return {
+          headline: total, unit:'/ month',
+          sub:'About <b>'+money(total*12)+'</b> a year in time you can\'t bill back.',
+          context:'At <b>'+v.rfis+'</b> RFIs averaging <b>'+v.turn+' days</b>, that\'s ~<b>'+waitingDays+' design-days</b> a project spent waiting on answers.',
+          bars:[
+            {label:'Hours chasing answers ('+v.rfis+' open, '+v.turn+'-day answers)', value:chase},
+            {label:'Rework from late coordination', value:rework}
+          ],
+          chart:{ title:'12-month billable value absorbed', sub:'Cumulative — the hours you never get back.', legend:'Cumulative absorbed', xlabel:'months', xmax:12,
+                  points:(function(){var p=[];for(var m=0;m<=12;m++)p.push(m*total);return p;})() },
+          ctaH:'Bill the hours. Stop chasing the answers.'
+        };
+      }
+    },
+    ll: {
+      eyebrow:'🏢 For the Landlord',
+      hook:'Every day your build-out slips is <em>rent</em> you\'ll never get back.',
+      lede:'Your build-out, your numbers. This is the rent and carrying cost a delay actually takes off the table.',
+      hfLabel:'What this slip is costing you',
+      unit:'total',
+      fields:[
+        {id:'sf', label:'Rentable square feet (this build-out)', min:1000, max:150000, step:500, value:31100, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
+        {id:'psf', label:'Rent ($/sq ft / year)', min:10, max:90, step:1, value:34, fmt:function(v){return '$'+v+'/sf';}},
+        {id:'delay', label:'Days the build-out is running behind', min:0, max:120, step:1, value:30, fmt:function(v){return v+(v==1?' day':' days');}},
+        {id:'carry', label:'Carrying cost per day (debt service, taxes, insurance)', min:0, max:5000, step:50, value:650, fmt:function(v){return money(v)+'/day';}}
+      ],
+      compute:function(v){
+        var dailyRent = v.sf * v.psf / 365;
+        var lostRent = dailyRent * v.delay;
+        var carryCost = v.carry * v.delay;
+        var total = lostRent + carryCost;
+        var perWeek = (dailyRent + v.carry) * 7;
+        return {
+          headline: total, unit:'total',
+          sub:'And about <b>'+money(perWeek)+'</b> more for every additional week it slips.',
+          context:'That\'s <b>'+money(dailyRent+v.carry)+'</b> off the table every single day the certificate of occupancy waits.',
+          bars:[
+            {label:'Rent you won\'t collect', value:lostRent},
+            {label:'Carrying cost while you wait', value:carryCost}
+          ],
+          chart:{ title:'What the slip costs as it grows', sub:'Cost climbs with every day the build-out runs behind.', legend:'Cost by days behind', xlabel:'days behind', xmax:Math.max(60, Math.ceil(v.delay*1.5/30)*30),
+                  points:(function(){var xmax=Math.max(60, Math.ceil(v.delay*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push((dailyRent+v.carry)*d);}return p;})() },
+          ctaH:'Protect the rent-commencement date.'
+        };
+      }
+    },
+    dev: {
+      eyebrow:'🏗️ For the Developer',
+      hook:'Every day past <em>rent commencement</em> is rent, interest and free rent you fund.',
+      lede:'Your building, your loan, your numbers. This is what a TI build that slips past rent commencement takes out of your pocket.',
+      hfLabel:'What this slip costs you',
+      unit:'total',
+      fields:[
+        {id:'sf', label:'Leasable square feet (this lease)', min:1000, max:300000, step:500, value:25000, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
+        {id:'psf', label:'Rent you\'re achieving ($/sq ft / year)', min:10, max:90, step:1, value:38, fmt:function(v){return '$'+v+'/sf';}},
+        {id:'slip', label:'Days the TI build slips past rent commencement', min:0, max:180, step:1, value:45, fmt:function(v){return v+(v==1?' day':' days');}},
+        {id:'bcost', label:'Build-out cost ($/sq ft)', min:90, max:300, step:5, value:120, fmt:function(v){return '$'+v+'/sf';}, hint:'Loan on the build-out: <b id="sprc-loan-amt"></b> (square feet × build-out cost).'},
+        {id:'irate', label:'Loan interest rate', min:3, max:14, step:0.25, value:8, fmt:function(v){return v.toFixed(2)+'%';}},
+        {id:'free', label:'Free-rent months conceded to the tenant for the delay', min:0, max:6, step:0.5, value:1, fmt:function(v){return v+(v==1?' month':' months');}, hint:'Rent abatement you give up to keep the tenant whole for the late delivery.'}
+      ],
+      compute:function(v){
+        // 2026-12-07 v2: developer view of a slip past rent commencement
+        var dailyRent = v.sf * v.psf / 365;                       // annual rent / 365
+        var lostRent  = Math.max(0, dailyRent * v.slip);          // rent that never starts during the slip
+        var loan      = v.sf * v.bcost;                            // build-out loan = square feet x build-out cost per sq ft (Victor 2026-12-07)
+        var loanEl = document.getElementById('sprc-loan-amt'); if (loanEl) loanEl.textContent = money(loan);
+        var dailyInt  = loan * (v.irate/100) / 365;               // simple daily interest on the loan
+        var interest  = Math.max(0, dailyInt * v.slip);           // extra interest carried during the slip
+        var freeRent  = Math.max(0, (v.sf * v.psf / 12) * v.free);// monthly rent x free months conceded
+        var total = lostRent + interest + freeRent;
+        var CAP = 0.065;                                          // page's illustrative 6.5% cap rate
+        var valueHit = (lostRent + freeRent) / CAP;               // if sold on trailing-12 NOI
+        var perDollar = v.sf / CAP;
+        return {
+          headline: total, unit:'total',
+          sub:'And about <b>'+money((dailyRent+dailyInt)*7)+'</b> more for every additional week it slips — rent plus loan interest.',
+          context:'Selling or refinancing on trailing-12 NOI? That lost and free rent ÷ a 6.5% cap ≈ <b>'+money(valueHit)+'</b> off the building\'s value. Every extra <b>$1/sf</b> of rent is worth about <b>'+money(perDollar)+'</b>.',
+          bars:[
+            {label:'Rent lost during the slip', value:lostRent},
+            {label:'Extra loan interest', value:interest},
+            {label:'Free rent conceded', value:freeRent}
+          ],
+          chart:{ title:'What the slip costs as it grows', sub:'Rent and interest climb every day; the free rent lands once the date is missed.', legend:'Cost by days slipped', xlabel:'days slipped', xmax:Math.max(90, Math.ceil(v.slip*1.5/30)*30),
+                  points:(function(){var xmax=Math.max(90, Math.ceil(v.slip*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push(d>0?(dailyRent+dailyInt)*d+freeRent:0);}return p;})() },
+          ctaH:'Hit rent commencement. Keep the rent.'
+        };
+      }
+    }
+  };
+
+  var fieldsEl = document.getElementById('sprc-fields');
+  var current = 'll';
+  var inputs = {};
+
+  function applyTheme(role){
+    var t=THEMES[role], s=root.style, k; root.setAttribute('data-role', role);
+    for(k in t.vars) s.setProperty(k, t.vars[k]);
+    s.setProperty('--accent', t.accent);
+    s.setProperty('--accent-soft', t.accentSoft);
+    s.setProperty('--accent-dim', t.accentDim);
+    s.setProperty('--accent-ink', t.accentInk); s.setProperty('--accent-on', t.accentOn);
+    s.setProperty('--bar-a', t.barA); s.setProperty('--bar-b', t.barB);
+    root.style.background = t.bg;
+    var logo=document.getElementById('sprc-brand-logo'); if(logo) logo.src = t.light ? LOGO_LIGHT : LOGO_DARK;
+    document.getElementById('sprc-area-line').setAttribute('stroke', t.accentInk);
+    document.getElementById('sprc-area-fill').setAttribute('fill', 'url(#sprc-grad)');
+    document.getElementById('sprc-grad-top').setAttribute('stop-color', t.accent);
+    document.getElementById('sprc-grad-bot').setAttribute('stop-color', t.accent);
+    document.getElementById('sprc-end-dot').setAttribute('fill', t.accentInk);
+  }
+
+  function buildFields(role){
+    var r = ROLES[role];
+    fieldsEl.innerHTML = '';
+    inputs = {};
+    r.fields.forEach(function(f){
+      var wrap = document.createElement('div'); wrap.className = 'field';
+      var top = document.createElement('div'); top.className = 'field-top';
+      var lab = document.createElement('span'); lab.className = 'field-label'; lab.innerHTML = f.label;
+      var val = document.createElement('span'); val.className = 'field-value'; val.id = 'sprc-v-'+f.id;
+      top.appendChild(lab); top.appendChild(val);
+      var inp = document.createElement('input');
+      inp.type = 'range'; inp.id = 'sprc-'+f.id; inp.min = f.min; inp.max = f.max; inp.step = f.step; inp.value = f.value;
+      wrap.appendChild(top); wrap.appendChild(inp);
+      if(f.hint){ var h = document.createElement('div'); h.className='field-hint'; h.innerHTML = f.hint; wrap.appendChild(h); }
+      fieldsEl.appendChild(wrap);
+      inputs[f.id] = inp;
+      inp.addEventListener('input', compute);
+    });
+  }
+
+  function readVals(role){
+    var v = {};
+    ROLES[role].fields.forEach(function(f){ v[f.id] = parseFloat(inputs[f.id].value); });
+    return v;
+  }
+
+  function compute(){
+    var r = ROLES[current];
+    var v = readVals(current);
+    // slider value labels
+    r.fields.forEach(function(f){ document.getElementById('sprc-v-'+f.id).textContent = f.fmt(v[f.id]); });
+    var res = r.compute(v);
+
+    document.getElementById('sprc-hf-label').textContent = r.hfLabel;
+    document.getElementById('sprc-out-headline').textContent = money(res.headline);
+    document.getElementById('sprc-out-unit').textContent = res.unit;
+    document.getElementById('sprc-out-sub').innerHTML = res.sub;
+    document.getElementById('sprc-cta-h').textContent = res.ctaH;
+
+    var cs = document.getElementById('sprc-context-strip');
+    if(res.context){ cs.style.display=''; cs.innerHTML = res.context; } else { cs.style.display='none'; }
+
+    // bars
+    var barsEl = document.getElementById('sprc-bars');
+    var maxCat = Math.max.apply(null, res.bars.map(function(b){return b.value;}).concat([1]));
+    barsEl.innerHTML = '';
+    res.bars.forEach(function(b){
+      var row = document.createElement('div'); row.className='bar-row';
+      row.innerHTML = '<span class="bar-label">'+b.label+'</span>'+
+        '<div class="bar-track"><div class="bar-fill" style="width:'+(b.value/maxCat*100)+'%"></div></div>'+
+        '<span class="bar-val">'+money(b.value)+'</span>';
+      barsEl.appendChild(row);
+    });
+
+    // chart labels
+    document.getElementById('sprc-chart-title').firstChild.textContent = res.chart.title;
+    document.getElementById('sprc-chart-sub').textContent = res.chart.sub;
+    document.getElementById('sprc-chart-legend-text').textContent = res.chart.legend;
+    drawChart(res.chart);
+  }
+
+  function drawChart(ch){
+    var W=640,H=240,PAD_L=8,PAD_R=8,PAD_T=18,PAD_B=28;
+    var pts = ch.points, n = pts.length-1;
+    var maxV = Math.max.apply(null, pts.concat([1]));
+    var usableH = H-PAD_T-PAD_B, usableW = W-PAD_L-PAD_R;
+    var xAt=function(i){return PAD_L+(i/n)*usableW;};
+    var yAt=function(val){return PAD_T+usableH-(val/maxV)*usableH;};
+    var line='',i;
+    for(i=0;i<pts.length;i++){ line += (i===0?'M':'L')+xAt(i).toFixed(1)+','+yAt(pts[i]).toFixed(1)+' '; }
+    var fill = line + 'L'+xAt(n).toFixed(1)+','+(PAD_T+usableH).toFixed(1)+' L'+xAt(0).toFixed(1)+','+(PAD_T+usableH).toFixed(1)+' Z';
+    document.getElementById('sprc-area-line').setAttribute('d', line.trim());
+    document.getElementById('sprc-area-fill').setAttribute('d', fill.trim());
+    // end marker
+    var dot=document.getElementById('sprc-end-dot'), txt=document.getElementById('sprc-end-text');
+    dot.style.display=''; dot.setAttribute('cx',xAt(n).toFixed(1)); dot.setAttribute('cy',yAt(pts[n]).toFixed(1));
+    txt.style.display=''; txt.setAttribute('x',(xAt(n)-4).toFixed(1)); txt.setAttribute('y',(yAt(pts[n])-10).toFixed(1)); txt.setAttribute('text-anchor','end');
+    txt.textContent = moneyK(pts[n]);
+    // x axis labels
+    document.getElementById('sprc-xmid').textContent = Math.round(ch.xmax/2)+' '+ch.xlabel;
+    document.getElementById('sprc-xend').textContent = ch.xmax+' '+ch.xlabel;
+  }
+
+  function applyRole(role){
+    current = role;
+    Array.prototype.forEach.call(root.querySelectorAll('.role-btn'), function(b){
+      b.classList.toggle('active', b.dataset.role === role);
+    });
+    var r = ROLES[role];
+    document.getElementById('sprc-eyebrow').innerHTML = r.eyebrow;
+    // document.getElementById('sprc-hook').innerHTML = r.hook;  // header fixed site-wide (Victor 2026-12-07)
+    // Architect / Engineer and General Contractor headline speaks to their client (Victor 2026-12-07); Landlord and Developer keep the shared one
+    var hook = document.getElementById('sprc-hook');
+    if (!hook.dataset.base) hook.dataset.base = hook.innerHTML;
+    hook.innerHTML = (role === 'ae' || role === 'gc')
+      ? 'WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR CLIENT?<br><span>PROTECT THEIR RENT COMMENCEMENT?</span></span>'
+      : hook.dataset.base;
+    document.getElementById('sprc-lede').textContent = r.lede;
+    applyTheme(role);
+    buildFields(role);
+    compute();
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('.role-btn'), function(btn){
+    btn.addEventListener('click', function(){ applyRole(btn.dataset.role); });
+  });
+
+  // init — Landlord / Developer is the first/default view
+  applyRole('ll');
+})();
+
+</script>
+</section>
+
 <!-- ── TI AUTOMATION WORKFLOW ─────────────────────────────────── -->
-<section id="ti-workflow" class="pipeline-section orange-section" style="background:#f5fbff;">
+<section id="ti-workflow" class="pipeline-section orange-section" style="background:linear-gradient(to right,#c5e8f5 0%,#d6eef8 38%,#e9f6fd 100%);border-top:2px solid var(--cyan);">
   <div class="pipeline-inner">
     <div class="cs-badge">TENANT IMPROVEMENT</div>
     <h2 class="cs-title">AUTOMATION WORKFLOW</h2>
@@ -4073,112 +4698,11 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   </div>
 </section>
 
-<!-- ── SECTION DIVIDER (left → right) ───────────────────────── -->
-<div style="width:100%;background:#f5fbff;padding:8px 0;">
-  <div style="height:2px;background:linear-gradient(90deg,var(--cyan) 0%,rgba(0,200,232,0.35) 50%,rgba(255,255,255,0) 100%);border-radius:2px;"></div>
-</div>
-
 <!-- ── VIDEO LIGHTBOX ─────────────────────────────────────────── -->
 <div class="vid-lightbox" id="vid-lightbox" onclick="closeLightboxOutside(event)">
   <button class="vid-lightbox-close" onclick="closeLightbox()">✕</button>
   <video id="vid-lb-player" controls playsinline style="max-width:96vw;max-height:88vh;border-radius:8px;outline:none;"></video>
   <div class="vid-lightbox-title" id="vid-lb-title"></div>
-</div>
-
-<!-- ── ROI CALCULATOR ─────────────────────────────────────────── -->
-<section id="roi">
-  <div class="roi-inner">
-    <div class="roi-badge-pill"><span class="roi-badge-dollar">$</span> TI ROI CALCULATOR</div>
-    <h2 class="roi-title">WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR PROJECT?</span></h2>
-    <p class="roi-sub">Set it to your own tenant build-outs. Two costs come out: the hours your team spends chasing status, and the free rent a late delivery credits.</p>
-    <div class="roi-grid">
-      <div class="roi-left">
-        <div>
-          <div class="roi-team-label">TI PROJECTS RUNNING AT ONCE</div>
-          <div class="roi-team-grid">
-            <button class="roi-team-btn active" onclick="setTeam(this,1)">1 PROJECT</button>
-            <button class="roi-team-btn" onclick="setTeam(this,2)">2 – 3 PROJECTS</button>
-            <button class="roi-team-btn" onclick="setTeam(this,3)">4 – 6 PROJECTS</button>
-            <button class="roi-team-btn" onclick="setTeam(this,4)">7+ PROJECTS</button>
-          </div>
-        </div>
-        <div class="roi-slider-group">
-          <div class="roi-slider-label">HOURS/WEEK CHASING STATUS, PER PROJECT <span class="roi-slider-val" id="hours-lbl">8 HRS</span></div>
-          <input type="range" class="roi-range" id="roi-hours" min="1" max="30" value="8">
-          <div class="roi-range-minmax"><span>1 HRS</span><span>30 HRS</span></div>
-        </div>
-        <div class="roi-slider-group">
-          <div class="roi-slider-label">TEAM HOURLY RATE <span class="roi-slider-val" id="rate-lbl">$75/HR</span></div>
-          <input type="range" class="roi-range" id="roi-rate" min="25" max="250" value="75">
-          <div class="roi-range-minmax"><span>$25/HR</span><span>$250/HR</span></div>
-        </div>
-        <div class="roi-slider-group">
-          <div class="roi-slider-label">FREE RENT CREDITED PER 15 DAYS LATE <span class="roi-slider-val" id="credit-lbl">$15K</span></div>
-          <input type="range" class="roi-range" id="roi-credit" min="2500" max="60000" step="500" value="15000">
-          <div class="roi-range-minmax"><span>$2.5K</span><span>$60K</span></div>
-        </div>
-        <div class="roi-slider-group">
-          <div class="roi-slider-label">DAYS A BUILD SLIPS PAST COMMENCEMENT <span class="roi-slider-val" id="slip-lbl">30 DAYS</span></div>
-          <input type="range" class="roi-range" id="roi-slip" min="0" max="90" step="15" value="30">
-          <div class="roi-range-minmax"><span>0 DAYS</span><span>90 DAYS</span></div>
-        </div>
-        <div class="roi-slider-group">
-          <div class="roi-slider-label">COST AVOIDED PER YEAR FROM ONE CAUGHT RISK <span class="roi-slider-val" id="risk-lbl">$12K</span></div>
-          <input type="range" class="roi-range" id="roi-risk" min="0" max="40000" step="500" value="12000">
-          <div class="roi-range-minmax"><span>$0</span><span>$40K</span></div>
-        </div>
-        <div class="roi-results-card">
-          <div class="roi-results-title">YOUR REAL-TIME RESULTS</div>
-          <div class="roi-result-row">
-            <div class="roi-result-label-txt">Status chasing costs you per month:</div>
-            <div class="roi-result-val" id="roi-weekly">$2.6k<small>/month</small></div>
-          </div>
-          <div class="roi-result-row">
-            <div class="roi-result-label-txt">Court Vision gives your team back:</div>
-            <div class="roi-result-val" id="roi-saved">6 HRS<small>/week</small></div>
-          </div>
-          <div class="roi-result-row">
-            <div class="roi-result-label-txt">Free rent that slip credits, per project:</div>
-            <div class="roi-result-val orange" id="roi-month1">$30.0k</div>
-          </div>
-          <div class="roi-result-row">
-            <div class="roi-result-label-txt">Risk avoided per year, caught before it became a delay:</div>
-            <div class="roi-result-val" id="roi-riskval" style="color:#22c55e;">$1.0k<small>/month</small></div>
-          </div>
-        </div>
-      </div>
-      <div class="roi-right">
-        <div class="roi-chart-card">
-          <div class="roi-chart-title-txt">WHAT'S ON THE LINE</div>
-          <div class="roi-chart-subtitle">What chasing costs each month, what the hours Court Vision gives back are worth, and the free rent one slip credits across your active builds.</div>
-          <div id="roi-chart-wrap" style="flex:1;min-height:260px;overflow:hidden;width:100%;position:relative;box-sizing:border-box;">
-            <canvas id="roi-chart" style="position:absolute;top:0;left:0;width:100%;height:100%;"></canvas>
-          </div>
-          <div class="roi-legend">
-            <div class="roi-legend-item"><div class="roi-legend-dot" style="background:#e53e3e;"></div>Monthly cost of chasing status by hand</div>
-            <div class="roi-legend-item"><div class="roi-legend-dot" style="background:#00c8e8;"></div>Monthly value of the hours Court Vision gives back</div>
-            <div class="roi-legend-item"><div class="roi-legend-dot" style="background:#ff6b35;"></div>Free rent credited by that slip, all active builds</div>
-            <div class="roi-legend-item"><div class="roi-legend-dot" style="background:#22c55e;"></div>Risk avoided per year, caught before it hit the schedule</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="roi-bottom-line" style="margin-top:16px;">
-      <div class="roi-bottom-label">BOTTOM LINE</div>
-      <div class="roi-bottom-text" id="roi-bottom"></div>
-      <div class="roi-assume">Assumes Sky takes over about 70% of status chasing. Free rent is credited in whole 15-day blocks, so only full blocks are counted. Use the credit written in your own lease.</div>
-    </div>
-    <div class="roi-cta-wrap">
-      <button class="roi-cta-btn" onclick="openModal('booking')">PROTECT YOUR COMMENCEMENT DATE — BOOK A 15-MINUTE TI STRATEGY CALL →</button>
-    </div>
-  </div>
-</section>
-
-<!-- ── SECTION DIVIDER ────────────────────────────────────────── -->
-<div style="width:100%;line-height:0;overflow:hidden;background:#f5fbff;">
-  <div style="max-width:1100px;margin:0 auto;padding:0 60px;">
-    <div style="height:2px;background:linear-gradient(90deg,transparent 0%,var(--cyan) 20%,var(--cyan) 80%,transparent 100%);border-radius:2px;"></div>
-  </div>
 </div>
 
 <!-- ── DEMO ───────────────────────────────────────────────────── -->
@@ -4228,16 +4752,16 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <!-- ── PRICING ────────────────────────────────────────────────── -->
 <section id="pricing">
   <div class="pricing-inner">
-    <h2 class="pricing-title">Priced Per Project</h2>
+    <h2 class="pricing-title">How much does it cost?</h2>
     <p class="pricing-sub">EVERYTHING IT TAKES TO SET UP THE JOB AND SEE IT THROUGH TO CERTIFICATE OF OCCUPANCY</p>
 
     <div class="cvp-card">
       <div class="cvp-left">
         <div class="cvp-tier">COURT VISION</div>
-        <div class="cvp-price">2% <span class="cvp-price-of">of the first $500,000 of build cost</span></div>
-        <div class="cvp-price-2">+ 1% of everything above $500,000</div>
-        <p class="cvp-example">A $400,000 build: $8,000 &middot; a $1,000,000 build: $15,000</p>
-        <p class="cvp-pitch">One tenant build. One fee. Every stakeholder, every approval and every inspection tracked until the doors open.</p>
+        <div class="cvp-price">One price <span class="cvp-price-of">per project, based on the size of your build</span></div>
+        <div class="cvp-price-2">No monthly fees, no per-user fees</div>
+        <p class="cvp-example">We'll walk you through it on a short strategy call.</p>
+        <p class="cvp-pitch">One tenant build. Every stakeholder, every approval and every inspection tracked until the doors open.</p>
         <ul class="cvp-terms">
           <li><span class="price-check">✓</span>One fee, set at signing — change orders don't move it</li>
           <li><span class="price-check">✓</span>Runs through your rent commencement date</li>
@@ -4980,6 +5504,7 @@ window.addEventListener('load',()=>{
   new Chart(document.getElementById('chart-line'),{type:'line',data:{labels:['Wk 4','Wk 8','Wk 12','Wk 16','Wk 20','Wk 24'],datasets:[{label:'Untracked',data:[3,9,17,26,34,41],borderColor:'rgba(255,107,53,.85)',backgroundColor:'rgba(255,107,53,.05)',tension:.4,fill:true,pointRadius:3},{label:'Court Vision',data:[1,2,4,5,6,7],borderColor:'rgba(0,200,232,.85)',backgroundColor:'rgba(0,200,232,.06)',tension:.4,fill:true,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'},min:0,title:{display:true,text:'Held Days',color:'rgba(255,255,255,.3)',font:{size:9}}}}}});
   // ROI chart
   // ── ROI Chart ──────────────────────────────────────────────────
+  if (document.getElementById('roi-chart')) {
   roiChart=new Chart(document.getElementById('roi-chart'),{type:'bar',data:{labels:['Chasing /Mo','Given Back /Mo','Rent at Risk','Risk Avoided /Mo'],datasets:[{data:[2600,1800,30000,1000],backgroundColor:['#e53e3e','#00c8e8','#ff6b35','#22c55e'],borderRadius:8,barPercentage:.6,categoryPercentage:.7}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:10,right:20,top:8,bottom:4}},plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,.5)',font:{size:11},maxRotation:0},grid:{display:false}},y:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10},callback:function(v){return '$'+v.toLocaleString();}},grid:{color:'rgba(255,255,255,.05)'}}}}});
   // Force repaint after zoom:1.1 settles
   setTimeout(function(){ if(roiChart) roiChart.resize(); },200);
@@ -4993,6 +5518,7 @@ window.addEventListener('load',()=>{
   });
 
   calcROI();
+  }
 });
 
 // ── Toggle "Other" text field in signup industry dropdown ──────
@@ -5812,7 +6338,7 @@ function skyGetResponseFallback(input){
   if(/^(hi|hey|hello|yo|sup|howdy|hi there|hey there|good morning|good afternoon|good evening|what'?s up)[\s.,!]*$/i.test(q.trim()))
     return "Hey! Great to have you here. I'm Sky — the AI that runs Court Vision, our tracker for tenant improvement build-outs. I can show you how a build moves from LOI to certificate of occupancy, or how we protect your rent commencement date. What's your role on commercial build-outs?";
   if(skyHas(q,['price','cost','how much','pricing','plan','plans','fee','charge','subscription','affordable','cheap','expensive']))
-    return "Court Vision is one fee per project, set when you sign: 2% of the first five hundred thousand dollars of build cost, plus 1% of everything above that. A four hundred thousand dollar build is eight thousand dollars; a one million dollar build is fifteen thousand. Change orders don't move it, and it runs through your rent commencement date. Everything it takes to set up the job and see it through to certificate of occupancy is included, and the pricing section below lists all of it. Want me to set up a quick call to quote your project?";
+    return "Court Vision is one price per project, based on the size of your build. No monthly fees, no per-user fees, and change orders don't move it. It runs through your rent commencement date, and the pricing section below lists everything it includes. Want me to set up a short strategy call to walk you through it?";
   if(skyHas(q,['trial','free','try','risk','test','no commitment','cancel','guarantee']))
     return "Court Vision is one fee per project, not a subscription, so the best way to try it is the live demo on this page — one build, start to finish, in about a minute. If you'd rather see it on your own job, I can set up a quick call.";
   if(skyHas(q,['construction','contractor','build','bid','estimat','subcontract','project manag','gc','general contractor']))

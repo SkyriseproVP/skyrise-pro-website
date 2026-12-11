@@ -273,9 +273,8 @@ function css() {
 .h3d-lay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .h3d-l{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform,opacity;transition:opacity .2s linear}
 /* 1 · live clock: the suite behind, the numbers on frosted glass */
-#live-build .rcd.h3d-on{position:relative;isolation:isolate;overflow:hidden;padding-top:calc(var(--h3d-stage,250px) + 18px)}
-#live-build .rcd.h3d-on>.h3d-suite{position:absolute;left:0;right:0;top:0;height:calc(var(--h3d-stage,250px) + 70px);z-index:0;pointer-events:none}
-#live-build .rcd.h3d-on>:not(.h3d-suite){position:relative;z-index:1}
+#live-build .rcd.h3d-on{position:relative;isolation:isolate;overflow:hidden}
+#live-build .rcd.h3d-on>*{position:relative;z-index:1}
 #live-build .rcd.h3d-on .rcd-u,#live-build .rcd.h3d-on .rcd-body{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 22px rgba(10,40,70,.08)}
 #live-build .rcd.h3d-on .rcd-body{border-radius:12px;padding:14px 18px}
 #live-build .rcd.h3d-on .rcd-ring{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:50%}
@@ -299,10 +298,10 @@ function css() {
 #live-build .rcd.h3d-on .rcd-u-n{text-shadow:0 1px 0 #fff,0 2px 0 rgba(10,22,40,.12)}
 @media (max-width:700px){#live-build .rcd.h3d-on{--h3d-stage:210px}.h3d-tag{font-size:10.5px;padding:6px 9px 6px 8px}.h3d-tag b{font-size:9px}}
 /* 2 · dashboard: tilted glass cards, 3D charts */
-#dashboard.h3d-on .chart-card{transform:perspective(1100px) rotateX(7deg) translateY(0);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(0,200,232,.28);box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
-#dashboard.h3d-on .chart-card:hover{transform:perspective(1100px) rotateX(0deg) translateY(-4px);border-color:rgba(0,200,232,.6)}
-#dashboard.h3d-on .kpi-card{transform:perspective(900px) rotateX(9deg);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-#dashboard.h3d-on .kpi-card:hover{transform:perspective(900px) rotateX(0deg) translateY(-3px)}
+#dashboard.h3d-on .chart-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(0,200,232,.28);box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+#dashboard.h3d-on .chart-card:hover{transform:translateY(-4px);border-color:rgba(0,200,232,.6)}
+#dashboard.h3d-on .kpi-card{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#dashboard.h3d-on .kpi-card:hover{transform:translateY(-3px)}
 .h3d-chart{position:absolute;inset:0}
 .h3d-chartwrap.h3d-on>canvas{visibility:hidden}
 .h3d-ax{font:600 9.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:rgba(232,248,255,.62);letter-spacing:.2px}
@@ -389,33 +388,10 @@ function buildSuite(v, o = {}) {
 }
 
 /* ── 1 · the live Court Vision clock ──────────────────────────────────────── */
-async function liveClock() {
+function liveClock() {
+  // The build-out clip in the box (index.html) replaced the drawn suite; the dial stays 3D.
   const card = $('#live-build .rcd'); if (!card) return;
-  const host = D.createElement('div'); host.className = 'h3d-host h3d-suite'; card.prepend(host); card.classList.add('h3d-on');
-  let rec = null;
-  try { rec = await fetch('/.netlify/functions/live-project', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)); } catch (_) { rec = null; }
-  const v = new View(host, {
-    fov: 26, pitch: 0.62, yaw: -0.55, envI: 0.9,
-    pad: (vv) => ({ t: 34, b: 74, l: PHONE ? 8 : vv.w * 0.1, r: PHONE ? 8 : vv.w * 0.1 }),
-    build: (vv) => {
-      lights(vv.scene, { shadow: 16, key: 1.5, hemi: 1.0, kx: -6, ky: 14, kz: 10 });
-      const s = buildSuite(vv, {});
-      const hw = s.W / 2 + 0.3, hd = s.D / 2 + 0.3;
-      vv.fitPts = [[-hw, 0, -hd], [hw, 0, -hd], [hw, 0, hd], [-hw, 0, hd], [-hw, s.H, -hd], [hw, s.H, -hd], [hw, s.H, hd], [-hw, s.H, hd]].map((a) => new THREE.Vector3(...a));
-      // Three glass tags, every word from the project record the panel itself shows.
-      const tags = [];
-      if (rec && rec.permit && rec.permit.issued) tags.push({ p: [8.6, s.H + 0.3, 5.4], h: '<i></i><b>PERMIT</b><span>Issued ' + esc(md(rec.permit.issued)) + '</span>' });
-      if (rec && rec.submittals && rec.submittals.total) tags.push({ p: [-8.8, s.H + 0.3, 4.8], h: '<i></i><b>SUBMITTALS</b><span>' + rec.submittals.cleared + ' of ' + rec.submittals.total + ' cleared</span>' });
-      if (rec && rec.tco && rec.tco.date) tags.push({ p: [1.5, s.H + 0.3, -5.6], h: '<i></i><b>' + esc(rec.label || 'TCO') + '</b><span>' + esc(md(rec.tco.date)) + (rec.tco.status ? ' · ' + esc(rec.tco.status) : '') + '</span>' });
-      tags.forEach((tg, i) => {
-        const L = vv.label('<div class="h3d-tag">' + tg.h + '</div>', new THREE.Vector3(...tg.p), { at: 3600 + i * 380, dy: -6, avoid: true });
-        const base = L.p.clone(); L.follow = () => base.clone().setY(base.y + Math.sin(performance.now() / 1300 + i * 2) * 0.12);
-      });
-      vv.tick = (s2) => Math.sin(s2 * 0.22) * 0.16;
-    },
-  });
-  host.setAttribute('role', 'img'); host.setAttribute('aria-label', 'A tenant improvement suite building itself in 3D behind the countdown.');
-  v.dirty = true; kick();
+  card.classList.add('h3d-on');
   clockDial();
 }
 
@@ -521,12 +497,14 @@ function chart3d(ch, id) {
   wrap.classList.add('h3d-chartwrap'); wrap.style.height = PHONE ? '190px' : '200px';
   const host = D.createElement('div'); host.className = 'h3d-host h3d-chart'; wrap.appendChild(host);
   const type = ch.config.type, horiz = ch.options.indexAxis === 'y';
-  const labels = ch.data.labels.slice(), sets = ch.data.datasets.map((d) => ({ data: d.data.slice(), color: d.backgroundColor, line: d.borderColor }));
+  // a phone has no room for the long phase names under six columns
+  const SHORT = { Permitting: 'Permit', Construction: 'Build', Inspections: 'Inspect', 'Punch List': 'Punch' };
+  const labels = ch.data.labels.map((l) => (PHONE && type === 'bar' && !horiz ? SHORT[l] || l : l)), sets = ch.data.datasets.map((d) => ({ data: d.data.slice(), color: d.backgroundColor, line: d.borderColor }));
   host.setAttribute('role', 'img'); host.setAttribute('aria-label', canvas.getAttribute('aria-label') || (wrap.closest('.chart-card') && wrap.closest('.chart-card').querySelector('.chart-title-txt') ? wrap.closest('.chart-card').querySelector('.chart-title-txt').textContent : 'Chart'));
   let built = false;
   const v = new View(host, {
     fov: 28, envI: 0.75,
-    pitch: type === 'doughnut' ? 0.95 : horiz ? 0.66 : type === 'line' ? 0.3 : 0.26, yaw: type === 'doughnut' ? 0 : horiz ? -0.1 : type === 'line' ? -0.1 : -0.2,
+    pitch: type === 'doughnut' ? 0.95 : horiz ? 0.9 : type === 'line' ? 0.3 : 0.26, yaw: 0,
     pad: () => (type === 'doughnut' ? { t: 8, b: 8, l: 10, r: 10 } : { t: 14, b: 24, l: horiz ? 96 : 26, r: 14 }),
     build: (vv) => {
       lights(vv.scene, { key: 1.25, hemi: 0.75, ground: 0x0b1a33, kx: 4, ky: 10, kz: 9 });

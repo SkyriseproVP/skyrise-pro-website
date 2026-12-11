@@ -310,6 +310,10 @@ function css() {
 /* 3 · court */
 #csCourtWrap.h3d-on>img{visibility:hidden}
 #csCourtWrap>.h3d-court{position:absolute;inset:0;z-index:0;border-radius:14px;overflow:hidden}
+.dc-court-inner.h3d-on>img{visibility:hidden}
+.dc-court-inner>.h3d-court{position:absolute;inset:0;z-index:0;overflow:hidden}
+.dc-court-inner.h3d-on .dc-ap{background:none}
+.dc-court-inner.h3d-on .dc-ap-ball{display:none}
 #csCourtWrap.h3d-on .cs-pin .ring{opacity:0}
 #csCourtWrap.h3d-on #csBall,#csCourtWrap.h3d-on #csHoopRing,#csCourtWrap.h3d-on #csHoopNet{visibility:hidden!important}
 #csCourtWrap.h3d-on #csStealOverlay{background:rgba(229,62,62,.14)!important}
@@ -628,8 +632,10 @@ function woodTex(logo) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
 }
 function court() {
-  const wrap = $('#csCourtWrap'); if (!wrap) return;
-  const img = $('img', wrap), ball = $('#csBall', wrap);
+  // The homepage court, or the same court on the demo page (Victor 2026-12-10: the updated 3D court
+  // in the demo section). The demo has no ball element: the ball goes to the stage's lit player.
+  const home = $('#csCourtWrap'), wrap = home || $('.dc-court-inner'); if (!wrap) return;
+  const demo = !home, PIN = demo ? '.dc-ap' : '.cs-pin', ball = demo ? null : $('#csBall', wrap);
   const logo = new Image(); logo.src = '/cyan-logo.png';
   const host = D.createElement('div'); host.className = 'h3d-host h3d-court'; wrap.prepend(host);
   const RIM = { h: 3.05 }; // rim height, metres
@@ -696,21 +702,22 @@ function court() {
     if (!vv.cg) return;
     rimP = new THREE.Vector3(-RIM_IN, RIM.h, 0);
     tokens.forEach((t) => vv.scene.remove(t.g)); tokens = [];
-    $$('.cs-pin', wrap).forEach((pin) => {
+    $$(PIN, wrap).forEach((pin) => {
       const cs = getComputedStyle(pin), px = parseFloat(pin.style.getPropertyValue('--x')) / 100, py = parseFloat(pin.style.getPropertyValue('--y')) / 100;
       if (!isFinite(px) || !isFinite(py)) return;
-      const at = vv.floorAt(px, py, 0), city = pin.classList.contains('city'), c = new THREE.Color(city ? 0xff9a1f : 0x2f7dff);
+      const at = vv.floorAt(px, py, 0), city = pin.classList.contains('city'), c = new THREE.Color(demo ? cs.getPropertyValue('--c').trim() || '#2f7dff' : city ? 0xff9a1f : 0x2f7dff);
       const g = new THREE.Group(); g.position.copy(at);
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.14, 40), phys(0xffffff, { emissive: c, emissiveIntensity: 0.25, roughness: 0.25, clearcoat: 1 })); disc.position.y = 0.07; disc.castShadow = true; g.add(disc);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.05, 10, 48), new THREE.MeshBasicMaterial({ color: c })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.15; g.add(ring);
       const top = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.06, 32), new THREE.MeshBasicMaterial({ color: c })); top.position.y = 0.17; g.add(top);
       const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow(), color: c, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.set(2.6, 1.1, 1); gl.position.y = 0.12; g.add(gl);
-      vv.scene.add(g); tokens.push({ g, gl, ring, who: pin.dataset.who, at: at.clone() });
+      vv.scene.add(g); tokens.push({ g, gl, ring, pin, who: pin.dataset.who, at: at.clone() });
     });
-    if (!cur && ball) cur = groundOf(vv);
+    if (!cur && (ball || demo) && tokens.length) cur = groundOf(vv);
   }
   const pct = (s) => parseFloat(s) / 100;
   function groundOf(vv) {
+    if (demo) { const t = tokens.find((k) => k.pin.classList.contains('active')) || tokens[0]; return t.at.clone(); }
     const left = pct(ball.style.left || '41%'), bottom = pct(ball.style.bottom || '25%');
     const p = vv.floorAt(left, 1 - bottom, 0);
     // snap to the nearest player, so the ball always sits with whoever holds it
@@ -721,7 +728,7 @@ function court() {
   function animateBall(vv, now) {
     if (!ballM || !tokens.length) return;
     const shooting = shot && now < shot.t0 + shot.dur + 900;
-    const key = (ball.style.left || '') + '|' + (ball.style.bottom || '');
+    const key = demo ? String(tokens.findIndex((k) => k.pin.classList.contains('active'))) : (ball.style.left || '') + '|' + (ball.style.bottom || '');
     if (key !== lastKey && !shooting) { lastKey = key; from = ballM.position.clone(); to = groundOf(vv); tMove = now; }
     if (shooting) {
       const k = clamp((now - shot.t0) / shot.dur, 0, 1), e = k < 0.35 ? 0.35 * Math.pow(k / 0.35, 2) : k; // a slow lift, then the release
@@ -756,9 +763,18 @@ function court() {
   }
   // The page's own court script drives the play; the 3D court follows it.
   const watch = (id, fn) => { const el = D.getElementById(id); if (!el) return; let was = el.style.display; new MutationObserver(() => { const now = el.style.display; if (now !== was) { was = now; fn(now); } }).observe(el, { attributes: true, attributeFilter: ['style'] }); };
+  const shoot = () => { if (ballM && rimP) shot = { a: ballM.position.clone(), b: rimP.clone().setY(RIM.h + 0.2), t0: performance.now(), dur: 2400, arc: 4.2 }; };
   watch('csStealOverlay', (d) => { if (d === 'block') stealT = performance.now(); });
-  watch('csHoopRing', (d) => { if (d === 'block' && ballM && rimP) { shot = { a: ballM.position.clone(), b: rimP.clone().setY(RIM.h + 0.2), t0: performance.now(), dur: 2400, arc: 4.2 }; } });
+  watch('csHoopRing', (d) => { if (d === 'block') shoot(); });
   watch('csSwishLabel', (d) => { if (d === 'block') { swishT = performance.now(); burst(); } });
+  if (demo) {
+    // The demo script drives it: it builds its pins when the screen opens, flashes red at the
+    // steal, and shows the lessons box at the end, which is where the shot goes up.
+    const pins = $('#dc-pins'), steal = $('#dc-steal-overlay');
+    if (pins) new MutationObserver(() => { to = null; from = null; lastKey = ''; if (v.built) { placeCourt(v); v.dirty = true; kick(); } }).observe(pins, { childList: true });
+    if (steal) new MutationObserver(() => { if (steal.classList.contains('flash')) stealT = performance.now(); }).observe(steal, { attributes: true, attributeFilter: ['class'] });
+    watch('dc-lessons', (d) => { if (d === 'block') { shoot(); setTimeout(() => { swishT = performance.now(); burst(); }, 2400); } });
+  }
   const ready = () => { if (v.ready) { wrap.classList.add('h3d-on'); } else setTimeout(ready, 120); };
   ready();
   host.setAttribute('aria-hidden', 'true');

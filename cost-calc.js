@@ -133,7 +133,7 @@
           slider('credit', 'Free rent credited per 15 days late') +
           slider('slip', 'Days a build slips past delivery') +
         '</details>' +
-        '<p class="sc-note">Typical TI defaults. Use the credit written in your own lease. Free rent is credited in whole 15-day blocks.</p>' +
+        '<p class="sc-note">Example defaults — use the credit written in your own lease. Free rent is credited in whole 15-day blocks.</p>' +
       '</div>';
 
     var root = el.firstChild;

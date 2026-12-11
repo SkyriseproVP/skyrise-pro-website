@@ -2398,7 +2398,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <div class="lb-stat"><div class="lb-k">Permit</div><div class="lb-v"><span id="lpPermit">&mdash;</span><small id="lpPermitOn"></small></div></div>
     </div>
 
-    <div class="lb-pen"><div class="lb-pen-k">What the clock is worth</div><p class="lb-pen-b">The lease deadline is <b data-lp="deadline">&mdash;</b>. Every 15 days the landlord is late past it credits the tenant roughly <b>$38,634.92</b> in free rent &mdash; four of those blocks puts 60 days at <b>$154,540</b>. That is what a stalled permit costs, and it is why the ball is never allowed to sit.</p></div>
+    <div class="lb-pen"><div class="lb-pen-k">What the clock is worth</div><p class="lb-pen-b">The lease deadline is <b data-lp="deadline">&mdash;</b>. Every 15 days the landlord is late past it credits the tenant <b>$38,634.92</b> in free rent &mdash; four of those blocks puts 60 days at <b>$154,540</b>. That is what a stalled permit costs, and it is why the ball is never allowed to sit.</p></div>
     <p class="lb-caught-h"><b>4</b> &nbsp;dropped balls caught before they hit the schedule</p>
     <div class="lb-list">
       <div class="lb-item save"><span class="lb-badge">Save</span><span class="lb-txt"><b>Electrical.</b> Flagged for shared neutral conductor sizing on E1-201 &mdash; harmonics compliance not shown. Corrected and resubmitted; review passed.</span></div>
@@ -2420,7 +2420,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <div class="clk-step s3"><div class="clk-d">45 days late</div><div class="clk-a">$115,905</div></div>
         <div class="clk-step s4"><div class="clk-d">60 days late</div><div class="clk-a hot">$154,540</div></div>
       </div>
-      <p class="clk-src">Not modelled. These are the terms of the executed lease on this build &mdash; <b>$38,634.92 credited for every 15 days past commencement</b>, which is set for <span data-lp="deadline">the lease deadline</span>. The lease also works its own example at sixty days, near $150,733 &mdash; but on an older, lower base rent. At the rent actually in force the four-block figure is $154,540.</p>
+      <p class="clk-src">Not modelled. These are the terms of the executed lease on this build &mdash; <b>$38,634.92 credited for every 15 days past the lease deadline</b>, which is set for <span data-lp="deadline">the lease deadline</span>. The lease also works its own example at sixty days, near $150,733 &mdash; but on an older, lower base rent. At the rent actually in force the four-block figure is $154,540.</p>
       <div class="clk-swing">
         <div class="clk-side bad">
           <div class="clk-side-h">Which way it was running</div>
@@ -4023,7 +4023,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <div class="kpi-compare">what one slipped block credits</div>
       </div>
     </div>
-    <p class="dash-kpi-src">Figures above are from the live Court Vision build at the top of this page. Charts below model a typical TI build-out.</p>
+    <p class="dash-kpi-src">Figures above are from the live Court Vision build at the top of this page. Charts below are an illustrative model, not measured data.</p>
     <div class="charts-grid">
       <div class="chart-card">
         <div class="chart-title-txt">PM HOURS/WEEK CHASING STATUS — BY BUILD PHASE</div>
@@ -4034,7 +4034,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         </div>
       </div>
       <div class="chart-card">
-        <div class="chart-title-txt">WHERE THE CHASING GOES ON A TI BUILD (HRS/WEEK)</div>
+        <div class="chart-title-txt">WHERE THE CHASING GOES ON A TI BUILD (HRS/WEEK, PER PROJECT)</div>
         <div style="position:relative;height:160px;"><canvas id="chart-time"></canvas></div>
         <div class="chart-legend">
           <div class="chart-legend-item"><div class="chart-legend-dot" style="background:rgba(255,107,53,0.6)"></div>YOUR TEAM, BY HAND (HRS)</div>
@@ -4374,7 +4374,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         {id:'hours', label:'Hours/week per job chasing status &amp; follow-ups', min:0.5, max:8, step:0.5, value:3, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'Chasing subs for status, re-sending the same update, hunting a signature.'},
         {id:'rate', label:'Loaded value of that time (PM / office)', min:35, max:150, step:5, value:65, fmt:function(v){return '$'+v+'/hr';}},
         {id:'drops', label:'Dropped balls a month that turn into rework or delay', min:0, max:20, step:1, value:4, fmt:function(v){return v+'/mo';}, hint:'A missed RFI, a late change order, a slip nobody flagged in time.'},
-        {id:'avg', label:'Average cost when one actually lands', min:250, max:12000, step:250, value:1800, fmt:function(v){return money(v);}}
+        {id:'avg', label:'Average cost when one actually lands', min:250, max:12000, step:50, value:1800, fmt:function(v){return money(v);}}
       ],
       compute:function(v){
         var admin = v.jobs * v.hours * 4.33 * v.rate;
@@ -4403,23 +4403,21 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       fields:[
         {id:'rfis', label:'Open RFIs / submittals per project', min:5, max:120, step:1, value:30, fmt:function(v){return v+'';}},
         {id:'turn', label:'Average days to get an answer back', min:1, max:30, step:1, value:9, fmt:function(v){return v+(v==1?' day':' days');}, hint:'Days a decision sits unanswered while your team waits.'},
-        {id:'chase', label:'Billable hrs/week chasing answers &amp; re-issuing markups', min:1, max:20, step:0.5, value:6, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'At 30 open items and 9-day answers. More items or slower answers scale the chasing up; fewer or faster scale it down.'},
+        {id:'chase', label:'Billable hrs/week chasing answers &amp; re-issuing markups', min:1, max:20, step:0.5, value:6, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'Your team\'s total hours a week chasing answers, across all projects.'},
         {id:'rate', label:'Your billable rate', min:85, max:300, step:5, value:165, fmt:function(v){return '$'+v+'/hr';}},
         {id:'rework', label:'Rework hours/month from a late or missed coordination item', min:0, max:40, step:1, value:8, fmt:function(v){return v+' hrs';}}
       ],
       compute:function(v){
-        // 2026-12-07: chasing scales with open items x days to answer (page defaults 30 items / 9 days = the hrs you set)
-        var load = (v.rfis * v.turn) / (30 * 9);
-        var chase = v.chase * 4.33 * v.rate * load;
+        var chase = v.chase * 4.33 * v.rate;                  // the hours entered, no multiplier
         var rework = v.rework * v.rate;
         var total = chase + rework;
-        var waitingDays = Math.round(v.rfis * v.turn / 8); // rough "design-days waiting" context
+        var itemDays = v.rfis * v.turn;                       // open items x days each waits
         return {
           headline: total, unit:'/ month',
           sub:'About <b>'+money(total*12)+'</b> a year in time you can\'t bill back.',
-          context:'At <b>'+v.rfis+'</b> RFIs averaging <b>'+v.turn+' days</b>, that\'s ~<b>'+waitingDays+' design-days</b> a project spent waiting on answers.',
+          context:'At <b>'+v.rfis+'</b> open items averaging <b>'+v.turn+' days</b>, that\'s <b>'+itemDays.toLocaleString('en-US')+' item-days</b> of open questions on this project.',
           bars:[
-            {label:'Hours chasing answers ('+v.rfis+' open, '+v.turn+'-day answers)', value:chase},
+            {label:'Hours chasing answers', value:chase},
             {label:'Rework from late coordination', value:rework}
           ],
           chart:{ title:'12-month billable value absorbed', sub:'Cumulative — the hours you never get back.', legend:'Cumulative absorbed', xlabel:'months', xmax:12,
@@ -4435,10 +4433,10 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       hfLabel:'What this slip is costing you',
       unit:'total',
       fields:[
-        {id:'sf', label:'Rentable square feet (this build-out)', min:1000, max:150000, step:500, value:31100, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
-        {id:'psf', label:'Rent ($/sq ft / year)', min:10, max:90, step:1, value:34, fmt:function(v){return '$'+v+'/sf';}},
+        {id:'sf', label:'Rentable square feet (this build-out)', min:1000, max:150000, step:100, value:31100, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
+        {id:'psf', label:'Base rent, NNN ($/sq ft / year)', min:10, max:90, step:1, value:30, fmt:function(v){return '$'+v+'/sf';}},
         {id:'delay', label:'Days the build-out is running behind', min:0, max:120, step:1, value:30, fmt:function(v){return v+(v==1?' day':' days');}},
-        {id:'carry', label:'Carrying cost per day (debt service, taxes, insurance)', min:0, max:5000, step:50, value:650, fmt:function(v){return money(v)+'/day';}}
+        {id:'carry', label:'Taxes, insurance &amp; CAM you\'d have billed the tenant (per day)', min:0, max:5000, step:50, value:650, fmt:function(v){return money(v)+'/day';}, hint:'Only costs the tenant would have reimbursed once rent started. If your rent is gross, set this to $0.'}
       ],
       compute:function(v){
         var dailyRent = v.sf * v.psf / 365;
@@ -4469,9 +4467,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       fields:[
         {id:'sf', label:'Leasable square feet (this lease)', min:1000, max:300000, step:500, value:25000, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
         {id:'psf', label:'Rent you\'re achieving ($/sq ft / year)', min:10, max:90, step:1, value:38, fmt:function(v){return '$'+v+'/sf';}},
-        {id:'slip', label:'Days the TI build slips past rent commencement', min:0, max:180, step:1, value:45, fmt:function(v){return v+(v==1?' day':' days');}},
+        {id:'slip', label:'Days the TI build slips past the lease delivery date', min:0, max:180, step:1, value:45, fmt:function(v){return v+(v==1?' day':' days');}},
         {id:'bcost', label:'Build-out cost ($/sq ft)', min:90, max:300, step:5, value:120, fmt:function(v){return '$'+v+'/sf';}, hint:'Loan on the build-out: <b id="sprc-loan-amt"></b> (square feet × build-out cost).'},
-        {id:'irate', label:'Loan interest rate', min:3, max:14, step:0.25, value:8, fmt:function(v){return v.toFixed(2)+'%';}},
+        {id:'irate', label:'Loan interest rate', min:3, max:14, step:0.25, value:8, fmt:function(v){return v.toFixed(2)+'%';}, hint:'Extra interest assumes your loan payoff or conversion waits for rent to start.'},
         {id:'free', label:'Free-rent months conceded to the tenant for the delay', min:0, max:6, step:0.5, value:1, fmt:function(v){return v+(v==1?' month':' months');}, hint:'Rent abatement you give up to keep the tenant whole for the late delivery.'}
       ],
       compute:function(v){
@@ -4482,22 +4480,23 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         var loanEl = document.getElementById('sprc-loan-amt'); if (loanEl) loanEl.textContent = money(loan);
         var dailyInt  = loan * (v.irate/100) / 365;               // simple daily interest on the loan
         var interest  = Math.max(0, dailyInt * v.slip);           // extra interest carried during the slip
-        var freeRent  = Math.max(0, (v.sf * v.psf / 12) * v.free);// monthly rent x free months conceded
+        var conceded  = Math.max(0, (v.sf * v.psf / 12) * v.free);// monthly rent x free months conceded
+        var freeRent  = v.slip > 0 ? conceded : 0;                 // nothing is conceded until the date is missed
         var total = lostRent + interest + freeRent;
         var CAP = 0.065;                                          // page's illustrative 6.5% cap rate
-        var valueHit = (lostRent + freeRent) / CAP;               // if sold on trailing-12 NOI
+        var valueHit = lostRent + freeRent;                       // a one-time loss, dollar for dollar (not a permanent NOI cut)
         var perDollar = v.sf / CAP;
         return {
           headline: total, unit:'total',
           sub:'And about <b>'+money((dailyRent+dailyInt)*7)+'</b> more for every additional week it slips — rent plus loan interest.',
-          context:'Selling or refinancing on trailing-12 NOI? That lost and free rent ÷ a 6.5% cap ≈ <b>'+money(valueHit)+'</b> off the building\'s value. Every extra <b>$1/sf</b> of rent is worth about <b>'+money(perDollar)+'</b>.',
+          context:'That\'s a one-time hit of about <b>'+money(valueHit)+'</b> to this year\'s NOI. On a sale priced off trailing-12 NOI, a buyer may still discount it — ask your broker. Every extra <b>$1/sf</b> of rent is worth about <b>'+money(perDollar)+'</b> in value at a 6.5% cap.',
           bars:[
             {label:'Rent lost during the slip', value:lostRent},
             {label:'Extra loan interest', value:interest},
             {label:'Free rent conceded', value:freeRent}
           ],
           chart:{ title:'What the slip costs as it grows', sub:'Rent and interest climb every day; the free rent lands once the date is missed.', legend:'Cost by days slipped', xlabel:'days slipped', xmax:Math.max(90, Math.ceil(v.slip*1.5/30)*30),
-                  points:(function(){var xmax=Math.max(90, Math.ceil(v.slip*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push(d>0?(dailyRent+dailyInt)*d+freeRent:0);}return p;})() },
+                  points:(function(){var xmax=Math.max(90, Math.ceil(v.slip*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push(d>0?(dailyRent+dailyInt)*d+conceded:0);}return p;})() },
           ctaH:'Hit rent commencement. Keep the rent.'
         };
       }
@@ -5597,9 +5596,9 @@ function calcROI(){
 // Charts
 window.addEventListener('load',()=>{
   // Chart 1 — PM hours/week chasing status, by TI build phase (modelled)
-  new Chart(document.getElementById('chart-leads'),{type:'bar',data:{labels:['Design','Permitting','Construction','Inspections','Punch List','C of O'],datasets:[{label:'Chasing by hand',data:[6,12,9,8,5,4],backgroundColor:'rgba(255,107,53,.6)',borderRadius:4},{label:'With Court Vision',data:[2,3,3,2,1.5,1],backgroundColor:'rgba(0,200,232,.7)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'},title:{display:true,text:'Hrs/Wk',color:'rgba(255,255,255,.3)',font:{size:9}}}}}});
+  new Chart(document.getElementById('chart-leads'),{type:'bar',data:{labels:['Design','Permitting','Construction','Inspections','Punch List','C of O'],datasets:[{label:'Chasing by hand',data:[6,12,9,8,5,4],backgroundColor:'rgba(255,107,53,.6)',borderRadius:4},{label:'With Court Vision',data:[1.8,3.6,2.7,2.4,1.5,1.2],backgroundColor:'rgba(0,200,232,.7)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'},title:{display:true,text:'Hrs/Wk',color:'rgba(255,255,255,.3)',font:{size:9}}}}}});
   // Chart 2 — Where the chasing goes on a TI build (modelled)
-  new Chart(document.getElementById('chart-time'),{type:'bar',data:{labels:['Permit Status','Submittals','RFIs','Inspections','Owner Updates'],datasets:[{label:'Your team, by hand',data:[5,4,3,3,4],backgroundColor:'rgba(255,107,53,.6)',borderRadius:4},{label:'Sky takes over',data:[4.5,3,2,2.5,3.5],backgroundColor:'rgba(0,200,232,.7)',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{display:false}}}}});
+  new Chart(document.getElementById('chart-time'),{type:'bar',data:{labels:['Permit Status','Submittals','RFIs','Inspections','Owner Updates'],datasets:[{label:'Your team, by hand',data:[5,4,3,3,4],backgroundColor:'rgba(255,107,53,.6)',borderRadius:4},{label:'Sky takes over',data:[3.5,2.8,2.1,2.1,2.8],backgroundColor:'rgba(0,200,232,.7)',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'rgba(255,255,255,.4)',font:{size:10}},grid:{display:false}}}}});
   // Chart 3 — Where TI schedules slip (modelled)
   new Chart(document.getElementById('chart-donut'),{type:'doughnut',data:{labels:['Permits & Plan Review','Submittals & RFIs','Landlord / Owner Approvals','Inspections'],datasets:[{data:[40,25,20,15],backgroundColor:['rgba(0,200,232,.85)','rgba(255,107,53,.8)','rgba(100,160,255,.8)','rgba(150,130,200,.65)'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
   // Chart 4 — Cumulative held days, untracked vs Court Vision (modelled)
@@ -7295,6 +7294,6 @@ window._stopClientSky = stopClientSky;
 
 <!-- The homepage in 3D (clock, dashboard charts, the court, the slip cost). Without WebGL the flat versions stay. -->
 <script type="module" src="/js/home-3d.js?v=3"></script>
-<script src="/js/home-popups.js?v=2" defer></script>
+<script src="/js/home-popups.js?v=3" defer></script>
 </body>
 </html>

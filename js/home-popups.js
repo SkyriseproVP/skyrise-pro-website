@@ -62,7 +62,7 @@
   const src = (t) => '<p class="dp-src">' + esc(t) + '</p>';
 
   /* ── the four charts ── */
-  const MODEL = 'Models a typical TI build-out.';
+  const MODEL = 'Illustrative model, not measured data.';
   function chart(card) {
     const cv = $('canvas', card), ch = cv && window.Chart && window.Chart.getChart(cv);
     if (!ch) return say('The chart is still loading. Close this and tap it again.');
@@ -84,7 +84,7 @@
       const top = series[0].data.indexOf(Math.max(...series[0].data));
       line = 'The heaviest phase by hand is ' + labels[top] + ': ' + series[0].data[top] + ' hours a week, against ' + series[1].data[top] + ' with Court Vision.';
     } else {
-      const sum = (a) => a.reduce((x, y) => x + y, 0);
+      const sum = (a) => Math.round(a.reduce((x, y) => x + y, 0) * 10) / 10;
       line = 'By hand, your team spends ' + sum(series[0].data) + ' hours a week chasing. Sky takes over ' + sum(series[1].data) + ' of them.';
     }
     return say(line) + key(series) + bars(labels, series, max, ' hrs') + src(MODEL);

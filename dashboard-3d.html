@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X4WP0XX2KK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X4WP0XX2KK');
+</script>
+<title>3D TI Dashboard | Skyrise Pro</title>
+<meta name="description" content="A live 3D view of tenant improvement builds: every project a building, its height the percent complete, with schedule, rent start, cost of a late day and open issues. Sample data.">
+<meta name="theme-color" content="#f7f9fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/dashboard-3d.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="d3-head glass">
+  <a class="d3-logo" href="/" aria-label="Skyrise Pro home"><img src="/cyan-logo.png" alt="Skyrise Pro"></a>
+  <nav class="d3-nav" aria-label="Site">
+    <a href="/">HOME</a>
+    <a href="/#services">CORE STRENGTHS</a>
+    <a href="/demo.html">DEMO</a>
+    <a href="/dashboard-3d.html" aria-current="page">3D DASHBOARD</a>
+  </nav>
+  <div class="d3-spacer"></div>
+  <div class="d3-actions">
+    <button class="btn" id="btn-overview" type="button" title="Back to the whole city" aria-label="Overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="5" height="10"/><rect x="10" y="5" width="5" height="16"/><rect x="17" y="9" width="4" height="12"/></svg>
+      <span class="lbl-short">Overview</span>
+    </button>
+    <button class="btn btn-primary" id="btn-fly" type="button" aria-pressed="false" title="Slow camera tour past every project (F)" aria-label="Fly-through">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c4-8 8-10 18-10"/><path d="M17 3l4 4-4 4"/></svg>
+      <span class="lbl-short">Fly-through</span>
+    </button>
+    <button class="btn" id="btn-reel" type="button" aria-pressed="false" title="Vertical 9:16 frame for screen recording (R)" aria-label="Reel mode 9:16">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>
+      <span class="lbl-short">Reel <span class="lbl-long">9:16</span></span>
+    </button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="scene" id="scene" aria-label="3D city of sample tenant improvement projects. Drag to orbit, scroll or pinch to zoom, select a building to see its numbers.">
+    <div class="loading" id="loading">LOADING THE CITY</div>
+  </div>
+
+  <div class="reel-logo" aria-hidden="true"><img src="/cyan-logo.png" alt=""></div>
+
+  <section class="project-card glass" aria-live="polite">
+    <div class="pc-main">
+      <div class="pc-kicker" id="pc-kicker">Sample project</div>
+      <div class="pc-name" id="pc-name">&nbsp;</div>
+      <div class="pc-meta" id="pc-meta">&nbsp;</div>
+    </div>
+    <div class="pc-pct"><b id="pc-pct">0%</b><span>complete</span></div>
+  </section>
+
+  <div class="panels" id="panels">
+    <section class="panel glass" data-panel="schedule" aria-labelledby="t-schedule">
+      <div class="p-head"><h2 class="p-title" id="t-schedule">Schedule vs actual</h2><span class="p-sub"></span></div>
+      <div class="p-body"></div>
+    </section>
+    <section class="panel glass" data-panel="rent" aria-labelledby="t-rent">
+      <div class="p-head"><h2 class="p-title" id="t-rent">Days to rent start</h2><span class="p-sub">All projects</span></div>
+      <div class="p-body"></div>
+    </section>
+    <section class="panel glass" data-panel="cost" aria-labelledby="t-cost">
+      <div class="p-head"><h2 class="p-title" id="t-cost">Cost of a late day</h2><span class="p-sub">Rent not collected</span></div>
+      <div class="p-body"></div>
+    </section>
+    <section class="panel glass" data-panel="issues" aria-labelledby="t-issues">
+      <div class="p-head"><h2 class="p-title" id="t-issues">Open issues by trade</h2><span class="p-sub">Today</span></div>
+      <div class="p-body"></div>
+    </section>
+  </div>
+  <div class="dots" id="dots" aria-label="Panels"></div>
+
+  <div class="legend glass">
+    <div class="legend-row" id="legend-row"></div>
+    <div class="legend-sub">Height = % complete · Thin frame = finished height (100%)<span class="hint-orbit"> · Drag to orbit, scroll to zoom, select a building</span></div>
+  </div>
+</main>
+
+<button class="btn reel-exit" id="reel-exit" type="button">Exit reel mode</button>
+
+<script type="module" src="/js/dashboard-3d/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+{
+  "_note": "SAMPLE DATA for the /dashboard-3d showcase. Every project name and number is invented. No real clients, addresses or lease figures.",
+  "asOf": "2026-12-09",
+  "currency": "USD",
+  "trades": [
+    "Electrical",
+    "Plumbing",
+    "HVAC",
+    "Framing & drywall",
+    "Finishes"
+  ],
+  "projects": [
+    {
+      "id": "cedar-row",
+      "name": "Cedar Row Medical",
+      "use": "Medical office",
+      "sqft": 6800,
+      "status": "on_track",
+      "percentComplete": 65,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 1, 3, 7, 13, 19, 26, 34, 42, 50, 58, 66, 74, 81, 87, 93, 97, 99, 100],
+        "actual": [0, 1, 3, 7, 13, 19, 26, 34, 42, 50, 57, 65]
+      },
+      "daysToRentStart": 58,
+      "daysLate": 0,
+      "lateDayCost": 1450,
+      "openIssues": {
+        "Electrical": 3,
+        "Plumbing": 2,
+        "HVAC": 1,
+        "Framing & drywall": 1,
+        "Finishes": 2
+      }
+    },
+    {
+      "id": "lumen-hall",
+      "name": "Lumen Hall Offices",
+      "use": "Office",
+      "sqft": 14200,
+      "status": "at_risk",
+      "percentComplete": 70,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 1, 3, 6, 10, 16, 22, 28, 35, 43, 50, 57, 65, 72, 78, 84, 90, 94, 97, 99, 100],
+        "actual": [0, 1, 3, 5, 9, 14, 20, 25, 32, 39, 45, 51, 59, 65, 70]
+      },
+      "daysToRentStart": 44,
+      "daysLate": 0,
+      "lateDayCost": 3200,
+      "openIssues": {
+        "Electrical": 6,
+        "Plumbing": 1,
+        "HVAC": 4,
+        "Framing & drywall": 2,
+        "Finishes": 3
+      }
+    },
+    {
+      "id": "birchwood",
+      "name": "Birchwood Fitness",
+      "use": "Fitness",
+      "sqft": 9500,
+      "status": "late",
+      "percentComplete": 79,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 1, 4, 9, 16, 23, 32, 41, 50, 59, 68, 77, 84, 91, 96, 99, 100],
+        "actual": [0, 1, 3, 7, 13, 18, 26, 33, 40, 47, 54, 62, 67, 73, 77, 79]
+      },
+      "daysToRentStart": 31,
+      "daysLate": 12,
+      "lateDayCost": 2100,
+      "openIssues": {
+        "Electrical": 4,
+        "Plumbing": 5,
+        "HVAC": 3,
+        "Framing & drywall": 2,
+        "Finishes": 4
+      }
+    },
+    {
+      "id": "quarry-lane",
+      "name": "Quarry Lane Cafe",
+      "use": "Restaurant",
+      "sqft": 3100,
+      "status": "done",
+      "percentComplete": 100,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 2, 7, 16, 26, 38, 50, 62, 74, 84, 93, 98, 100],
+        "actual": [0, 2, 7, 16, 26, 38, 50, 62, 74, 84, 93, 98, 100]
+      },
+      "daysToRentStart": 0,
+      "daysLate": 0,
+      "lateDayCost": 900,
+      "openIssues": {
+        "Electrical": 0,
+        "Plumbing": 0,
+        "HVAC": 0,
+        "Framing & drywall": 0,
+        "Finishes": 0
+      }
+    },
+    {
+      "id": "harborlight",
+      "name": "Harborlight Dental",
+      "use": "Medical office",
+      "sqft": 4400,
+      "status": "on_track",
+      "percentComplete": 39,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 1, 6, 12, 20, 29, 39, 50, 61, 71, 80, 88, 94, 99, 100],
+        "actual": [0, 1, 6, 12, 20, 29, 39]
+      },
+      "daysToRentStart": 71,
+      "daysLate": 0,
+      "lateDayCost": 1180,
+      "openIssues": {
+        "Electrical": 1,
+        "Plumbing": 2,
+        "HVAC": 1,
+        "Framing & drywall": 0,
+        "Finishes": 1
+      }
+    },
+    {
+      "id": "juniper",
+      "name": "Juniper Labs",
+      "use": "Lab",
+      "sqft": 11800,
+      "status": "at_risk",
+      "percentComplete": 50,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 1, 2, 5, 9, 13, 18, 24, 30, 37, 43, 50, 57, 63, 70, 76, 82, 87, 91, 95, 98, 99, 100],
+        "actual": [0, 1, 2, 4, 8, 11, 16, 21, 26, 33, 38, 44, 50]
+      },
+      "daysToRentStart": 96,
+      "daysLate": 0,
+      "lateDayCost": 2750,
+      "openIssues": {
+        "Electrical": 5,
+        "Plumbing": 3,
+        "HVAC": 6,
+        "Framing & drywall": 1,
+        "Finishes": 1
+      }
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian Loft Retail",
+      "use": "Retail",
+      "sqft": 5600,
+      "status": "on_track",
+      "percentComplete": 82,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 2, 7, 16, 26, 38, 50, 62, 74, 84, 93, 98, 100],
+        "actual": [0, 2, 7, 16, 25, 37, 49, 61, 73, 82]
+      },
+      "daysToRentStart": 26,
+      "daysLate": 0,
+      "lateDayCost": 1620,
+      "openIssues": {
+        "Electrical": 2,
+        "Plumbing": 0,
+        "HVAC": 1,
+        "Framing & drywall": 1,
+        "Finishes": 3
+      }
+    },
+    {
+      "id": "foxglove",
+      "name": "Foxglove Studio",
+      "use": "Creative office",
+      "sqft": 7300,
+      "status": "late",
+      "percentComplete": 78,
+      "schedule": {
+        "unit": "week",
+        "planned": [0, 1, 4, 9, 16, 23, 32, 41, 50, 59, 68, 77, 84, 91, 96, 99, 100],
+        "actual": [0, 1, 3, 7, 12, 18, 25, 32, 39, 46, 53, 60, 66, 71, 75, 77, 78]
+      },
+      "daysToRentStart": 19,
+      "daysLate": 21,
+      "lateDayCost": 1940,
+      "openIssues": {
+        "Electrical": 3,
+        "Plumbing": 2,
+        "HVAC": 2,
+        "Framing & drywall": 4,
+        "Finishes": 5
+      }
+    }
+  ]
+}

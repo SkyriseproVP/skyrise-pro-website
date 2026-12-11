@@ -350,7 +350,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .hero-autopilot{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:36px;width:100%;}
 .hero-autopilot-svg{flex:0 0 70px;width:70px;height:3px;overflow:visible;}
 .hero-autopilot-text{font-family:'Orbitron',sans-serif;font-size:clamp(14px,1.6vw,22px);font-weight:700;letter-spacing:1px;color:var(--cyan);white-space:nowrap;text-transform:uppercase;}
-.hero-btns{display:flex;flex-direction:column;gap:12px;width:clamp(250px,34%,300px);align-items:stretch;justify-content:center;}
+.hero-btns{display:flex;flex-direction:column;gap:12px;width:min(100%,380px);align-items:stretch;justify-content:center;}
+/* The hero's Rent-Start Risk Map button lands on the slipped-build calculator (#sprc): clear the fixed nav. */
+#sprc{scroll-margin-top:150px;}
+@media (max-width:768px){#sprc{scroll-margin-top:96px;}}
 .hero-btn-dark,.hero-btn-cyan,.hero-btn-book{height:46px;box-sizing:border-box;width:100%;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;text-decoration:none;-webkit-appearance:none;appearance:none;margin:0;padding:0 24px;line-height:1.15;border:1.5px solid transparent;text-align:center;}
 .hero-btn-dark{background:var(--navy2);color:#fff;border-color:var(--navy2);}
 .hero-btn-dark:hover{background:#1a2540;border-color:#1a2540;}
@@ -1515,7 +1518,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   .hero-circuit-svg{top:120px;}
   .hero-headline{font-size:clamp(21px,2.15vw,30px);letter-spacing:.3px;}
     .hero-body-line{font-size:clamp(13px,1.05vw,16px);}
-  .hero-btns{gap:12px;width:clamp(250px,34%,300px);}
+  .hero-btns{gap:12px;width:min(100%,380px);}
   .hero-btn-dark,.hero-btn-cyan,.hero-btn-book{height:46px;padding:0 24px;font-size:11px;}
   /* Image fades in from the right without disturbing the centered text */
   .hero-image{width:clamp(260px,34%,480px);top:130px;opacity:.85;}
@@ -1579,6 +1582,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   <div style="flex:1;"></div>
   <div class="nav-cta-group">
     <a href="#services" class="nav-link-inline">CORE STRENGTHS</a>
+    <a href="dashboard-3d.html" class="nav-link-inline" style="margin-left:14px;">3D DASHBOARD</a>
     <div class="nav-sep"></div>
     <button class="nav-signin" onclick="window.location.href='https://app.skyrisepro.ai/command-center.html'">SIGN IN</button>
     <button class="nav-signup" onclick="openModal('signup')">SIGN UP</button>
@@ -1591,6 +1595,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="#services" onclick="closeMobile()">CORE STRENGTHS</a>
+  <a href="dashboard-3d.html" onclick="closeMobile()">3D DASHBOARD</a>
   <a href="https://app.skyrisepro.ai/command-center.html" onclick="closeMobile()">CLIENT PORTAL</a>
   <a href="#pricing" onclick="closeMobile()">PRICING</a>
   <a href="demo.html" onclick="closeMobile()">▶ DEMO</a>
@@ -2187,14 +2192,14 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   </svg>
 
   <div class="hero-content">
-    <h1 class="hero-headline">Every TI build, documented from LOI to <span class="hl-co">Certificate of Occupancy.</span></h1>
-    <p class="hero-body-line">One live record from LOI to Certificate of Occupancy. Court Vision tracks the job and chases the ball for you, so every party does less work, with no new platform to manage. Accountability for every RFI and submittal, and a team that helps each other keep it moving.</p>
+    <h1 class="hero-headline">Protect your <span class="hl-co">Rent Commencement Date.</span></h1>
+    <p class="hero-body-line">Court Vision tracks every RFI, submittal and permit from LOI to C.O., and chases whoever holds the ball, so you don&rsquo;t have to.</p>
     <p class="hero-audience"><span class="ha"><em>BUILT FOR</em> LANDLORDS &amp; PROJECT MANAGERS</span><span class="ha"><em>EASY FOR</em> ARCHITECTS, ENGINEERS &amp; GCS</span></p>
     <div class="hero-btns">
       <a href="#services" class="hero-btn-cyan">SEE HOW IT WORKS <span>→</span></a>
-      <a href="#" onclick="openModal('booking');return false;" class="hero-btn-book">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        BOOK A DEMO
+      <a href="#sprc" class="hero-btn-book">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        GET YOUR FREE RENT&#8209;START RISK MAP
       </a>
     </div>
   </div>
@@ -2205,6 +2210,57 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   </div>
 </section>
 
+<!-- The sample build-out under the hero words (Victor 2026-12-10): the layers turn a full circle, stack into
+     one floor, the MEP fades and it ends furnished, Move-In Ready. A rendered clip, so it stays fast on a phone. -->
+<div class="hero-build">
+  <style>
+    /* grey stage so the glass card pops (Victor 2026-12-10); it fades in from the hero so there is no seam */
+    .hero-build{position:relative;padding:20px 24px 84px;background:linear-gradient(to right,#c5e8f5 0%,#c5e8f5 20%,#dff2fb 32%,#eef8fd 46%,#ffffff 60%,#ffffff 100%);}
+    .hero-build::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(195,203,213,0) 0,#c9d0d9 130px,#b9c2cd 100%);}
+    .hb-card{position:relative;max-width:1240px;margin:0 auto;padding:12px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.34) 45%,rgba(255,255,255,.56));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(255,255,255,.55),0 3px 0 #dbe2e9,0 6px 0 #aab4c0,0 22px 34px rgba(10,22,40,.2),0 55px 90px -18px rgba(10,22,40,.45);transform:perspective(1600px) rotateX(3.5deg);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1);}
+    .hb-card:hover{transform:perspective(1600px) rotateX(0deg) translateY(-3px);}
+    .hb-frame{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#eae7e2;box-shadow:0 0 0 1px rgba(10,22,40,.1),inset 0 1px 6px rgba(10,22,40,.12);}
+    .hb-frame video{display:block;width:100%;height:100%;object-fit:cover;}
+    /* the light across the glass */
+    .hb-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 78%,rgba(255,255,255,.16) 100%);}
+    .hb-toggle{position:absolute;right:14px;bottom:14px;z-index:2;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid rgba(0,200,232,.45);background:rgba(255,255,255,.88);color:#0a1628;cursor:pointer;}
+    .hb-toggle:hover{background:#fff;border-color:#00c8e8;}
+    .hb-toggle svg{width:16px;height:16px;fill:currentColor;}
+    .hb-toggle .i-play,.hb-toggle.paused .i-pause{display:none;}
+    .hb-toggle.paused .i-play{display:block;}
+    @media (max-width:700px){#hero{padding-bottom:34px !important;}.hero-build{padding:12px 14px 56px;}.hb-card{padding:7px;border-radius:19px;transform:none;}.hb-card:hover{transform:none;}.hb-frame{aspect-ratio:4/5;border-radius:13px;}.hb-toggle{right:10px;bottom:10px;}}
+    @media (prefers-reduced-motion:reduce){.hb-card{transition:none;}}
+  </style>
+  <div class="hb-card">
+  <div class="hb-frame">
+    <video id="hbVideo" muted loop playsinline preload="none" aria-label="A sample tenant improvement build-out in 3D: the trade layers turn, stack into one floor, and end furnished: move-in ready, rent commencement secured."></video>
+    <button type="button" class="hb-toggle paused" id="hbToggle" aria-label="Play the build-out">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+    </button>
+  </div>
+  </div>
+  <script>
+  (function(){
+    var v=document.getElementById('hbVideo'), b=document.getElementById('hbToggle'); if(!v||!b) return;
+    var size=window.matchMedia('(max-width:700px)').matches?'phone':'desktop';
+    var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection&&navigator.connection.saveData);
+    var stopped=!!calm;   // the visitor's own pause wins over scrolling back into view
+    v.muted=true;
+    v.poster='/media/buildout-'+size+'-'+(calm?'ready':'start')+'.jpg?v=1';
+    v.src='/media/buildout-'+size+'.mp4?v=2';
+    var seen=false;
+    function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+    function mark(){ b.classList.toggle('paused',v.paused); b.setAttribute('aria-label',v.paused?'Play the build-out':'Pause the build-out'); }
+    v.addEventListener('play',mark); v.addEventListener('pause',mark);
+    b.addEventListener('click',function(){ if(v.paused){stopped=false;play();} else {stopped=true;v.pause();} });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen&&!stopped) play(); else if(!seen) v.pause(); },{threshold:.25}).observe(v);
+    } else if(!stopped) play();
+  })();
+  </script>
+</div>
+
 <!-- ── TICKER ─────────────────────────────────────────────────── -->
 <div class="ticker-wrap">
   <div class="ticker-inner">
@@ -2213,25 +2269,25 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE TENANT IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
     <span class="ticker-item">LOI TO CERTIFICATE OF OCCUPANCY<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">RFIS &amp; SUBMITTALS<span class="sep">//</span></span>
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE TENANT IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
     <span class="ticker-item">LOI TO CERTIFICATE OF OCCUPANCY<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">RFIS &amp; SUBMITTALS<span class="sep">//</span></span>
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE TENANT IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
     <span class="ticker-item">LOI TO CERTIFICATE OF OCCUPANCY<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">RFIS &amp; SUBMITTALS<span class="sep">//</span></span>
     <span class="ticker-item">WHO HOLDS THE BALL — AND FOR HOW LONG<span class="sep">//</span></span>
     <span class="ticker-item" style="color:var(--cyan);">AUTOMATIC COURT VISION TRACKING<span class="sep">//</span></span>
     <span class="ticker-item">PERMIT WATCH &amp; INSPECTIONS<span class="sep">//</span></span>
-    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
+    <span class="ticker-item" style="color:var(--cyan);">LESS BUSYWORK. LET THE TENANT IMPROVEMENT TRACKER DO IT FOR YOU<span class="sep">//</span></span>
   </div>
 </div>
 
@@ -2375,7 +2431,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         </div>
 
         <div class="srv-box">
-          <div class="srv-box-title">LESS BUSYWORK. LET THE INTELLIGENCE IMPROVEMENT TRACKER DO IT FOR YOU</div>
+          <div class="srv-box-title">LESS BUSYWORK. LET THE TENANT IMPROVEMENT TRACKER DO IT FOR YOU</div>
           <p class="srv-box-body">Not another platform to manage. Sky reads the project mail, logs what moved, and emails whoever holds the ball until it moves. The architect and engineer get a morning briefing; owners and landlords get a plain-language update — nobody has to chase status.</p>
         </div>
 
@@ -2513,9 +2569,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     </div>
 
     <div class="cr-panel" id="crpanel-who" role="tabpanel" aria-labelledby="crtab-who">
-      <p class="cr-lead">This was not built by software people studying construction. It was built by the <b>project manager and owner&rsquo;s representative running the build shown above</b>. Since 2006, managing commercial properties and building operations, and expanding to tenant improvement (TI) projects across NYC (Manhattan, Bx, Queens) and Orlando, where a missed delivery date is not a scheduling inconvenience but a line on somebody&rsquo;s rent roll.</p>
+      <p class="cr-lead">This was not built by software people studying construction. It was built by the <b>project manager and owner&rsquo;s representative running the build shown above</b>. Over 20 years managing commercial properties and building operations, and expanding to tenant improvement (TI) projects across NYC (Manhattan, Bx, Queens) and Orlando, where a missed delivery date is not a scheduling inconvenience but a line on somebody&rsquo;s rent roll.</p>
       <div class="cr-stats">
-        <div class="cr-stat"><div class="cr-n">2006</div><div class="cr-l">Managing commercial properties since</div></div>
+        <div class="cr-stat"><div class="cr-n">20+</div><div class="cr-l">Years managing commercial properties</div></div>
         <div class="cr-stat"><div class="cr-n">40+</div><div class="cr-l">Projects delivered</div></div>
         <div class="cr-stat"><div class="cr-n">13M</div><div class="cr-l">Sq ft of commercial space managed</div></div>
         <div class="cr-stat"><div class="cr-n">PM</div><div class="cr-l">and owner&rsquo;s rep &mdash; the seat that carries the date</div></div>
@@ -2815,11 +2871,11 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       if(dotsEl){
         var makeDot=function(st,i){
           var bg,col,bdr;
-          if(i<_s){bg='#c5e8f5';col='#0a1628';bdr='#00c8e8';}
+          if(i<_s){bg='#5fdcf2';col='#0a1628';bdr='#00c8e8';}
           else if(i===_s){
             if(_delayed){bg='rgba(229,62,62,.85)';col='#ffffff';bdr='#e53e3e';}
-            else{bg='#c5e8f5';col='#0a1628';bdr='#00c8e8';}
-          }else{bg='#c5e8f5';col='rgba(10,22,40,.5)';bdr='rgba(0,200,232,.35)';}
+            else{bg='#00c8e8';col='#0a1628';bdr='#00c8e8';}
+          }else{bg='#a6ebf8';col='rgba(10,22,40,.68)';bdr='rgba(0,200,232,.7)';}
           var ico=i===STAGES.length-1?'🏆':i===STAGES.length-2?'🎯':i<_s?'✓':i===_s&&_delayed?'🚨':''+(i+1);
           var stealBadge=st.steal?'<span style="position:absolute;top:-5px;right:-5px;font-size:9px;line-height:1;">⚡</span>':'';
           return '<div onclick="csOpenModal('+i+')" style="position:relative;background:'+bg+';border:1px solid '+bdr+';border-radius:6px;padding:6px 11px;font-family:\'Orbitron\',sans-serif;font-size:8px;font-weight:700;color:'+col+';letter-spacing:.5px;cursor:pointer;transition:all .3s;user-select:none;" onmouseover="this.style.transform=\'scale(1.05)\'" onmouseout="this.style.transform=\'scale(1)\'">'+ico+' '+st.name.toUpperCase()+stealBadge+'</div>';
@@ -3059,21 +3115,21 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       for(var i=0;i<items.length;i++){
         var el=items[i];
         if(i===stageIdx){
-          el.style.background='#c5e8f5';
+          el.style.background='#00c8e8';
           el.style.borderColor='#00c8e8';
           el.style.color='#0a1628';
           el.style.transform='scale(1.08)';
           el.style.boxShadow='0 0 14px rgba(0,200,232,.6)';
         }else if(i<stageIdx){
-          el.style.background='#c5e8f5';
+          el.style.background='#5fdcf2';
           el.style.borderColor='#00c8e8';
           el.style.color='#0a1628';
           el.style.transform='scale(1)';
           el.style.boxShadow='none';
         }else{
-          el.style.background='#c5e8f5';
-          el.style.borderColor='rgba(0,200,232,.35)';
-          el.style.color='rgba(10,22,40,.5)';
+          el.style.background='#a6ebf8';
+          el.style.borderColor='rgba(0,200,232,.7)';
+          el.style.color='rgba(10,22,40,.68)';
           el.style.transform='scale(1)';
           el.style.boxShadow='none';
         }
@@ -7193,5 +7249,7 @@ window._clientSkyToggle = () => {
 window._stopClientSky = stopClientSky;
 </script>
 
+<!-- The homepage in 3D (clock, dashboard charts, the court, the slip cost). Without WebGL the flat versions stay. -->
+<script type="module" src="/js/home-3d.js?v=1"></script>
 </body>
 </html>

@@ -2263,9 +2263,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <span class="rcd-build-note">Illustrative 3D build-out</span>
       </div>
       <div class="rcd-steps" role="group" aria-label="Jump to a step of the build-out">
-        <button type="button" class="rcd-step on" data-at="0"><b>1</b><span>Every trade</span><i></i></button>
+        <button type="button" class="rcd-step on" data-at="0"><b>1</b><span>Architectural &amp; MEP Build</span><i></i></button>
         <button type="button" class="rcd-step" data-at="8"><b>2</b><span>Stacked into one</span><i></i></button>
-        <button type="button" class="rcd-step" data-at="13"><b>3</b><span>Move-in ready</span><i></i></button>
+        <button type="button" class="rcd-step" data-at="13"><b>3</b><span>RCD Move-in ready</span><i></i></button>
       </div>
       <style>
         /* the project box as one thick pane of glass, the build edge to edge inside it (Victor 2026-12-10) */
@@ -2320,8 +2320,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection&&navigator.connection.saveData);
     var stopped=!!calm;   // the visitor's own pause wins over scrolling back into view
     v.muted=true;
-    v.poster='/media/buildout-'+size+'-'+(calm?'ready':'start')+'.jpg?v=4';
-    v.src='/media/buildout-'+size+'.mp4?v=4';
+    v.poster='/media/buildout-'+size+'-'+(calm?'ready':'start')+'.jpg?v=5';
+    v.src='/media/buildout-'+size+'.mp4?v=5';
     var seen=false;
     function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
     function mark(){ b.classList.toggle('paused',v.paused); b.setAttribute('aria-label',v.paused?'Play the build-out':'Pause the build-out'); }
@@ -2329,7 +2329,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     b.addEventListener('click',function(){ if(v.paused){stopped=false;play();} else {stopped=true;v.pause();} });
     var steps=[].slice.call(document.querySelectorAll('.rcd-step')), raf=0;
     function paint(){
-      var SLOW=1.5, t=(v.currentTime||0)/SLOW, k, p;
+      var SLOW=2, t=(v.currentTime||0)/SLOW, k, p;
       if(t>=16){k=0;p=(t-16)/10;} else if(t<8){k=0;p=(t+2)/10;} else if(t<12.1){k=1;p=(t-8)/4.1;} else {k=2;p=(t-12.1)/3.9;}
       steps.forEach(function(s,i){ s.classList.toggle('on',i===k); s.lastElementChild.style.transform='scaleX('+(i===k?Math.min(1,p):0)+')'; });
     }
@@ -2337,7 +2337,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     v.addEventListener('play',function(){ if(!raf) raf=requestAnimationFrame(tick); });
     v.addEventListener('seeked',paint);
     steps.forEach(function(s){ s.addEventListener('click',function(){
-      var at=1.5*+s.getAttribute('data-at'); stopped=false;
+      var at=2*+s.getAttribute('data-at'); stopped=false;
       var go=function(){ v.currentTime=at; play(); };
       if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.load(); }
     }); });

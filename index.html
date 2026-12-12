@@ -354,6 +354,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 /* Two lines so the words can run large without touching the artwork (Victor 2026-12-11: bigger). */
 @media(min-width:601px){.hero-headline{white-space:nowrap;width:max-content;align-self:center;}.hero-headline .hl-co{display:block;}}
 @media(max-width:600px){.hero-headline .hl-co{background-image:linear-gradient(96deg,#0a2350 0%,#0b56a6 15%,#0a9bdc 29%,#00c8e8 42%,#7be6f8 51%,#00c8e8 60%,#0a9bdc 74%,#0b56a6 88%,#0a2350 100%);}}
+/* Section headings share the hero headline's look: navy letters, with the sky-blue/white blend on the key words (Victor 2026-12-11). */
+.hl-head{color:#0a2350 !important;font-weight:900;}
+.hl-blend.hl-blend{display:inline-block;color:#0a2350;}
+/* Same look on the dark navy sections: white letters, the blend runs light to cyan to light. */
+.hl-head.hl-dark{color:#fff !important;}
+.hl-dark .hl-blend.hl-blend{color:#fff;background:linear-gradient(96deg,#ffffff 0%,#bff3fd 18%,#00c8e8 40%,#00a9d4 50%,#00c8e8 60%,#bff3fd 82%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hl-blend.hl-blend{background:linear-gradient(96deg,#0a2350 0%,#0b56a6 12%,#0a9bdc 25%,#00c8e8 38%,#8aeafa 47%,#ffffff 51%,#8aeafa 55%,#00c8e8 64%,#0a9bdc 77%,#0b56a6 89%,#0a2350 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(10,35,80,.6));}
+}
+@media(max-width:600px){.hl-blend.hl-blend{background-image:linear-gradient(96deg,#0a2350 0%,#0b56a6 15%,#0a9bdc 29%,#00c8e8 42%,#7be6f8 51%,#00c8e8 60%,#0a9bdc 74%,#0b56a6 88%,#0a2350 100%);}}
 .hero-body-line{font-family:system-ui,sans-serif;font-size:clamp(14px,1.1vw,17px);font-weight:400;letter-spacing:0;color:rgba(10,22,40,0.66);text-align:center;text-transform:none;width:100%;max-width:580px;margin:16px auto 30px;line-height:1.62;}
 .hero-autopilot{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:36px;width:100%;}
 .hero-autopilot-svg{flex:0 0 70px;width:70px;height:3px;overflow:visible;}
@@ -2730,7 +2740,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
   <div style="text-align:center;padding:0 40px 36px;max-width:820px;margin:0 auto;margin-top:0px;">
     <div class="dash-badge">ACCOUNTABILITY PLATFORM</div>
-    <h2 class="dash-title"><span>PROJECT TRACKER</span> DASHBOARD</h2>
+    <h2 class="dash-title hl-head"><span class="hl-blend">PROJECT TRACKER</span> DASHBOARD</h2>
     <p class="dash-sub" style="max-width:700px;margin:0 auto;font-size:14px;line-height:1.8;">Track every project from Tenant Improvement Build Out, Capital Project, or Building Improvement — from concept to completion. The only accountability platform that is automated, has an AI agent as your accountability referee, and gives you a real-time visual so you always <strong style="color:#0a1628;">KNOW WHOSE COURT THE BALL IS ON.</strong></p>
   </div>
 
@@ -4016,7 +4026,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <section id="dashboard">
   <div class="dashboard-inner">
     <div class="dash-badge">REAL-TIME INTELLIGENCE</div>
-    <h2 class="dash-title">YOUR TI PROJECT <span>DASHBOARD</span></h2>
+    <h2 class="dash-title hl-head hl-dark">YOUR TI PROJECT <span class="hl-blend">DASHBOARD</span></h2>
     <p class="dash-sub">Built for one kind of job: the Tenant Improvement build-out. Every approval, submittal and inspection has an owner and a clock — so the days that turn into free-rent credits get caught while they are still just days.</p>
 
     <div class="kpi-grid">
@@ -4154,8 +4164,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 #sprc .eyebrow::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);box-shadow:0 0 12px var(--accent);}
 #sprc h1{font-family:var(--font-display);font-size:clamp(29px,4.3vw,46px);font-weight:700;margin:14px 0 12px;letter-spacing:-.01em;text-wrap:balance;max-width:18ch;}
 #sprc h1 em{color:var(--accent-ink);font-style:normal;}
-#sprc h1#sprc-hook{font-family:"Orbitron",var(--font-display);font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:1px;text-transform:uppercase;line-height:1.2;max-width:none;color:var(--text);}
-#sprc h1#sprc-hook span{color:var(--accent-ink);}
+#sprc h1#sprc-hook{font-family:"Orbitron",var(--font-display);font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:1px;text-transform:uppercase;line-height:1.2;max-width:none;color:#0a2350;}
+#sprc h1#sprc-hook span{color:#0a2350;}
 #sprc .lede{color:var(--text-dim);max-width:64ch;font-size:16px;margin:0 0 6px;}
 #sprc .disclaimer{color:var(--text-faint);font-size:12.5px;max-width:64ch;margin:0 0 34px;}
 #sprc .roles{display:flex;gap:8px;margin:26px 0 38px;flex-wrap:wrap;}
@@ -4291,7 +4301,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <div class="wrap">
 
   <div class="eyebrow" id="sprc-eyebrow">🏢 For the Landlord / Developer</div>
-  <h1 id="sprc-hook">WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR PROJECT?<br><span>PROTECT YOUR RENT COMMENCEMENT?</span></span></h1>
+  <h1 id="sprc-hook">WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR PROJECT?<br><span class="hl-blend">PROTECT YOUR RENT COMMENCEMENT?</span></span></h1>
   <p class="lede" id="sprc-lede">Your build-out, your numbers. This is the rent and carrying cost a delay actually takes off the table.</p>
   <p class="disclaimer">Illustrative estimate only, built from the assumptions shown next to each slider. Actual numbers vary by project, team, and how the work is run. No pricing here — that's a conversation for the walkthrough.</p>
 
@@ -4637,7 +4647,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     var hook = document.getElementById('sprc-hook');
     if (!hook.dataset.base) hook.dataset.base = hook.innerHTML;
     hook.innerHTML = (role === 'ae' || role === 'gc')
-      ? 'WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR CLIENT?<br><span>PROTECT THEIR RENT COMMENCEMENT?</span></span>'
+      ? 'WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR CLIENT?<br><span class="hl-blend">PROTECT THEIR RENT COMMENCEMENT?</span></span>'
       : hook.dataset.base;
     document.getElementById('sprc-lede').textContent = r.lede;
     applyTheme(role);
@@ -4660,7 +4670,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <section id="ti-workflow" class="pipeline-section orange-section" style="background:linear-gradient(to right,#c5e8f5 0%,#d6eef8 38%,#e9f6fd 100%);border-top:2px solid var(--cyan);">
   <div class="pipeline-inner">
     <div class="cs-badge">TENANT IMPROVEMENT</div>
-    <h2 class="cs-title">AUTOMATION WORKFLOW</h2>
+    <h2 class="cs-title hl-head">AUTOMATION <span class="hl-blend">WORKFLOW</span></h2>
     <p class="cs-sub">From executed lease to Certificate of Occupancy — every document, approval and inspection routed to whoever holds the ball.</p>
     <div class="pipeline-filter-pills">
       <button class="filter-pill active b3 b3-quiet b3-sm">WHAT COMES IN</button>
@@ -4828,7 +4838,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <!-- Video Vault moved behind sign-in — it lives on the Skyrise Pro admin dashboard only. -->
 <section id="demo-section">
   <div class="demo-inner">
-    <h2 class="demo-title">WANT TO SEE IT WORK?<br><span style="color:var(--cyan);font-size:.75em;">RIGHT NOW.</span></h2>
+    <h2 class="demo-title hl-head hl-dark">WANT TO SEE IT WORK?<br><span class="hl-blend" style="font-size:.75em;">RIGHT NOW.</span></h2>
     <p class="demo-sub">Let's walk you through one Court Vision build in three parts —<br>the tracker, the automation behind it, and the film it ends with. Live.</p>
     <a href="demo.html" class="demo-launch-btn b3">
       <span class="play-icon">▶</span>
@@ -4871,7 +4881,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <!-- ── PRICING ────────────────────────────────────────────────── -->
 <section id="pricing">
   <div class="pricing-inner">
-    <h2 class="pricing-title">How much does it cost?</h2>
+    <h2 class="pricing-title hl-head">How much <span class="hl-blend">does it cost?</span></h2>
     <p class="pricing-sub">EVERYTHING IT TAKES TO SET UP THE JOB AND SEE IT THROUGH TO CERTIFICATE OF OCCUPANCY</p>
 
     <div class="cvp-card">

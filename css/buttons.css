@@ -17,7 +17,7 @@
   background:linear-gradient(180deg,#24457a 0%,#10264e 100%) !important;color:#f2f8fd !important;}
 .b3-sm{--edge:3px;}
 /* a choice that is switched on takes the main look */
-.b3-quiet:is(.active,.selected,[aria-pressed="true"]),.b3-dark:is(.active,.auto-pick,.video-pick,.court-pick){--under:#00a9cf;--ring:inset 0 1.5px 0 rgba(255,255,255,.5);--cast:rgba(6,24,56,.34);
+.b3-quiet:is(.active,.selected,.on,[aria-pressed="true"],[aria-selected="true"]),.b3-dark:is(.active,.on,.auto-pick,.video-pick,.court-pick,[aria-selected="true"]){--under:#00a9cf;--ring:inset 0 1.5px 0 rgba(255,255,255,.5);--cast:rgba(6,24,56,.34);
   background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 46%),linear-gradient(100deg,#0a2350 0%,#0b478e 46%,#0a82c6 78%,#05bbe0 100%) !important;color:#fff !important;}
 @media (hover:hover){.b3:not(:disabled):hover{transform:translateY(-1px) !important;filter:brightness(1.07) saturate(1.06);opacity:1 !important;}}
 .b3:not(:disabled):active{--edge:1px;transform:translateY(3px) !important;filter:brightness(.97);}

@@ -246,6 +246,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .nav-signin:hover{color:var(--cyan);}
 .nav-signup{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;color:#0d1526;text-decoration:none;cursor:pointer;background:none;border:none;transition:color .2s;}
 .nav-signup:hover{color:var(--cyan);}
+.nav-signin.b3,.nav-signup.b3{padding:7px 14px;font-size:10.5px;font-weight:700;letter-spacing:1px;}
+.nav-signin.b3:hover,.nav-signup.b3:hover{color:#0c3f85 !important;}
 .nav-get-started{background:var(--navy2);color:#fff;border:1.5px solid var(--navy2);border-radius:8px;padding:6px 14px;font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:all .2s;white-space:nowrap;}
 .nav-get-started:hover{background:var(--cyan);color:#000;}
 /* Phone-only shortcut over to the app. Floating rather than in the nav — once the logo
@@ -502,7 +504,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .rcd-body{text-align:left;}
 @media(max-width:1024px){.rcd{grid-template-columns:1fr;justify-items:center;}.rcd-body{text-align:center;}}
 @media(max-width:640px){.rcd-left{flex-direction:column;gap:18px;}.rcd-units{justify-content:center;}}
-.lb-tabs{display:flex;gap:4px;margin:30px 0 0;border-bottom:1px solid rgba(10,22,40,.12);}
+.lb-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding-bottom:8px;}
 .lb-tab{appearance:none;background:none;border:none;cursor:pointer;font-family:'Orbitron',sans-serif;
   font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(10,22,40,.42);
   padding:11px 15px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;}
@@ -530,7 +532,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   background:linear-gradient(135deg,#0a1628 0%,#102743 55%,#0a1628 100%);
   border-top:2px solid var(--cyan);border-bottom:2px solid var(--cyan);}
 .cr-inner{max-width:1060px;margin:0 auto;}
-.cr-tabs{display:flex;gap:4px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.14);}
+.cr-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;padding-bottom:8px;}
 .cr-tab{appearance:none;background:none;border:none;cursor:pointer;font-family:'Orbitron',sans-serif;
   font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,225,240,.45);
   padding:12px 16px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;}
@@ -1616,8 +1618,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <a href="dashboard-3d.html" class="nav-link-inline" style="margin-left:14px;">3D DASHBOARD</a>
     <a href="/walkthrough" class="nav-link-inline" style="margin-left:14px;">WALK THE BUILD-OUT</a>
     <div class="nav-sep"></div>
-    <button class="nav-signin" onclick="window.location.href='https://app.skyrisepro.ai/command-center.html'">SIGN IN</button>
-    <button class="nav-signup" onclick="openModal('signup')">SIGN UP</button>
+    <button class="nav-signin b3 b3-quiet b3-sm" onclick="window.location.href='https://app.skyrisepro.ai/command-center.html'">SIGN IN</button>
+    <button class="nav-signup b3 b3-quiet b3-sm" onclick="openModal('signup')">SIGN UP</button>
     <a href="demo.html" class="nav-demo-btn b3 b3-quiet b3-sm"><span class="play">▶</span> DEMO</a>
     <a href="#" onclick="openModal('cre-iq');return false;" class="nav-get-started b3 b3-dark b3-sm">GET STARTED</a>
   </div>
@@ -1999,7 +2001,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <div class="cal-service-grid">
         <button type="button" class="cal-service-btn b3 b3-dark" id="svc-court" style="grid-column:1 / -1;"
                 onclick="calSelectService('Court Vision - Project Tracker',this,'court')">
-          COURT VISION — PROJECT TRACKER
+          COURT VISION
           <span class="cal-service-sub">LOI to C.O. — RFIs, submittals, permits and inspections</span>
         </button>
         <button type="button" class="cal-service-btn b3 b3-dark" id="svc-auto"
@@ -2294,9 +2296,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <span class="rcd-build-note">Illustrative 3D build-out</span>
       </div>
       <div class="rcd-steps" role="group" aria-label="Jump to a step of the build-out">
-        <button type="button" class="rcd-step on" data-at="0"><b>1</b><span>Architectural &amp; MEP Build</span><i></i></button>
-        <button type="button" class="rcd-step" data-at="8"><b>2</b><span>Stacked into one</span><i></i></button>
-        <button type="button" class="rcd-step" data-at="13"><b>3</b><span>RCD Move-in ready</span><i></i></button>
+        <button type="button" class="rcd-step on b3 b3-quiet b3-sm" data-at="0"><b>1</b><span>Architectural &amp; MEP Build</span><i></i></button>
+        <button type="button" class="rcd-step b3 b3-quiet b3-sm" data-at="8"><b>2</b><span>Stacked into one</span><i></i></button>
+        <button type="button" class="rcd-step b3 b3-quiet b3-sm" data-at="13"><b>3</b><span>RCD Move-in ready</span><i></i></button>
       </div>
       <style>
         /* the project box as one thick pane of glass, the build edge to edge inside it (Victor 2026-12-10) */
@@ -2439,8 +2441,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     </div>
 
     <div class="lb-tabs" role="tablist">
-      <button class="lb-tab" role="tab" id="tab-clk" aria-controls="panel-clk" aria-selected="true" onclick="lbTab('clk')">Money on the clock</button>
-      <button class="lb-tab" role="tab" id="tab-upd" aria-controls="panel-upd" aria-selected="false" onclick="lbTab('upd')">Latest updates</button>
+      <button class="lb-tab b3 b3-quiet b3-sm" role="tab" id="tab-clk" aria-controls="panel-clk" aria-selected="true" onclick="lbTab('clk')">Money on the clock</button>
+      <button class="lb-tab b3 b3-quiet b3-sm" role="tab" id="tab-upd" aria-controls="panel-upd" aria-selected="false" onclick="lbTab('upd')">Latest updates</button>
     </div>
 
     <div class="lb-panel" id="panel-clk" role="tabpanel" aria-labelledby="tab-clk">
@@ -2569,7 +2571,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
     <!-- Header -->
     <div style="text-align:center;margin-bottom:20px;padding-top:8px;">
-      <div style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;color:rgba(0,200,232,.6);letter-spacing:3px;margin-bottom:8px;">COURT VISION — PROJECT TRACKER</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;color:rgba(0,200,232,.6);letter-spacing:3px;margin-bottom:8px;">COURT VISION</div>
       <h2 style="font-family:'Orbitron',sans-serif;font-size:clamp(18px,3vw,28px);font-weight:900;color:#e8f8ff;letter-spacing:1px;margin:0 0 6px;">WATCH THE DEAL MOVE</h2>
       <p style="font-family:'Orbitron',sans-serif;font-size:9px;color:rgba(0,200,232,.6);letter-spacing:2px;margin:0;">STAGE BY STAGE &nbsp;·&nbsp; PLAYER BY PLAYER &nbsp;·&nbsp; SKY NARRATES EVERY PASS</p>
     </div>
@@ -2637,10 +2639,10 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <section id="cred">
   <div class="cr-inner">
     <div class="cr-tabs" role="tablist">
-      <button class="cr-tab" role="tab" id="crtab-who" aria-controls="crpanel-who" aria-selected="true" onclick="crTab('who')">Who runs this</button>
-      <button class="cr-tab" role="tab" id="crtab-rec" aria-controls="crpanel-rec" aria-selected="false" onclick="crTab('rec')">The record you keep</button>
-      <button class="cr-tab" role="tab" id="crtab-facts" aria-controls="crpanel-facts" aria-selected="false" onclick="crTab('facts')">Industry facts</button>
-      <button class="cr-tab" role="tab" id="crtab-faq" aria-controls="crpanel-faq" aria-selected="false" onclick="crTab('faq')">FAQ&rsquo;s</button>
+      <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-who" aria-controls="crpanel-who" aria-selected="true" onclick="crTab('who')">Who runs this</button>
+      <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-rec" aria-controls="crpanel-rec" aria-selected="false" onclick="crTab('rec')">The record you keep</button>
+      <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-facts" aria-controls="crpanel-facts" aria-selected="false" onclick="crTab('facts')">Industry facts</button>
+      <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-faq" aria-controls="crpanel-faq" aria-selected="false" onclick="crTab('faq')">FAQ&rsquo;s</button>
     </div>
 
     <div class="cr-panel" id="crpanel-who" role="tabpanel" aria-labelledby="crtab-who">
@@ -2785,7 +2787,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
   <!-- HEADER BOX inside the cyan frame -->
   <div class="home-court-header">
-    <h2 style="font-family:'Orbitron',sans-serif;font-size:clamp(18px,2.8vw,28px);font-weight:900;color:#0a1628;letter-spacing:2px;margin:0 0 6px;">COURT VISION — PROJECT TRACKER</h2>
+    <h2 style="margin:0 0 10px;line-height:0;"><img src="assets/court-vision-logo-3d.svg?v=1" alt="Court Vision" style="display:block;margin:0 auto;width:min(540px,92%);height:auto;"></h2>
     <p style="font-family:system-ui,sans-serif;font-size:13px;color:rgba(10,22,40,.5);margin:0;">From concept to completion — Tenant Build Outs, Capital and Building Improvements</p>
   </div>
 

@@ -1084,6 +1084,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .demo-part-name{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;margin-bottom:8px;}
 .demo-part-desc{font-family:system-ui,sans-serif;font-size:12.5px;color:rgba(175,215,232,.72);margin:0;line-height:1.6;}
 .demo-part-arrow{align-self:center;color:#0d8fa8;font-size:20px;flex:0 0 auto;}
+/* four parts: two by two on a tablet */
+@media (min-width:701px) and (max-width:1024px){.demo-parts{flex-wrap:wrap;gap:14px;}#demo-section .demo-part{flex:1 1 40%;max-width:none;}.demo-part-arrow{display:none;}}
 @media(max-width:760px){
   .demo-parts{flex-direction:column;align-items:center;}
   .demo-part{max-width:none;width:100%;}
@@ -3113,7 +3115,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           if(wf)wf.scrollIntoView({behavior:'smooth',block:'start'});
         },1800);
       }else if(type==='cinematic'){
-        narrate('Here is the last part. At every phase of work, from demolition to the final walkthrough, photos are taken on site and tagged to that phase. When the job closes, they are cut into one film that showcases the finished construction and the players who built it. That film goes in the video vault and keeps working long after the punch list is done.',false);
+        narrate('Here is the last part. At every phase of work, from demolition to the final walkthrough, photos are taken on site and tagged to that phase. When the job closes, they are cut into one film that showcases the finished construction and the players who built it. That film goes in the video vault and keeps working long after the punch list is done. It needs before, during and after pictures, so it depends on the photos taken in the field. Allow about 3 to 4 weeks for the video, at an additional cost of $3,500.',false);
       }
     };
 
@@ -4841,7 +4843,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 <section id="demo-section">
   <div class="demo-inner">
     <h2 class="demo-title hl-head hl-dark">WANT TO SEE IT WORK?<br><span class="hl-blend" style="font-size:.75em;">RIGHT NOW.</span></h2>
-    <p class="demo-sub">Let's walk you through one Court Vision build in three parts —<br>the tracker, the automation behind it, and the film it ends with. Live.</p>
+    <p class="demo-sub">Let's walk you through one Court Vision build in four parts —<br>the tracker, the automation behind it, a space you can walk, and the film it ends with. Live.</p>
     <a href="demo.html" class="demo-launch-btn b3">
       <span class="play-icon">▶</span>
       SEE IT WORK — 60 SECONDS →
@@ -4853,9 +4855,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       </a>
     </div>
 
-    <!-- ── ONE DEMO, THREE PARTS ── -->
+    <!-- ── ONE DEMO, FOUR PARTS ── -->
     <div class="demo-parts-wrap">
-      <div class="demo-parts-label">ONE COURT VISION DEMO · THREE PARTS</div>
+      <div class="demo-parts-label">ONE COURT VISION DEMO · FOUR PARTS</div>
       <div class="demo-parts">
         <div class="cs-demo-card demo-part" onclick="document.getElementById('court-demo').scrollIntoView({behavior:'smooth',block:'start'})">
           <div class="demo-part-num">01</div>
@@ -4869,8 +4871,14 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           <p class="demo-part-desc">The same build, behind the board. Lease terms, plans, RFIs, submittals and permits come in, and Court Vision routes each one to whoever holds the ball.</p>
         </div>
         <div class="demo-part-arrow" aria-hidden="true">→</div>
-        <div class="cs-demo-card demo-part" onclick="csLaunchDemo('cinematic')">
+        <div class="cs-demo-card demo-part" role="link" tabindex="0" onclick="location.href='/walkthrough'" onkeydown="if(event.key==='Enter')location.href='/walkthrough'">
           <div class="demo-part-num">03</div>
+          <div class="demo-part-name">WALK THE BUILD-OUT</div>
+          <p class="demo-part-desc">Step inside a sample suite in 3D: watch it go up stage by stage, walk the rooms and see where each open item sits.</p>
+        </div>
+        <div class="demo-part-arrow" aria-hidden="true">→</div>
+        <div class="cs-demo-card demo-part" onclick="csLaunchDemo('cinematic')">
+          <div class="demo-part-num">04</div>
           <div class="demo-part-name">CLOSEOUT FILM</div>
           <p class="demo-part-desc">Photos are taken at every phase of work. At closeout they are cut into one film that showcases the finished construction and the players who built it.</p>
         </div>
@@ -4935,7 +4943,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
             <li class="price-feature"><span class="price-check">✓</span>Punch list through Certificate of Occupancy</li>
             <li class="price-feature"><span class="price-check">✓</span>Field photos tagged to every phase of work</li>
             <li class="price-feature"><span class="price-check">✓</span>Full audit trail — who was told what, and when</li>
-            <li class="price-feature"><span class="price-check">✓</span>Cinematic closeout film of the finished build and its players</li>
+            <li class="price-feature"><span class="price-check">+</span>Cinematic closeout film of the finished build and its players — additional $3,500</li>
           </ul>
         </div>
       </div>
@@ -6499,7 +6507,7 @@ function skyGetResponseFallback(input){
   if(skyHas(q,['industry','industries','what industries','who do you work with','what businesses']))
     return "We work on commercial tenant improvement build-outs — general contractors, developers, landlords, architects, engineers, project managers and the tenants taking the space. If you're building out commercial space, you're who this was made for.";
   if(skyHas(q,['demo','show me','see it','example','showcase','video','watch']))
-    return "There's a live demo on this page — one Court Vision build in three parts: the tracker, the automation behind it, and the film the job ends with. Scroll to 'Want To See It Work' and press start. I'll narrate it.";
+    return "There's a live demo on this page — one Court Vision build in four parts: the tracker, the automation behind it, a sample space you can walk, and the film the job ends with. Scroll to 'Want To See It Work' and press start. I'll narrate it.";
   if(skyHas(q,['thank','thanks','appreciate','awesome','great','perfect','sounds good']))
     return "My pleasure. If you've got a build coming up, the demo on this page is the fastest way to see how it runs — or book a 15-minute TI strategy call and we'll scope yours. I'm right here either way.";
   // Public default

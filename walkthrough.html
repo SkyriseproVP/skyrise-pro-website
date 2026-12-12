@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/walkthrough.css">
+<link rel="stylesheet" href="/css/walkthrough.css?v=3">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -31,6 +31,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg><span class="lbl">Plan view</span></button>
     <button class="btn b3 b3-quiet b3-sm" id="btn-walk" type="button" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M12 15l-1-5 4 1 2 3M11 10l-3 2-1 3"/></svg><span class="lbl" id="walk-lbl">Walk it ▶</span></button>
+    <button class="btn b3 b3-quiet b3-sm" id="btn-items" type="button" aria-pressed="false" aria-label="Open action items">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4L17 12H5"/></svg><span class="lbl">Open items</span><span class="bd" id="items-n"></span></button>
     <button class="btn btn-icon b3 b3-quiet b3-sm" id="btn-replay" type="button" aria-label="Replay the build" title="Replay the build">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
   </div>
@@ -58,6 +60,12 @@
   <button class="btn btn-wide b3 b3-quiet b3-sm" id="btn-back" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to plan</button>
 </aside>
+<aside class="items glass" id="items" aria-label="Open action items" hidden>
+  <div class="pn-head"><span class="k">Open action items</span><span class="s" id="it-count"></span></div>
+  <div class="it-filter" id="it-filter"></div>
+  <div class="it-list" id="it-list"></div>
+</aside>
+
 <div class="stack-lbls" id="stack-lbls" aria-hidden="true"></div>
 
 <div class="tag glass" id="tag" role="dialog" aria-live="polite" hidden>
@@ -127,6 +135,17 @@
   </div>
 </section>
 
-<script type="module" src="/js/walkthrough/main.js"></script>
+<script>
+/* Part 3 of the demo (demo.html sends ?demo=1): say so, and offer part 4. */
+if (new URLSearchParams(location.search).get('demo') === '1') {
+  document.querySelector('.wt-title .k').textContent = 'Part 3 of 4 · Demo';
+  const next = document.createElement('a');
+  next.className = 'btn b3 b3-sm'; next.id = 'btn-next'; next.href = 'demo.html?part=4';
+  next.setAttribute('aria-label', 'Part 4: the closeout film');
+  next.innerHTML = '<span class="nx-long">Part 4 &middot; </span>Film &rarr;';
+  document.querySelector('.wt-actions').appendChild(next);
+}
+</script>
+<script type="module" src="/js/walkthrough/main.js?v=3"></script>
 </body>
 </html>

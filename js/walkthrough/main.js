@@ -15,6 +15,7 @@ import { buildTrades } from './trades.js';
 import { TRADES, roomById } from './tradeData.js';
 import { createWalk } from './walk.js';
 import { createTimeline } from './timeline.js';
+import { buildItems, OPEN_ITEMS, KINDS } from './items.js';
 
 const $ = (s) => document.querySelector(s);
 const qs = new URLSearchParams(location.search);
@@ -149,6 +150,8 @@ async function build() {
   phase = 'plan';
   renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;   // the scene is still now: bake the shadow once
   if (mode === 'plan') { $('#trades').hidden = false; TL?.show(true); }
+  // Part 3 of the demo opens with the open-item pins already showing.
+  if (demoItems && mode === 'plan' && !itemsOn) { demoItems = false; itemBtn.click(); }
 }
 $('#btn-replay').addEventListener('click', () => {
   if (!S || mode !== 'plan') return;
@@ -163,6 +166,8 @@ Promise.all([...loads, env]).then(() => {
   S = buildSuite(scene, M, models, { mobile });
   T = buildTrades(scene, S);
   setupTrades();
+  I = buildItems(scene);
+  setupItems();
   walk = createWalk({ camera, controls, renderer, scene, S, T, tween, easeIO, reduce, homePose, planFov,
     tradesOn: () => on.size > 0, pickTrade: (r) => T.pick(r), showTag, hideTag, onMode: setMode });
   TL = createTimeline({ S, tween, easeIO, reduce, drawTrade, camera,
@@ -174,6 +179,7 @@ Promise.all([...loads, env]).then(() => {
       if (mode === 'plan' && phase === 'plan') $('#trades').hidden = s < TL_LAST;
       $('#tl-trades').hidden = s < TL_LAST;
       if (s < TL_LAST) setTradesOpen(false);
+      refreshItems(s);
       syncUI();
     } });
   const p = homePose();
@@ -221,6 +227,7 @@ const HINT = hint.innerHTML;
 function syncUI() {
   trList.querySelectorAll('.tr').forEach((b) => b.setAttribute('aria-checked', on.has(b.dataset.id)));
   if (mode === 'plan' && TL && TL.stage < TL_LAST) hint.innerHTML = '<b>Drag</b> the timeline or press <b>play</b> to watch the build · <b>drag</b> the model to orbit';
+  else if (mode === 'plan' && itemsOn) hint.innerHTML = '<b>Tap</b> a pin for the open item, or <b>pick</b> one from the list';
   else if (mode === 'plan') hint.innerHTML = on.size ? '<b>Tap</b> a pipe, duct or fixture for its spec · <b>drag</b> to orbit' : HINT;
   else if (mode === 'walk') hint.innerHTML = '<b>W A S D</b> or arrows to walk · <b>drag</b> to look · <b>click</b> the floor to go there' + (on.size ? ' · <b>tap</b> a pipe for its spec' : '');
 }
@@ -236,11 +243,13 @@ function showTag(hit) {
   $('#tag-text').textContent = txt.slice(txt.indexOf(' · ') + 3).replace(/\s*\(sample\)$/, '');
   const rm = roomById[hit.item.room];
   $('#tag-room').textContent = rm ? rm.name : '';
+  $('.tag-s').textContent = 'Sample spec · illustrative only';
   tagEl.hidden = false;
+  I?.select(0);
   T.select(hit.trade, hit.index); dirty = 2;
   placeTag();
 }
-function hideTag() { if (!tagSel && tagEl.hidden) return; tagSel = null; tagEl.hidden = true; T?.select(null, -1); dirty = 2; }
+function hideTag() { if (!tagSel && tagEl.hidden) return; tagSel = null; tagEl.hidden = true; T?.select(null, -1); I?.select(0); markRow(0); dirty = 2; }
 const _v = new THREE.Vector3();
 function placeTag() {
   if (!tagSel) return;
@@ -259,9 +268,83 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   if (moved > 6 || dt > 500) return;
   const r = renderer.domElement.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+  const item = I?.pick(ray);
+  if (item) return showItem(item);
   const hit = T.pick(ray);
   if (hit) showTag(hit); else hideTag();
 });
+
+/* open action items (sample): pins on the model and the list beside it */
+let I = null, itemsOn = false, itemFilter = null;
+let demoItems = new URLSearchParams(location.search).get('demo') === '1';
+const itemsBox = $('#items'), itemList = $('#it-list'), itemBtn = $('#btn-items');
+function markRow(n) { itemList.querySelectorAll('.it').forEach((r) => r.classList.toggle('sel', +r.dataset.n === n)); }
+function refreshItems(stage = TL?.stage) {
+  if (!I) return;
+  const show = itemsOn && (mode === 'walk' || (mode === 'plan' && stage === TL_LAST));
+  I.setWalking(mode === 'walk'); I.show(show); itemsBox.hidden = !show;
+  itemBtn.setAttribute('aria-pressed', String(itemsOn));
+  document.body.classList.toggle('items-open', show);
+  dirty = 2;
+}
+function showItem(it) {
+  tagSel = { item: it, point: I.pointOf(it) };
+  const k = KINDS[it.kind];
+  $('#tag-dot').style.background = k.css;
+  $('#tag-trade').textContent = `${k.name} · #${it.n}`;
+  $('#tag-text').textContent = it.title;
+  $('#tag-room').textContent = `${I.roomName(it)} · With: ${it.who} · Open ${it.days} day${it.days === 1 ? '' : 's'}`;
+  $('.tag-s').textContent = 'Sample item · illustrative only';
+  tagEl.hidden = false;
+  T.select(null, -1); I.select(it.n); markRow(it.n); dirty = 2;
+  placeTag();
+}
+function drawItemList() {
+  const rows = OPEN_ITEMS.filter((it) => !itemFilter || it.kind === itemFilter);
+  itemList.innerHTML = rows.map((it) => `<button type="button" class="it" data-n="${it.n}" style="--c:${KINDS[it.kind].css}">
+    <span class="no">${it.n}</span><span class="tx"><b>${it.title}</b><em>${I.roomName(it)} · ${it.who} · ${it.days} day${it.days === 1 ? '' : 's'}</em></span></button>`).join('');
+  $('#it-count').textContent = `${rows.length} open · sample`;
+}
+function setupItems() {
+  $('#items-n').textContent = OPEN_ITEMS.length;
+  const bar = $('#it-filter');
+  [[null, 'All'], ...Object.entries(KINDS).map(([id, k]) => [id, k.name])].forEach(([id, name]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'it-f b3 b3-quiet b3-sm'; b.textContent = name; b.setAttribute('aria-pressed', String(id === null));
+    b.addEventListener('click', () => {
+      itemFilter = id; hideTag(); I.setFilter(id); drawItemList();
+      bar.querySelectorAll('.it-f').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dirty = 2;
+    });
+    bar.append(b);
+  });
+  drawItemList();
+  itemList.addEventListener('click', (e) => {
+    const row = e.target.closest('.it'); if (!row) return;
+    const it = OPEN_ITEMS[+row.dataset.n - 1];
+    if (walk?.active) { markRow(it.n); walk.startNav(it.room); return; }   // walking: follow the arrows to it
+    showItem(it);
+    const az = deg(-32), el = deg(52), d = innerWidth <= 820 ? 120 : 92;
+    const target = new THREE.Vector3(it.x, 3, it.z);
+    const pos = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d).add(target);
+    flyTo({ pos, target }, 800);
+  });
+  itemBtn.addEventListener('click', async () => {
+    if (phase !== 'plan') return;
+    itemsOn = !itemsOn;
+    if (itemsOn && mode === 'stack') await exitStack();
+    if (itemsOn && mode === 'plan' && TL.stage !== TL_LAST) { TL.stopPlay(); await TL.go(TL_LAST, { fast: true }); }
+    if (!itemsOn) hideTag();
+    refreshItems(); syncUI();
+    if (mode === 'plan') flyTo(itemsOn ? itemsPose() : homePose(), 800);
+  });
+}
+// the whole suite, pins included, in the part of the screen the list leaves free
+function itemsPose() {
+  const box = new THREE.Box3().setFromObject(S.slab); box.max.y = 16;
+  const W = innerWidth, H = innerHeight;
+  return fitPose(box, W <= 820 ? 52 : 46, W <= 820 ? { l: 12, r: W - 12, t: 96, b: H * 0.70 - 188 } : { l: 262, r: W - 344, t: 104, b: H - 210 });
+}
 
 /* stack view: slab, partitions, plumbing, power, lighting, HVAC, fire, ceiling, furniture */
 const GAP = 14;
@@ -399,7 +482,7 @@ async function enterStack() {
   if (mode !== 'plan' || phase !== 'plan') return;
   if (TL.stage !== TL_LAST) await TL.go(TL_LAST, { fast: true });
   if (mode !== 'plan') return;
-  mode = 'stack'; hideTag(); TL.show(false);
+  mode = 'stack'; hideTag(); TL.show(false); refreshItems();
   $('#trades').hidden = true; $('#layers').hidden = false; lblBox.hidden = false;
   $('#btn-plan').setAttribute('aria-pressed', 'false');
   hint.innerHTML = '<b>Tap</b> a layer to solo it · <b>tap</b> a part for its spec';
@@ -425,6 +508,7 @@ async function exitStack() {
   mode = 'plan';
   $('#layers').hidden = true; $('#trades').hidden = false; $('#btn-plan').setAttribute('aria-pressed', 'true');
   TL.show(true);
+  refreshItems();
   syncUI();
 }
 $('#tr-all').addEventListener('click', () => { let k = 0; TRADES.forEach((t) => { if (!on.has(t.id)) setTrade(t.id, true, 160 * k++); }); });
@@ -443,6 +527,7 @@ function setMode(m) {
   $('#btn-walk').setAttribute('aria-label', walking ? 'Exit walk' : 'Walk it');
   setGhost(ghostLevel()); hideTag(); syncUI();
   TL?.show(m === 'plan' && phase === 'plan');
+  refreshItems();
 }
 $('#btn-walk').addEventListener('click', async () => {
   if (!walk || phase !== 'plan' || walk.busy) return;

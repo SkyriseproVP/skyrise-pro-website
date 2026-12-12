@@ -67,7 +67,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
 /* ── SCREEN 1: CHOOSER ───────────────────────────────────────── */
 #screen-chooser{justify-content:flex-start;padding:44px 32px 32px;}
 .chooser-inner{
-  width:100%;max-width:900px;display:flex;flex-direction:column;
+  width:100%;max-width:1100px;display:flex;flex-direction:column;
   align-items:center;gap:0;margin:0 auto;
 }
 .chooser-sky-row{
@@ -90,13 +90,13 @@ canvas.orb-canvas{border-radius:50%;display:block;}
 .chooser-headline.visible{opacity:1;}
 
 .chooser-cards{
-  width:100%;max-width:900px;
+  width:100%;max-width:1100px;
   display:flex;flex-wrap:wrap;gap:18px;justify-content:center;
 }
 
 /* ── Demo cards — dark style matching home page ── */
 .chooser-card{
-  flex:1;min-width:220px;max-width:270px;
+  flex:1;min-width:220px;max-width:260px;
   background:linear-gradient(145deg,#071220,#0c1c30);
   border:1.5px solid var(--cyan);
   border-radius:16px;padding:26px 18px;
@@ -961,8 +961,8 @@ canvas.orb-canvas{border-radius:50%;display:block;}
       <div id="chooser-status">Sky is speaking…</div>
     </div>
 
-    <!-- One demo, three parts -->
-    <div class="chooser-headline" id="chooser-headline">ONE COURT VISION BUILD · THREE PARTS</div>
+    <!-- One demo, four parts -->
+    <div class="chooser-headline" id="chooser-headline">ONE COURT VISION BUILD · FOUR PARTS</div>
 
     <div class="chooser-cards">
       <div class="chooser-card" id="card-court" onclick="startPart(1)">
@@ -975,8 +975,13 @@ canvas.orb-canvas{border-radius:50%;display:block;}
         <div class="card-name">AUTOMATION</div>
         <p class="card-desc">The same build, behind the board. Lease, plans, submittals and permits come in, and Sky keeps you on track — routing each one to whoever holds the ball.</p>
       </div>
-      <div class="chooser-card" id="card-video" onclick="startPart(3)">
+      <div class="chooser-card" id="card-walk" role="link" tabindex="0" onclick="startPart(3)" onkeydown="if(event.key==='Enter')startPart(3)">
         <div class="part-num">03</div>
+        <div class="card-name">WALK THE BUILD-OUT</div>
+        <p class="card-desc">Step inside a sample suite in 3D: watch it go up stage by stage, walk the rooms and see where each open item sits.</p>
+      </div>
+      <div class="chooser-card" id="card-video" onclick="startPart(4)">
+        <div class="part-num">04</div>
         <div class="card-name">CINEMATIC VIDEO</div>
         <p class="card-desc">Photos are taken at every phase of work. At closeout they become one film of the finished construction and the players who built it.</p>
       </div>
@@ -989,7 +994,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
 <div class="d-screen" id="screen-court">
   <div class="vdemo-topbar">
     <button class="nav-back-btn b3 b3-quiet b3-sm" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
-    <div class="vdemo-topbar-title">PART 1 OF 3 · COURT VISION</div>
+    <div class="vdemo-topbar-title">PART 1 OF 4 · COURT VISION</div>
     <button class="skip-btn b3 b3-quiet b3-sm" id="court-skip-btn" onclick="courtSkip()">Skip →</button>
   </div>
   <div class="dc-main-row">
@@ -1049,7 +1054,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
   <!-- Top bar -->
   <div class="demo-topbar">
     <button class="nav-back-btn b3 b3-quiet b3-sm" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
-    <div class="demo-topbar-title">PART 2 OF 3 · AUTOMATION</div>
+    <div class="demo-topbar-title">PART 2 OF 4 · AUTOMATION</div>
     <button class="skip-btn b3 b3-quiet b3-sm" id="demo-skip-btn" onclick="demoSkip()">Skip →</button>
   </div>
 
@@ -1177,12 +1182,12 @@ canvas.orb-canvas{border-radius:50%;display:block;}
     <div class="demo-progress-track"><div class="demo-progress-fill" id="demo-progress"></div></div>
   </div>
 
-  <!-- Part 2 → Part 3 hand-off -->
+  <!-- Part 2 → Part 3 (walk) hand-off -->
   <div class="demo-final-cta" id="demo-final-cta">
     <div class="final-badge" id="demo-final-badge">✦ PART 2 COMPLETE</div>
-    <div class="final-headline">NEXT: THE FILM.</div>
+    <div class="final-headline">NEXT: WALK THE SPACE.</div>
     <div class="final-sub">Every item routed to whoever held the ball — nobody had to chase it.</div>
-    <button onclick="goVideoDemoNow()" class="final-btn-sec b3" style="margin-top:14px;">CONTINUE TO PART 3 →</button>
+    <button onclick="goWalkNow()" class="final-btn-sec b3" style="margin-top:14px;">CONTINUE TO PART 3 →</button>
   </div>
 </div>
 
@@ -1196,7 +1201,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
   <!-- Top bar -->
   <div class="vdemo-topbar">
     <button class="nav-back-btn b3 b3-quiet b3-sm" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
-    <div class="vdemo-topbar-title">PART 3 OF 3 · CINEMATIC VIDEO</div>
+    <div class="vdemo-topbar-title">PART 4 OF 4 · CINEMATIC VIDEO</div>
     <button class="skip-btn b3 b3-quiet b3-sm" id="vdemo-skip-btn" onclick="vdemoSkip()">Skip →</button>
   </div>
 
@@ -1234,6 +1239,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
     <div class="vfinal-badge">✦ COURT VISION</div>
     <div class="vfinal-headline">ONE BUILD.<br>TRACKED, RUN AND FILMED.</div>
     <div class="vfinal-sub">One price per project, based on the size of your build — everything it takes to set up the job and see it through to Certificate of Occupancy.</div>
+    <div class="vfinal-sub" style="margin-top:-10px;">The closeout film is an additional $3,500 and takes about 3&ndash;4 weeks, built from before, during and after photos taken in the field.</div>
     <div class="vfinal-sub" style="margin-top:-10px;color:rgba(0,200,232,.85);">Setup runs 2&ndash;3 weeks: the lease details and plan set get loaded, every stakeholder signs on, and the board is live before your first major milestone.</div>
     <a href="index.html#pricing" class="vfinal-btn-primary b3 b3-dark" style="background:var(--navy,#0a1628);color:#fff;margin-bottom:16px;">SEE WHAT'S INCLUDED</a>
     <a href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener" class="vfinal-btn-sec b3" style="margin-bottom:16px;">BOOK A 15-MINUTE TI STRATEGY CALL</a>
@@ -1266,6 +1272,7 @@ let skySpeakToken = 0;
 function sanitizeTTS(t) {
   return t
     .replace(/Skyrise\s+Pro/gi, 'Sky Rise Pro')   // correct pronunciation
+    .replace(/\$3,500/g, 'thirty-five hundred dollars')
     .replace(/\buh,?\s*/gi, '')                    // remove filler sounds
     .replace(/\bum,?\s*/gi, '')
     .replace(/\s{2,}/g, ' ')
@@ -1687,12 +1694,14 @@ function demoAutoNext() {
     const statusEl = document.getElementById('demo-status');
     if (statusEl) { statusEl.textContent = 'Sky is speaking'; statusEl.classList.add('speaking'); }
     const myToken = skySpeakToken + 1;
+    const saidAt = Date.now();
     skySpeak(
-      "Every item you just saw was routed to whoever held the ball, and nobody had to chase it. Now the last part: the film.",
+      "Every item you just saw was routed to whoever held the ball, and nobody had to chase it. Next, walk the space and see where each open item sits.",
       'demo-orb-wrap', () => {
         if (statusEl) statusEl.classList.remove('speaking');
         // Only move on if nothing else took over while Sky was talking.
-        if (myToken === skySpeakToken) setTimeout(goVideoDemo, 400);
+        // With no voice this returns at once, so leave the hand-off card up long enough to read.
+        if (myToken === skySpeakToken) setTimeout(() => { if (myToken === skySpeakToken) goWalk(); }, Math.max(400, 5000 - (Date.now() - saidAt)));
       }
     );
     return;
@@ -1737,13 +1746,15 @@ window.selectDemoNode = (nodeId) => {
 window.demoSkip = () => {
   demoRunning = false; stopSkyAudio(); skySpeakToken++; orbMode = 'idle';
   hideNodePopup();
-  goVideoDemo();
+  goWalk();
 };
 
-window.goVideoDemoNow = () => {
+// Part 3 is the walk, on its own page; it hands back to demo.html?part=4 for the film.
+function goWalk() {
   demoRunning = false; stopSkyAudio(); skySpeakToken++;
-  goVideoDemo();
-};
+  location.href = 'walkthrough.html?demo=1';
+}
+window.goWalkNow = goWalk;
 
 window.replayReel = () => {
   const o = document.getElementById('vdemo-video-overlay');
@@ -1762,13 +1773,13 @@ function showDemoEnd() {
 // ── VIDEO DEMO DATA ───────────────────────────────────────────
 const VPROD_NODES = [
   { icon:'📸', name:'Phase Photos',     sub:'Captured at every phase of work.',
-    script:"At every phase of work, photos are taken on site: demolition, framing, rough-ins and finishes. Each one is tagged to the phase it belongs to." },
+    script:"At every phase of work, photos are taken on site: demolition, framing, rough-ins and finishes. Each one is tagged to the phase it belongs to. The film needs before, during and after pictures, so what goes into it depends on the photos taken in the field." },
   { icon:'🗂️', name:'On the Board',     sub:'The record and the story are one.',
     script:"Every photo lands on the Court Vision board beside its stage, so the project record and the project story are the same thing." },
   { icon:'🎥', name:'Closeout Footage', sub:'The finished space and its players.',
     script:"When the space is finished, we capture the completed build and the players who delivered it: the contractor, the design team and the owner." },
   { icon:'✂️', name:'The Cut',          sub:'From empty shell to finished space.',
-    script:"The phase photos and the closeout footage are cut into one film, from the empty shell to the finished space." },
+    script:"The phase photos and the closeout footage are cut into one film, from the empty shell to the finished space. Allow about 3 to 4 weeks for the video. It is an additional cost of $3,500." },
   { icon:'🏆', name:'The Showpiece',    sub:'The build and the players, on film.',
     script:"The finished piece showcases the complete construction and everyone who built it, and it goes into the video vault for every player to use." },
 ];
@@ -2056,7 +2067,7 @@ function playVidShowreel() {
     setTimeout(() => {
       if (statusEl) { statusEl.textContent = 'Sky is speaking'; statusEl.classList.add('speaking'); }
       skySpeak(
-        "That is the whole demo. One tenant build, tracked from the lease to the certificate of occupancy, run by the automation behind the board, and closed out with a film of the finished space and the players who built it. Court Vision is one price per project, based on the size of your build. If you have a build coming up, book a 15-minute TI strategy call and we will walk you through it.",
+        "That is the whole demo. One tenant build, tracked from the lease to the certificate of occupancy, run by the automation behind the board, walked room by room, and closed out with a film of the finished space and the players who built it. Court Vision is one price per project, based on the size of your build, and the closeout film is an additional $3,500. If you have a build coming up, book a 15-minute TI strategy call and we will walk you through it.",
         'vdemo-orb-wrap',
         () => {
           if (statusEl) statusEl.classList.remove('speaking');
@@ -2122,6 +2133,8 @@ function showChooser() {
   document.getElementById('vdemo-skip-btn').style.display = '';
   document.getElementById('demo-status').textContent = 'Sky is ready';
   document.getElementById('demo-status').classList.remove('speaking');
+  const sb = document.getElementById('start-demo-btn');
+  if (sb) { sb.textContent = '▶ START THE DEMO'; sb.onclick = () => window.startFullDemo(); sb.classList.add('visible'); }
   showScreen('screen-chooser');
   startOrb('chooser-canvas', 'chooser-orb-wrap');
 }
@@ -2133,12 +2146,13 @@ function blessAudio() {
   try { if (!skyAudio) skyAudio = new Audio(); skyAudio.play().catch(()=>{}); skyAudio.pause(); } catch(e) {}
 }
 
-// One demo, three parts. Jumping into any part still runs through to the end.
+// One demo, four parts. Jumping into any part still runs through to the end.
 window.startPart = (part) => {
   stopSkyAudio(); skySpeakToken++;
   blessAudio();
   if (part === 2) goDemo();
-  else if (part === 3) goVideoDemo();
+  else if (part === 3) goWalk();
+  else if (part === 4) goVideoDemo();
   else goCourtDemo();
 };
 
@@ -2242,7 +2256,8 @@ function handleChooserSpeech(text) {
   const statusEl = document.getElementById('chooser-status');
   if (statusEl) statusEl.classList.remove('speaking');
   if (/automat|workflow|pipeline|behind/.test(text)) return window.startPart(2);
-  if (/video|cine|film|movie|photo/.test(text))       return window.startPart(3);
+  if (/walk|space|punch|open item/.test(text))        return window.startPart(3);
+  if (/video|cine|film|movie|photo/.test(text))       return window.startPart(4);
   if (/court|vision|tracker|board|start|yes|go|ready|demo|sure|ok/.test(text)) return window.startFullDemo();
   skySpeak(
     "I did not catch that. Say start, or press the start button, and I will walk you through it.",
@@ -2363,8 +2378,17 @@ window.addEventListener('DOMContentLoaded', () => {
   const headline = document.getElementById('chooser-headline');
   const card1    = document.getElementById('card-auto');
   const card2    = document.getElementById('card-court');
-  const card3    = document.getElementById('card-video');
+  const card3    = document.getElementById('card-walk');
+  const card4    = document.getElementById('card-video');
   const statusEl = document.getElementById('chooser-status');
+
+  // Back from the walk (part 3): one tap plays the film. The tap is what lets Sky's voice play on a phone.
+  if (new URLSearchParams(location.search).get('part') === '4') {
+    const sb = document.getElementById('start-demo-btn');
+    [headline, card1, card2, card3, card4, sb].forEach((e) => e && e.classList.add('visible'));
+    if (sb) { sb.textContent = '▶ PLAY PART 4 · CLOSEOUT FILM'; sb.onclick = () => window.startPart(4); }
+    return;
+  }
 
   // Reveal the options regardless of whether Sky's voice loads — voice is a bonus, never a gate.
   let _chooserRevealed = false;
@@ -2374,6 +2398,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (card1) card1.classList.add('visible');
     setTimeout(() => { if (card2) card2.classList.add('visible'); }, 150);
     setTimeout(() => { if (card3) card3.classList.add('visible'); }, 300);
+    setTimeout(() => { if (card4) card4.classList.add('visible'); }, 450);
     if (statusEl) statusEl.textContent = 'Press start — or tap a part to jump in';
     const sb = document.getElementById('start-demo-btn'); if (sb) sb.classList.add('visible');
   };
@@ -2381,7 +2406,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   setTimeout(() => {
     skySpeak(
-      "Hi, I'm Sky. I run the background on every Court Vision build. I'm going to walk you through one tenant build in three parts: the tracker, the automation behind it, and the film it ends with. Press start when you're ready.",
+      "Hi, I'm Sky. I run the background on every Court Vision build. I'm going to walk you through one tenant build in four parts: the tracker, the automation behind it, a space you can walk, and the film it ends with. Press start when you're ready.",
       'chooser-orb-wrap',
       () => {
         // After Sky speaks — show headline then cards
@@ -2394,6 +2419,7 @@ window.addEventListener('DOMContentLoaded', () => {
             if (card2) card2.classList.add('visible');
             setTimeout(() => {
               if (card3) card3.classList.add('visible');
+              setTimeout(() => { if (card4) card4.classList.add('visible'); }, 400);
             }, 400);
           }, 400);
         }, 200);

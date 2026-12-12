@@ -38,11 +38,14 @@ a{color:var(--cyan);text-decoration:none;}
 a:hover{text-decoration:underline;}
 footer{border-top:1px solid rgba(0,200,232,.15);margin-top:36px;padding-top:16px;display:flex;justify-content:space-between;font-family:'Orbitron',sans-serif;font-size:8px;color:#9aa5b8;letter-spacing:1px;}
 </style>
+<style>/* phone header: room for the back button beside the logo */
+@media(max-width:600px){nav{padding:0 20px;}nav img{height:92px;}.back{white-space:nowrap;flex-shrink:0;padding:9px 12px;}}</style>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 <nav>
   <a href="index.html"><img src="skyrise-cyan-transparent.png" alt="Skyrise Pro"></a>
-  <a class="back" href="index.html">← BACK TO SITE</a>
+  <a class="back b3 b3-quiet b3-sm" href="index.html">← BACK TO SITE</a>
 </nav>
 <div class="wrap">
   <div class="badge">LEGAL</div>

@@ -88,12 +88,15 @@ footer a{color:var(--cyan);text-decoration:none;}
 
 @media(max-width:480px){.card{padding:26px 20px;}nav{padding:0 20px;height:96px;}nav img{height:110px;}}
 </style>
+<style>/* phone header: room for the back button beside the logo */
+@media(max-width:600px){nav img{height:92px;}.back{white-space:nowrap;flex-shrink:0;padding:9px 12px;}}</style>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 
 <nav>
   <a href="index.html"><img src="skyrise-cyan-transparent.png" alt="Skyrise Pro"></a>
-  <a class="back" href="index.html">← BACK TO SITE</a>
+  <a class="back b3 b3-quiet b3-sm" href="index.html">← BACK TO SITE</a>
 </nav>
 
 <div class="wrap">
@@ -119,7 +122,7 @@ footer a{color:var(--cyan);text-decoration:none;}
       <input class="modal-input" id="rs-email" type="email" placeholder="you@yourcompany.com">
       <label class="modal-label">COMPANY NAME</label>
       <input class="modal-input" id="rs-company" type="text" placeholder="Your Company">
-      <button class="primary-btn" id="rs-submit-btn" onclick="rsShowResults()">SEE MY SCORE →</button>
+      <button class="primary-btn b3" id="rs-submit-btn" onclick="rsShowResults()">SEE MY SCORE →</button>
       <p class="fine-print">We'll email your results. No spam, unsubscribe anytime. See our <a href="privacy.html" style="color:var(--cyan);">Privacy Policy</a>.</p>
     </div>
 
@@ -130,7 +133,7 @@ footer a{color:var(--cyan);text-decoration:none;}
       </div>
       <div class="band-tag" id="band-tag">—</div>
       <div class="diagnosis" id="diagnosis-text"></div>
-      <a class="primary-btn" style="display:block;text-decoration:none;text-align:center;box-sizing:border-box;" href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener">BOOK A 15-MINUTE TI STRATEGY CALL →</a>
+      <a class="primary-btn b3" style="display:block;text-decoration:none;text-align:center;box-sizing:border-box;" href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener">BOOK A 15-MINUTE TI STRATEGY CALL →</a>
     </div>
 
   </div>
@@ -208,7 +211,7 @@ function rsBuildSteps(){
   wrap.innerHTML = RS_QUESTIONS.map((q,i)=>`
     <div class="q-step${i===0?' active':''}" data-step="${i}">
       <div class="q-title">${q.title}</div>
-      ${q.opts.map((o,oi)=>`<button type="button" class="opt-btn" onclick="rsAnswer(${i},${oi})">${o.label}</button>`).join('')}
+      ${q.opts.map((o,oi)=>`<button type="button" class="opt-btn b3 b3-quiet b3-sm" onclick="rsAnswer(${i},${oi})">${o.label}</button>`).join('')}
     </div>
   `).join('');
   rsBuildProgress();

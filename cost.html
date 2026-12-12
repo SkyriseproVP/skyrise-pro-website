@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://skyrisepro.ai/cyan-logo.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script src="/cost-calc.js"></script>
+<script src="/cost-calc.js?v=2"></script>
 <style>
 :root{--cyan:#00c8e8;--navy:#0a1628;--ink:#0d1526;--dim:rgba(13,21,38,.64);--line:rgba(0,200,232,.28);--bg:#f0f8ff;}
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -50,6 +50,7 @@ h1 span{color:var(--cyan);}
 @media(max-width:860px){.grid,.how{grid-template-columns:1fr;}}
 @media(max-width:480px){.top{padding:12px 16px;}.top img{height:52px;}main{padding:26px 16px 48px;}}
 </style>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 <header class="top">
@@ -82,14 +83,14 @@ h1 span{color:var(--cyan);}
           <option value="Engineer">Engineer</option>
           <option value="Other">Other</option>
         </select>
-        <button class="go" id="b-go" type="button">BOOK A 15-MINUTE TI STRATEGY CALL &rarr;</button>
+        <button class="go b3" id="b-go" type="button">BOOK A 15-MINUTE TI STRATEGY CALL &rarr;</button>
         <div class="err" id="b-err" role="alert"></div>
         <p class="fine">By booking, you agree to receive SMS texts from Skyrise Pro about your appointment (confirmations, reminders). Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
       </div>
       <div class="done" id="book-done" aria-live="polite">
         <b>YOUR NUMBERS ARE IN.</b>
         <p>Your chart is on its way to your inbox. One last step: pick your exact time. It syncs to our calendar and your Zoom link arrives by email.</p>
-        <a id="b-zoom" href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener">PICK YOUR TIME &rarr;</a>
+        <a class="b3" id="b-zoom" href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener">PICK YOUR TIME &rarr;</a>
       </div>
     </section>
   </div>

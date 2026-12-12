@@ -118,9 +118,9 @@
       '<div class="sc' + (opts.compact ? ' compact' : '') + '">' +
         '<div class="sc-k">WHAT CHASING STATUS IS COSTING YOU</div>' +
         '<div class="sc-proj"><span class="sc-lbl">ACTIVE TI PROJECTS</span>' +
-          '<div class="sc-step"><button type="button" data-d="-1" aria-label="One fewer project">&minus;</button>' +
+          '<div class="sc-step"><button type="button" class="b3 b3-dark b3-sm" data-d="-1" aria-label="One fewer project">&minus;</button>' +
           '<input type="number" inputmode="numeric" min="1" max="50" value="' + i.projects + '" aria-label="Active TI projects">' +
-          '<button type="button" data-d="1" aria-label="One more project">+</button></div></div>' +
+          '<button type="button" class="b3 b3-dark b3-sm" data-d="1" aria-label="One more project">+</button></div></div>' +
         '<div class="sc-out" aria-live="polite">' +
           '<div class="sc-tile cost"><div class="sc-n" data-o="cost"></div><div class="sc-l">LOST TO CHASING STATUS, PER MONTH</div></div>' +
           '<div class="sc-tile"><div class="sc-n" data-o="hrs"></div><div class="sc-l">OF YOUR TEAM’S TIME, PER MONTH</div></div>' +

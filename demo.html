@@ -929,6 +929,9 @@ canvas.orb-canvas{border-radius:50%;display:block;}
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>/* phone header: room for the back button beside the logo */
+@media(max-width:600px){#demo-nav{padding-left:16px !important;padding-right:16px !important;}#demo-nav .logo img{height:84px;}#demo-nav .nav-back-btn{white-space:nowrap;flex-shrink:0;padding:9px 12px;}}</style>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 
@@ -937,7 +940,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
   <div class="logo">
     <a href="index.html"><img src="skyrise-cyan-transparent.png" alt="Skyrise Pro"></a>
   </div>
-  <a href="index.html" class="nav-back-btn">← BACK TO SITE</a>
+  <a href="index.html" class="nav-back-btn b3 b3-quiet b3-sm">← BACK TO SITE</a>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════ -->
@@ -977,14 +980,14 @@ canvas.orb-canvas{border-radius:50%;display:block;}
         <p class="card-desc">Photos are taken at every phase of work. At closeout they become one film of the finished construction and the players who built it.</p>
       </div>
     </div>
-    <button class="start-demo-btn" id="start-demo-btn" onclick="startFullDemo()">▶ START THE DEMO</button>
+    <button class="start-demo-btn b3" id="start-demo-btn" onclick="startFullDemo()">▶ START THE DEMO</button>
   </div>
 </div>
 
 <!-- PART 1 — COURT VISION -->
 <div class="d-screen" id="screen-court">
   <div class="vdemo-topbar">
-    <button class="nav-back-btn" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
+    <button class="nav-back-btn b3 b3-quiet b3-sm" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
     <div class="vdemo-topbar-title">PART 1 OF 3 · COURT VISION</div>
     <button class="skip-btn" id="court-skip-btn" onclick="courtSkip()">Skip →</button>
   </div>
@@ -1019,7 +1022,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
             <div class="dc-chart-label">HELD DAYS PILING UP &mdash; UNTRACKED VS. COURT VISION</div>
             <div class="dc-chart-box"><canvas id="dc-chart-days"></canvas></div>
           </div>
-          <button class="dc-lessons-continue" onclick="dcLessonsContinue()">CONTINUE &rarr;</button>
+          <button class="dc-lessons-continue b3" onclick="dcLessonsContinue()">CONTINUE &rarr;</button>
         </div>
       </div>
     </div>
@@ -1044,7 +1047,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
 <div class="d-screen" id="screen-demo">
   <!-- Top bar -->
   <div class="demo-topbar">
-    <button class="nav-back-btn" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
+    <button class="nav-back-btn b3 b3-quiet b3-sm" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
     <div class="demo-topbar-title">PART 2 OF 3 · AUTOMATION</div>
     <button class="skip-btn" id="demo-skip-btn" onclick="demoSkip()">Skip →</button>
   </div>
@@ -1166,8 +1169,8 @@ canvas.orb-canvas{border-radius:50%;display:block;}
     <div class="interrupt-dialog" id="demo-interrupt">
       <div class="interrupt-msg">Would you like me to repeat that?</div>
       <div class="interrupt-btns">
-        <button class="int-btn int-btn-repeat" onclick="interruptRepeat('demo')">↺ REPEAT</button>
-        <button class="int-btn int-btn-continue" onclick="interruptContinue('demo')">CONTINUE →</button>
+        <button class="int-btn int-btn-repeat b3 b3-dark b3-sm" onclick="interruptRepeat('demo')">↺ REPEAT</button>
+        <button class="int-btn int-btn-continue b3 b3-sm" onclick="interruptContinue('demo')">CONTINUE →</button>
       </div>
     </div>
     <div class="demo-progress-track"><div class="demo-progress-fill" id="demo-progress"></div></div>
@@ -1178,7 +1181,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
     <div class="final-badge" id="demo-final-badge">✦ PART 2 COMPLETE</div>
     <div class="final-headline">NEXT: THE FILM.</div>
     <div class="final-sub">Every item routed to whoever held the ball — nobody had to chase it.</div>
-    <button onclick="goVideoDemoNow()" class="final-btn-sec" style="margin-top:14px;">CONTINUE TO PART 3 →</button>
+    <button onclick="goVideoDemoNow()" class="final-btn-sec b3" style="margin-top:14px;">CONTINUE TO PART 3 →</button>
   </div>
 </div>
 
@@ -1191,7 +1194,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
 
   <!-- Top bar -->
   <div class="vdemo-topbar">
-    <button class="nav-back-btn" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
+    <button class="nav-back-btn b3 b3-quiet b3-sm" onclick="showChooser()" style="font-size:8px;padding:5px 12px;">← BACK</button>
     <div class="vdemo-topbar-title">PART 3 OF 3 · CINEMATIC VIDEO</div>
     <button class="skip-btn" id="vdemo-skip-btn" onclick="vdemoSkip()">Skip →</button>
   </div>
@@ -1215,8 +1218,8 @@ canvas.orb-canvas{border-radius:50%;display:block;}
     <div class="interrupt-dialog orange" id="vdemo-interrupt">
       <div class="interrupt-msg">Would you like me to repeat that?</div>
       <div class="interrupt-btns">
-        <button class="int-btn int-btn-repeat orange" onclick="interruptRepeat('vdemo')">↺ REPEAT</button>
-        <button class="int-btn int-btn-continue" onclick="interruptContinue('vdemo')">CONTINUE →</button>
+        <button class="int-btn int-btn-repeat orange b3 b3-dark b3-sm" onclick="interruptRepeat('vdemo')">↺ REPEAT</button>
+        <button class="int-btn int-btn-continue b3 b3-sm" onclick="interruptContinue('vdemo')">CONTINUE →</button>
       </div>
     </div>
     <div class="demo-progress-track" style="margin-bottom:8px;">
@@ -1231,9 +1234,9 @@ canvas.orb-canvas{border-radius:50%;display:block;}
     <div class="vfinal-headline">ONE BUILD.<br>TRACKED, RUN AND FILMED.</div>
     <div class="vfinal-sub">One price per project, based on the size of your build — everything it takes to set up the job and see it through to Certificate of Occupancy.</div>
     <div class="vfinal-sub" style="margin-top:-10px;color:rgba(0,200,232,.85);">Setup runs 2&ndash;3 weeks: the lease details and plan set get loaded, every stakeholder signs on, and the board is live before your first major milestone.</div>
-    <a href="index.html#pricing" class="vfinal-btn-primary" style="background:var(--navy,#0a1628);color:#fff;margin-bottom:8px;">SEE WHAT'S INCLUDED</a>
-    <a href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener" class="vfinal-btn-sec">BOOK A 15-MINUTE TI STRATEGY CALL</a>
-    <button onclick="showChooser()" class="vfinal-btn-sec" style="margin-top:4px;">↺ REPLAY THE DEMO</button>
+    <a href="index.html#pricing" class="vfinal-btn-primary b3 b3-dark" style="background:var(--navy,#0a1628);color:#fff;margin-bottom:16px;">SEE WHAT'S INCLUDED</a>
+    <a href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener" class="vfinal-btn-sec b3" style="margin-bottom:16px;">BOOK A 15-MINUTE TI STRATEGY CALL</a>
+    <button onclick="showChooser()" class="vfinal-btn-sec b3 b3-dark" style="margin-top:4px;">↺ REPLAY THE DEMO</button>
   </div>
 </div>
 
@@ -1241,7 +1244,7 @@ canvas.orb-canvas{border-radius:50%;display:block;}
      Classic script, so window.SkyOrb exists before the code below runs. -->
 <script src="/sky-orb.js"></script>
 <!-- The Court Vision court in 3D, the same one as the homepage. Without WebGL the photo stays. -->
-<script type="module" src="/js/home-3d.js?v=4"></script>
+<script type="module" src="/js/home-3d.js?v=5"></script>
 <script type="module">
 // ── CONFIG ────────────────────────────────────────────────────
 // ElevenLabs key lives server-side (Netlify env) — the page calls /api/tts.
@@ -1366,19 +1369,14 @@ const COURT_NODES = [
     script:"The certificate of occupancy is issued, rent starts on the date the lease set on day one, and every approval, submittal and inspection along the way is already archived — a documented record, not a folder someone has to reconstruct after the fact." },
 ];
 
-// Same positions/colors as the real client board's own Live Court view
-// (the live Court Vision board's #view-a .ap pins) for Permitting, GC and
-// Landlord -- those exact three are the roles the real board currently pins,
-// so the numbers and the visual agree. Leasing Agent and PM+Tenant aren't
-// pinned on the live board (their moments have passed / haven't come up),
-// so those two spots are placed, not pulled from the real record.
+// The same player spots as the homepage court, all inside the lines (2026-12-11).
 const COURT_POS = [
-  { c:'#5b7cfa', x:'15%', y:'75%', role:'LEASING AGENT',       s:'Lease signed · clock started' },
-  { c:'#f2c11d', x:'55%', y:'72%', role:'ARCHITECT / ENGINEER', s:'Every comment owned' },
-  { c:'#5b7cfa', x:'38.5%', y:'42%', role:'PLAN EXAMINER',      s:'Denied twice · held 9 days', ball:true },
-  { c:'#ff8a4c', x:'47.7%', y:'28.8%', role:'GENERAL CONTRACTOR', s:'Permit in hand', ball:true },
-  { c:'#00c8e8', x:'65%', y:'20%', role:'PM + TENANT',          s:'Final walkthrough' },
-  { c:'#00c8e8', x:'82%', y:'44.2%', role:'LANDLORD',           s:'Rent starts on time', ball:true },
+  { c:'#5b7cfa', x:'40.4%', y:'82.2%', role:'LEASING AGENT',       s:'Lease signed · clock started' },
+  { c:'#f2c11d', x:'60.8%', y:'56%', role:'ARCHITECT / ENGINEER', s:'Every comment owned' },
+  { c:'#5b7cfa', x:'39.6%', y:'54.8%', role:'PLAN EXAMINER',      s:'Denied twice · held 9 days', ball:true },
+  { c:'#ff8a4c', x:'53.8%', y:'78.9%', role:'GENERAL CONTRACTOR', s:'Permit in hand', ball:true },
+  { c:'#00c8e8', x:'63%', y:'38.4%', role:'PM + TENANT',          s:'Final walkthrough' },
+  { c:'#00c8e8', x:'47.8%', y:'44.5%', role:'LANDLORD',           s:'Rent starts on time', ball:true },
 ];
 
 function buildCourtPins() {
@@ -2489,7 +2487,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
       <div class="ssu-trial-note" id="ssu-trial-note">🔒 QUOTED PER PROJECT — NO CHARGE TODAY</div>
 
-      <button type="submit" class="ssu-submit" id="ssu-submit-btn">
+      <button type="submit" class="ssu-submit b3" id="ssu-submit-btn">
         CONTINUE → BOOK THE CALL
       </button>
 
@@ -2513,7 +2511,7 @@ window.addEventListener('DOMContentLoaded', () => {
       <p id="ssu-confirm-msg" style="font-size:13px;color:rgba(255,255,255,.72);line-height:1.6;margin:0 0 18px;">
         No charge today. Our team will email you to book the call where we scope and quote your build. Want to fast-track it? Book a 15-minute TI strategy call below.
       </p>
-      <a href="#" id="ssu-confirm-book" target="_blank" rel="noopener" style="display:inline-block;background:var(--cyan);color:#001016;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;text-decoration:none;border-radius:10px;padding:13px 26px;">📅 BOOK A 15-MINUTE TI STRATEGY CALL</a>
+      <a class="b3" href="#" id="ssu-confirm-book" target="_blank" rel="noopener" style="display:inline-block;background:var(--cyan);color:#001016;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;text-decoration:none;border-radius:10px;padding:13px 26px;">📅 BOOK A 15-MINUTE TI STRATEGY CALL</a>
       <div style="margin-top:16px;"><button type="button" onclick="closeSignup()" style="background:none;border:none;color:rgba(255,255,255,.45);font-size:11px;cursor:pointer;text-decoration:underline;">Close</button></div>
     </div>
   </div>

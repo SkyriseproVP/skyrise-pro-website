@@ -370,6 +370,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
 .snap-cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 
@@ -378,7 +379,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
 <!-- NAV -->
 <nav id="cv-nav">
   <div class="nav-logo"><img src="skyrise-cyan-transparent.png" alt="Skyrise Pro" onerror="this.style.display='none'"></div>
-  <a href="demo.html" class="cv-back-btn">← BACK TO DEMOS</a>
+  <a href="demo.html" class="cv-back-btn b3 b3-quiet b3-sm">← BACK TO DEMOS</a>
 </nav>
 
 <div id="cv-page">
@@ -392,7 +393,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
   </div>
   <div class="intro-title" style="margin-top:14px;">COURT VISION</div>
   <div class="intro-sub">PROJECT TRACKER DEMO</div>
-  <button class="begin-btn" style="margin-top:28px;" onclick="beginDemo()">▶ START THE DEMO</button>
+  <button class="begin-btn b3" style="margin-top:28px;" onclick="beginDemo()">▶ START THE DEMO</button>
   <div style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(10,22,40,.45);margin-top:14px;">Sky will walk you through a live project — with voice.</div>
 </div>
 
@@ -520,7 +521,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
 
   <!-- ── SKIP BUTTON ── -->
   <div style="text-align:center;margin-top:22px;padding-bottom:4px;">
-    <button onclick="window.skipToCourtVision&&window.skipToCourtVision()" style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;letter-spacing:2px;color:var(--cyan);background:rgba(0,200,232,.07);border:1.5px solid rgba(0,200,232,.5);border-radius:10px;padding:11px 26px;cursor:pointer;transition:all .22s;display:inline-flex;align-items:center;gap:9px;box-shadow:0 0 14px rgba(0,200,232,.15);" onmouseover="this.style.background='rgba(0,200,232,.16)';this.style.borderColor='var(--cyan)';this.style.boxShadow='0 0 22px rgba(0,200,232,.35)';" onmouseout="this.style.background='rgba(0,200,232,.07)';this.style.borderColor='rgba(0,200,232,.5)';this.style.boxShadow='0 0 14px rgba(0,200,232,.15)';">
+    <button class="b3 b3-dark b3-sm" onclick="window.skipToCourtVision&&window.skipToCourtVision()" style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;letter-spacing:2px;color:var(--cyan);background:rgba(0,200,232,.07);border:1.5px solid rgba(0,200,232,.5);border-radius:10px;padding:11px 26px;cursor:pointer;transition:all .22s;display:inline-flex;align-items:center;gap:9px;box-shadow:0 0 14px rgba(0,200,232,.15);" onmouseover="this.style.background='rgba(0,200,232,.16)';this.style.borderColor='var(--cyan)';this.style.boxShadow='0 0 22px rgba(0,200,232,.35)';" onmouseout="this.style.background='rgba(0,200,232,.07)';this.style.borderColor='rgba(0,200,232,.5)';this.style.boxShadow='0 0 14px rgba(0,200,232,.15)';">
       SKIP TO COURT VISION
       <span style="font-size:11px;opacity:.75;">›</span>
     </button>
@@ -585,7 +586,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
           <div onclick="csOpenPlayerPanel('tenant')"    style="position:absolute;left:47%;bottom:25%;width:9%;height:11%;cursor:pointer;z-index:5;border-radius:50%;"></div>
         </div>
         <div id="court-qa-wrap" style="display:none;text-align:center;margin:10px 12px 0;">
-          <button class="fnext" onclick="showSnapshot()" style="font-size:10px;padding:13px 28px;box-shadow:0 4px 20px rgba(0,200,232,.4);">VIEW PROJECT SNAPSHOT & REPORT →</button>
+          <button class="fnext b3" onclick="showSnapshot()" style="font-size:10px;padding:13px 28px;box-shadow:0 4px 20px rgba(0,200,232,.4);">VIEW PROJECT SNAPSHOT & REPORT →</button>
         </div>
         </div><!-- /court-outer-box -->
 
@@ -594,7 +595,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
       <!-- ── SKIP TO RESULTS — always visible during court narration ── -->
       <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;">
         <div style="height:1px;flex:1;background:linear-gradient(to right,transparent,rgba(0,200,232,.25));"></div>
-        <button onclick="showSnapshot()"
+        <button class="b3 b3-dark b3-sm" onclick="showSnapshot()"
           style="font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;
                  color:#00c8e8;background:rgba(0,200,232,.07);
                  border:1.5px solid rgba(0,200,232,.45);border-radius:10px;
@@ -744,14 +745,14 @@ textarea.ff-input{resize:none;line-height:1.6;}
       <div class="snap-book">
         <div class="snap-book-k">Priced per project</div>
         <p class="snap-book-b">Court Vision is quoted per build, not sold as a monthly plan &mdash; the number depends on the size of the project and who is on your court. Bring your next build to a call and we will scope it together.</p>
-        <button class="snap-book-btn" onclick="openBookingCall()">SCHEDULE A CALL &rarr;</button>
+        <button class="snap-book-btn b3" onclick="openBookingCall()">SCHEDULE A CALL &rarr;</button>
       </div>
     </div>
 
     <!-- CTA buttons -->
     <div class="snap-cta-row">
-      <button class="cta-main" onclick="showSnapConversation()" style="font-size:10px;">ASK SKY ANYTHING →</button>
-      <button class="cta-sec" onclick="showCTA()">SEE HOW TO GET STARTED →</button>
+      <button class="cta-main b3" onclick="showSnapConversation()" style="font-size:10px;">ASK SKY ANYTHING →</button>
+      <button class="cta-sec b3 b3-dark" onclick="showCTA()">SEE HOW TO GET STARTED →</button>
     </div>
 
     <!-- Live Sky chat (hidden until ASK SKY ANYTHING) -->
@@ -770,10 +771,10 @@ textarea.ff-input{resize:none;line-height:1.6;}
           onkeydown="if(event.key==='Enter')snapChatSend()">
         <button id="snap-chat-mic" onclick="snapMicToggle()" title="Speak to Sky"
           style="flex-shrink:0;background:rgba(0,200,232,.08);border:1px solid rgba(0,200,232,.3);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;color:#0093ad;transition:all .2s;">🎤</button>
-        <button onclick="snapChatSend()" style="flex-shrink:0;background:var(--cyan);border:none;border-radius:10px;padding:11px 18px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;color:#000;cursor:pointer;">SEND</button>
+        <button class="b3 b3-sm" onclick="snapChatSend()" style="flex-shrink:0;background:var(--cyan);border:none;border-radius:10px;padding:11px 18px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;color:#000;cursor:pointer;">SEND</button>
       </div>
       <div style="padding:12px 14px;border-top:1px solid rgba(0,200,232,.15);text-align:center;background:rgba(0,200,232,.04);">
-        <button onclick="openCVSignup()" style="width:100%;background:var(--cyan);border:none;border-radius:10px;padding:13px 18px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#001016;cursor:pointer;">GET STARTED → START YOUR FREE TRIAL</button>
+        <button class="b3" onclick="openCVSignup()" style="width:100%;background:var(--cyan);border:none;border-radius:10px;padding:13px 18px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#001016;cursor:pointer;">GET STARTED → START YOUR FREE TRIAL</button>
       </div>
     </div>
 
@@ -795,7 +796,7 @@ textarea.ff-input{resize:none;line-height:1.6;}
 
   <!-- CTA -->
   <div style="text-align:center;margin-top:8px;padding-bottom:32px;">
-    <button class="cta-sec" onclick="showCTA()">SEE HOW TO GET STARTED →</button>
+    <button class="cta-sec b3 b3-dark" onclick="showCTA()">SEE HOW TO GET STARTED →</button>
   </div>
 </div>
 
@@ -839,8 +840,8 @@ textarea.ff-input{resize:none;line-height:1.6;}
       </div>
     </div>
     <div class="cta-btns">
-      <button class="cta-main" onclick="openCVSignup()">GET STARTED WITH SKYRISE PRO →</button>
-      <button class="cta-sec" onclick="courtReset();revealPhase('ph-court');window.scrollTo({top:0,behavior:'smooth'})">↺ WATCH THE COURT AGAIN</button>
+      <button class="cta-main b3" onclick="openCVSignup()">GET STARTED WITH SKYRISE PRO →</button>
+      <button class="cta-sec b3 b3-dark" onclick="courtReset();revealPhase('ph-court');window.scrollTo({top:0,behavior:'smooth'})">↺ WATCH THE COURT AGAIN</button>
     </div>
   </div>
 </div>
@@ -2266,7 +2267,7 @@ function skyAddMsg(text,isUser,isHTML){
 function skySetQR(keys){
   var qr=document.getElementById('skyQuickReplies');if(!qr)return;qr.innerHTML='';
   keys.forEach(function(k){
-    var btn=document.createElement('button');btn.textContent=QUICK_LABELS[k]||k;
+    var btn=document.createElement('button');btn.className='b3 b3-dark b3-sm';btn.textContent=QUICK_LABELS[k]||k;
     btn.style.cssText='background:rgba(0,200,232,.07);border:1px solid rgba(0,200,232,.22);border-radius:20px;padding:6px 13px;font-family:\'Orbitron\',sans-serif;font-size:8px;font-weight:700;color:rgba(0,200,232,.75);cursor:pointer;letter-spacing:.5px;transition:all .2s;white-space:nowrap;';
     btn.onmouseover=function(){this.style.background='rgba(0,200,232,.16)';this.style.borderColor='rgba(0,200,232,.55)';this.style.color='#00c8e8';};
     btn.onmouseout=function(){this.style.background='rgba(0,200,232,.07)';this.style.borderColor='rgba(0,200,232,.22)';this.style.color='rgba(0,200,232,.75)';};
@@ -2627,7 +2628,7 @@ var _demoFired=false;
         </div>
       </div>
       <div class="cvs-btn-row">
-        <button class="cvs-next" onclick="cvsNext(1)">NEXT — YOUR BUSINESS →</button>
+        <button class="cvs-next b3" onclick="cvsNext(1)">NEXT — YOUR BUSINESS →</button>
       </div>
     </div>
 
@@ -2664,8 +2665,8 @@ var _demoFired=false;
         </div>
       </div>
       <div class="cvs-btn-row">
-        <button class="cvs-back" onclick="cvsBack(2)">← BACK</button>
-        <button class="cvs-next" onclick="cvsNext(2)">NEXT — REVIEW →</button>
+        <button class="cvs-back b3 b3-dark" onclick="cvsBack(2)">← BACK</button>
+        <button class="cvs-next b3" onclick="cvsNext(2)">NEXT — REVIEW →</button>
       </div>
     </div>
 
@@ -2687,8 +2688,8 @@ var _demoFired=false;
       <div class="cvs-trial-note">🔒 QUOTED PER PROJECT — YOUR CARD IS NOT CHARGED TODAY</div>
 
       <div class="cvs-btn-row">
-        <button class="cvs-back" onclick="cvsBack(3)">← BACK</button>
-        <button class="cvs-next" id="cvs-submit-btn" onclick="submitCVSignup()">CONFIRM PLAN →</button>
+        <button class="cvs-back b3 b3-dark" onclick="cvsBack(3)">← BACK</button>
+        <button class="cvs-next b3" id="cvs-submit-btn" onclick="submitCVSignup()">CONFIRM PLAN →</button>
       </div>
     </div>
 
@@ -2742,11 +2743,11 @@ var _demoFired=false;
       </div>
 
       <!-- CTAs -->
-      <button onclick="proceedToStripe()" style="width:100%;padding:16px;border-radius:10px;background:var(--cyan);color:#000;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;border:none;cursor:pointer;box-shadow:0 4px 28px rgba(0,200,232,.45);margin-bottom:10px;transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
+      <button class="b3" onclick="proceedToStripe()" style="width:100%;padding:16px;border-radius:10px;background:var(--cyan);color:#000;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;border:none;cursor:pointer;box-shadow:0 4px 28px rgba(0,200,232,.45);margin-bottom:10px;transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
         SECURE MY SPOT — ENTER CARD DETAILS →
       </button>
 
-      <a href="#" onclick="openBookingCall();return false;" style="display:block;width:100%;padding:14px;border-radius:10px;border:1.5px solid rgba(0,200,232,.35);color:rgba(0,200,232,.8);font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-align:center;text-decoration:none;transition:all .2s;box-sizing:border-box;" onmouseover="this.style.borderColor='rgba(0,200,232,.7)';this.style.color='#00c8e8'" onmouseout="this.style.borderColor='rgba(0,200,232,.35)';this.style.color='rgba(0,200,232,.8)'">
+      <a class="b3" href="#" onclick="openBookingCall();return false;" style="display:block;width:100%;padding:14px;border-radius:10px;border:1.5px solid rgba(0,200,232,.35);color:rgba(0,200,232,.8);font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-align:center;text-decoration:none;transition:all .2s;box-sizing:border-box;" onmouseover="this.style.borderColor='rgba(0,200,232,.7)';this.style.color='#00c8e8'" onmouseout="this.style.borderColor='rgba(0,200,232,.35)';this.style.color='rgba(0,200,232,.8)'">
         BOOK A 15-MINUTE TI STRATEGY CALL FIRST →
       </a>
 

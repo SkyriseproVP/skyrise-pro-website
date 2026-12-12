@@ -26,6 +26,7 @@
   }
 }
 </script>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 
@@ -39,15 +40,15 @@
   </nav>
   <div class="d3-spacer"></div>
   <div class="d3-actions">
-    <button class="btn" id="btn-overview" type="button" title="Back to the whole city" aria-label="Overview">
+    <button class="btn b3 b3-quiet b3-sm" id="btn-overview" type="button" title="Back to the whole city" aria-label="Overview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="5" height="10"/><rect x="10" y="5" width="5" height="16"/><rect x="17" y="9" width="4" height="12"/></svg>
       <span class="lbl-short">Overview</span>
     </button>
-    <button class="btn btn-primary" id="btn-fly" type="button" aria-pressed="false" title="Slow camera tour past every project (F)" aria-label="Fly-through">
+    <button class="btn btn-primary b3 b3-sm" id="btn-fly" type="button" aria-pressed="false" title="Slow camera tour past every project (F)" aria-label="Fly-through">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c4-8 8-10 18-10"/><path d="M17 3l4 4-4 4"/></svg>
       <span class="lbl-short">Fly-through</span>
     </button>
-    <button class="btn" id="btn-reel" type="button" aria-pressed="false" title="Vertical 9:16 frame for screen recording (R)" aria-label="Reel mode 9:16">
+    <button class="btn b3 b3-quiet b3-sm" id="btn-reel" type="button" aria-pressed="false" title="Vertical 9:16 frame for screen recording (R)" aria-label="Reel mode 9:16">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>
       <span class="lbl-short">Reel <span class="lbl-long">9:16</span></span>
     </button>
@@ -96,7 +97,7 @@
   </div>
 </main>
 
-<button class="btn reel-exit" id="reel-exit" type="button">Exit reel mode</button>
+<button class="btn reel-exit b3 b3-quiet b3-sm" id="reel-exit" type="button">Exit reel mode</button>
 
 <script type="module" src="/js/dashboard-3d/main.js"></script>
 </body>

@@ -1,0 +1,27 @@
+/* Skyrise Pro buttons: the one style for every page (Victor 2026-12-11).
+   .b3          the main action: navy to cyan, as the hero headline
+   .b3-quiet    the quieter choice beside it, on light surfaces: white
+   .b3-dark     the quieter choice on dark panels: navy
+   .b3-sm       toolbar size: a shallower raised edge
+   A raised face on a solid edge; it lifts on hover and presses down on click.
+   !important because the older pages set button colours inline. */
+.b3{
+  --edge:5px;--under:#00a9cf;--ring:inset 0 1.5px 0 rgba(255,255,255,.5);--cast:rgba(6,24,56,.34);
+  border:0 !important;border-radius:8px !important;text-shadow:0 1px 1px rgba(4,20,48,.4) !important;cursor:pointer;color:#fff !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 46%),linear-gradient(100deg,#0a2350 0%,#0b478e 46%,#0a82c6 78%,#05bbe0 100%) !important;
+  box-shadow:var(--ring),inset 0 -2px 4px rgba(4,20,48,.16),0 var(--edge) 0 var(--under),0 calc(var(--edge) + 7px) 16px -2px var(--cast) !important;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,opacity .3s ease !important;}
+.b3-quiet{--under:#7fd0e8;--ring:inset 0 0 0 1.5px #19b4e6,inset 0 3px 0 #fff;--cast:rgba(6,24,56,.24);
+  background:linear-gradient(180deg,#ffffff 0%,#e4f6fd 100%) !important;color:#0c3f85 !important;text-shadow:none !important;}
+.b3-dark{--under:#0a7fa6;--ring:inset 0 0 0 1.5px rgba(23,166,226,.5),inset 0 2px 0 rgba(255,255,255,.2);
+  background:linear-gradient(180deg,#24457a 0%,#10264e 100%) !important;color:#f2f8fd !important;}
+.b3-sm{--edge:3px;}
+/* a choice that is switched on takes the main look */
+.b3-quiet:is(.active,.selected,[aria-pressed="true"]),.b3-dark:is(.active,.auto-pick,.video-pick,.court-pick){--under:#00a9cf;--ring:inset 0 1.5px 0 rgba(255,255,255,.5);--cast:rgba(6,24,56,.34);
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 46%),linear-gradient(100deg,#0a2350 0%,#0b478e 46%,#0a82c6 78%,#05bbe0 100%) !important;color:#fff !important;}
+@media (hover:hover){.b3:not(:disabled):hover{transform:translateY(-1px) !important;filter:brightness(1.07) saturate(1.06);opacity:1 !important;}}
+.b3:not(:disabled):active{--edge:1px;transform:translateY(3px) !important;filter:brightness(.97);}
+.b3-sm:not(:disabled):active{transform:translateY(2px) !important;}
+.b3:focus-visible{outline:2.5px solid #17a6e2 !important;outline-offset:3px;}
+.b3:disabled{filter:saturate(.35);opacity:.5 !important;cursor:not-allowed;}
+@media (prefers-reduced-motion:reduce){.b3{transition:none !important;}}

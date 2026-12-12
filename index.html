@@ -209,7 +209,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <!-- The TI cost chart shown in Book-a-call, Get Started and /cost.html (same math as the TI ROI calculator). -->
-<script src="/cost-calc.js"></script>
+<script src="/cost-calc.js?v=2"></script>
 <!-- The Sky orb: one shared implementation for every surface.
      Classic script, so window.SkyOrb exists before the code below runs. -->
 <script src="/sky-orb.js"></script>
@@ -344,8 +344,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .hero-circuit{display:none;}
 .hero-circuit-svg{position:absolute;left:0;top:120px;height:100%;width:200px;z-index:0;pointer-events:none;opacity:.18;}
 .hero-content{position:relative;z-index:2;width:100%;max-width:780px;margin:0 auto;padding:16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;}
-.hero-headline .hl-co{color:var(--cyan);}
-.hero-headline{font-family:'Orbitron',sans-serif;font-size:clamp(21px,2.15vw,30px);font-weight:900;letter-spacing:.3px;line-height:1.28;color:#0a1628;font-style:normal;margin:0 0 16px;text-align:center;text-transform:none;display:block;width:100%;}
+/* Navy letters with sky blue and white blended through them (Victor 2026-12-11). The navy edge keeps
+   the white part readable on the light hero. */
+.hero-headline .hl-co{color:#0a2350;}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero-headline .hl-co{background:linear-gradient(96deg,#0a2350 0%,#0b56a6 12%,#0a9bdc 25%,#00c8e8 38%,#8aeafa 47%,#ffffff 51%,#8aeafa 55%,#00c8e8 64%,#0a9bdc 77%,#0b56a6 89%,#0a2350 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(10,35,80,.6));}
+}
+.hero-headline{font-family:'Orbitron',sans-serif;font-size:clamp(36px,3.75vw,60px);font-weight:900;letter-spacing:.3px;line-height:1.14;color:#0a2350;font-style:normal;margin:0 0 16px;text-align:center;text-transform:none;display:block;width:100%;}
+/* Two lines so the words can run large without touching the artwork (Victor 2026-12-11: bigger). */
+@media(min-width:601px){.hero-headline{white-space:nowrap;width:max-content;align-self:center;}.hero-headline .hl-co{display:block;}}
+@media(max-width:600px){.hero-headline .hl-co{background-image:linear-gradient(96deg,#0a2350 0%,#0b56a6 15%,#0a9bdc 29%,#00c8e8 42%,#7be6f8 51%,#00c8e8 60%,#0a9bdc 74%,#0b56a6 88%,#0a2350 100%);}}
 .hero-body-line{font-family:system-ui,sans-serif;font-size:clamp(14px,1.1vw,17px);font-weight:400;letter-spacing:0;color:rgba(10,22,40,0.66);text-align:center;text-transform:none;width:100%;max-width:580px;margin:16px auto 30px;line-height:1.62;}
 .hero-autopilot{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:36px;width:100%;}
 .hero-autopilot-svg{flex:0 0 70px;width:70px;height:3px;overflow:visible;}
@@ -609,7 +617,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   .srv-header-box > div:nth-child(2){display:none !important;} /* hide the vertical divider when stacked */
   /* Headline is a sentence now, not a three-word lockup — smaller and tighter
      so it wraps to a readable 3-4 lines instead of dominating the phone screen. */
-  .hero-headline{font-size:21px !important;letter-spacing:.2px !important;line-height:1.3 !important;}
+  .hero-headline{font-size:clamp(25px,7.7vw,32px) !important;letter-spacing:0 !important;line-height:1.2 !important;}
     /* CTAs stack full-width and equal on phones instead of centering at two different widths */
   .hero-btns{flex-direction:column !important;width:100% !important;max-width:300px !important;}
   .hero-btn-cyan,.hero-btn-book{width:100% !important;min-width:0 !important;}
@@ -1516,7 +1524,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   /* No padding-right — hero stays fully centered at full font size */
   #hero{padding-top:168px;padding-bottom:96px;padding-right:0;}
   .hero-circuit-svg{top:120px;}
-  .hero-headline{font-size:clamp(21px,2.15vw,30px);letter-spacing:.3px;}
+  .hero-headline{font-size:clamp(36px,3.75vw,60px);letter-spacing:.3px;}
     .hero-body-line{font-size:clamp(13px,1.05vw,16px);}
   .hero-btns{gap:12px;width:min(100%,380px);}
   .hero-btn-dark,.hero-btn-cyan,.hero-btn-book{height:46px;padding:0 24px;font-size:11px;}
@@ -1570,7 +1578,20 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 @media(max-width:1279px) and (min-width:1025px){body{zoom:0.60;}}
 @media(max-width:1024px){body{zoom:1.0;}}
 @media(max-width:700px){body{zoom:0.95;}}
+
+/* ── BUTTONS: the look lives in css/buttons.css (.b3), shared by every page ── */
+.demo-launch-btn .play-icon{border-color:#fff !important;}
+.price-cta.solid,.price-book{--edge:4px;}
+.hero-btns{gap:19px !important;}
+/* BUILT FOR / EASY FOR carry the main button's navy to cyan (Victor 2026-12-11) */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.hero-audience em{display:inline-block;background:linear-gradient(100deg,#0a2350 0%,#0b478e 34%,#0a82c6 68%,#05bbe0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}}
+#modal-signup .modal-btn{margin-top:14px;}
+@media(min-width:901px){#sprc .role-btn{white-space:nowrap;}}
+.price-book{margin-top:16px !important;}
+#sprc .role-btn.b3.active span.who{color:rgba(255,255,255,.82);}
+.sky-choice-btn.b3 *,.portal-oauth-btn.b3{color:#f2f8fd;}
 </style>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 
@@ -1587,8 +1608,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <div class="nav-sep"></div>
     <button class="nav-signin" onclick="window.location.href='https://app.skyrisepro.ai/command-center.html'">SIGN IN</button>
     <button class="nav-signup" onclick="openModal('signup')">SIGN UP</button>
-    <a href="demo.html" class="nav-demo-btn"><span class="play">▶</span> DEMO</a>
-    <a href="#" onclick="openModal('cre-iq');return false;" class="nav-get-started">GET STARTED</a>
+    <a href="demo.html" class="nav-demo-btn b3 b3-quiet b3-sm"><span class="play">▶</span> DEMO</a>
+    <a href="#" onclick="openModal('cre-iq');return false;" class="nav-get-started b3 b3-dark b3-sm">GET STARTED</a>
   </div>
   <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -1630,7 +1651,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       </button>
     </div>
     <div id="signin-error" style="color:#ff6b35;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.5px;margin-bottom:10px;display:none;"></div>
-    <button class="modal-btn" onclick="doSignIn()">SIGN IN →</button>
+    <button class="modal-btn b3" onclick="doSignIn()">SIGN IN →</button>
     <div class="modal-switch">DON'T HAVE AN ACCOUNT? <a onclick="switchModal('signin','signup')">Sign Up</a></div>
   </div>
 </div>
@@ -1650,17 +1671,17 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       </button>
     </div>
     <div id="portal-error" style="color:#ff6b35;font-size:12px;text-align:center;margin-bottom:12px;display:none;font-family:sans-serif;"></div>
-    <button class="portal-signin-btn" onclick="doPortalSignIn()">Sign In</button>
+    <button class="portal-signin-btn b3" onclick="doPortalSignIn()">Sign In</button>
     <div class="portal-links">
       <a class="portal-link" href="#">Send magic link instead →</a>
       <a class="portal-link" href="#">Forgot password?</a>
     </div>
     <div class="portal-or">or</div>
-    <button class="portal-oauth-btn" onclick="window.location='https://app.skyrisepro.ai'">
+    <button class="portal-oauth-btn b3 b3-dark" onclick="window.location='https://app.skyrisepro.ai'">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       Continue with Google
     </button>
-    <button class="portal-oauth-btn" onclick="window.location='https://app.skyrisepro.ai'">
+    <button class="portal-oauth-btn b3 b3-dark" onclick="window.location='https://app.skyrisepro.ai'">
       <svg width="18" height="18" viewBox="0 0 21 21"><rect width="10" height="10" fill="#F25022"/><rect x="11" width="10" height="10" fill="#7FBA00"/><rect y="11" width="10" height="10" fill="#00A4EF"/><rect x="11" y="11" width="10" height="10" fill="#FFB900"/></svg>
       Continue with Microsoft
     </button>
@@ -1693,9 +1714,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     </select>
     <input class="modal-input cre-iq-other" id="signup-industry-other" type="text" placeholder="Please describe your role or industry" style="margin-top:8px;">
     <div id="signup-error" style="color:#ff6b35;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.5px;margin-bottom:8px;display:none;"></div>
-    <button class="modal-btn" onclick="submitSignup()">CREATE ACCOUNT →</button>
+    <button class="modal-btn b3" onclick="submitSignup()">CREATE ACCOUNT →</button>
     <div class="modal-divider">— OR —</div>
-    <a href="#" onclick="openModal('booking');return false;" class="modal-book-btn">
+    <a href="#" onclick="openModal('booking');return false;" class="modal-book-btn b3">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       BOOK A 15-MINUTE TI STRATEGY CALL INSTEAD
     </a>
@@ -1766,7 +1787,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <input class="modal-input" id="cre-reach" type="text" placeholder="e.g. Weekday mornings, after 3pm">
 
       <div class="intake-nav">
-        <button class="intake-next-btn" onclick="creIqNext(1)">NEXT — YOUR OPERATION →</button>
+        <button class="intake-next-btn b3" onclick="creIqNext(1)">NEXT — YOUR OPERATION →</button>
       </div>
     </div>
 
@@ -1813,8 +1834,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <textarea class="modal-input" id="cre-time-loss" placeholder="e.g. Chasing subs, re-sending the same emails, updating spreadsheets manually..." style="height:60px;resize:vertical;font-family:'Orbitron',sans-serif;font-size:11px;line-height:1.6;margin-bottom:16px;"></textarea>
 
       <div class="intake-nav">
-        <button class="intake-back-btn" onclick="creIqBack(2)">←</button>
-        <button class="intake-next-btn" onclick="creIqNext(2)">NEXT — TOOLS &amp; AUTOMATIONS →</button>
+        <button class="intake-back-btn b3 b3-dark" onclick="creIqBack(2)">←</button>
+        <button class="intake-next-btn b3" onclick="creIqNext(2)">NEXT — TOOLS &amp; AUTOMATIONS →</button>
       </div>
     </div>
 
@@ -1878,8 +1899,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <input class="modal-input" id="a-other" type="text" placeholder="Describe any automation not listed above">
 
       <div class="intake-nav">
-        <button class="intake-back-btn" onclick="creIqBack(3)">←</button>
-        <button class="intake-next-btn" onclick="creIqNext(3)">NEXT — GOALS &amp; PLAN →</button>
+        <button class="intake-back-btn b3 b3-dark" onclick="creIqBack(3)">←</button>
+        <button class="intake-next-btn b3" onclick="creIqNext(3)">NEXT — GOALS &amp; PLAN →</button>
       </div>
     </div>
 
@@ -1922,8 +1943,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
       <p style="font-size:10px;color:#9aa5b8;line-height:1.5;margin-bottom:10px;">By submitting, you agree to receive emails and SMS texts from Skyrise Pro about your account (booking confirmations, onboarding and account updates). Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. See our <a href="privacy.html" target="_blank" style="color:#00c8e8;">Privacy Policy</a>.</p>
       <div class="intake-nav">
-        <button class="intake-back-btn" onclick="creIqBack(4)">←</button>
-        <button class="intake-next-btn" onclick="creIqSubmit()">SUBMIT →</button>
+        <button class="intake-back-btn b3 b3-dark" onclick="creIqBack(4)">←</button>
+        <button class="intake-next-btn b3" onclick="creIqSubmit()">SUBMIT →</button>
       </div>
     </div>
 
@@ -1935,7 +1956,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         </div>
         <div class="intake-success-title">YOU'RE ALL SET, <span id="cre-iq-fname"></span>!</div>
         <div class="intake-success-sub">Your intake has been received. A Skyrise Pro rep will email you to request the documents we need to launch. After we receive everything, your build takes about two weeks, then about a one-week test run. Book the call below and we'll scope your build and quote it.</div>
-        <button class="intake-success-btn" onclick="creIqBookCall()" style="background:#22d3a0;color:#06241c;margin-bottom:10px;">BOOK A 15-MINUTE TI STRATEGY CALL →</button>
+        <button class="intake-success-btn b3" onclick="creIqBookCall()" style="margin-bottom:14px;">BOOK A 15-MINUTE TI STRATEGY CALL →</button>
       </div>
     </div>
 
@@ -1966,17 +1987,17 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
       <div class="cal-section-lbl" style="margin-top:4px;">INTERESTED IN?</div>
       <div class="cal-service-grid">
-        <button type="button" class="cal-service-btn" id="svc-court" style="grid-column:1 / -1;"
+        <button type="button" class="cal-service-btn b3 b3-dark" id="svc-court" style="grid-column:1 / -1;"
                 onclick="calSelectService('Court Vision - Project Tracker',this,'court')">
           COURT VISION — PROJECT TRACKER
           <span class="cal-service-sub">LOI to C.O. — RFIs, submittals, permits and inspections</span>
         </button>
-        <button type="button" class="cal-service-btn" id="svc-auto"
+        <button type="button" class="cal-service-btn b3 b3-dark" id="svc-auto"
                 onclick="calSelectService('Automation',this,'auto')">
           ⚡ AUTOMATION
           <span class="cal-service-sub">Monthly back-office plans</span>
         </button>
-        <button type="button" class="cal-service-btn" id="svc-video"
+        <button type="button" class="cal-service-btn b3 b3-dark" id="svc-video"
                 onclick="calSelectService('Cinematic Video',this,'video')">
           🎬 CINEMATIC VIDEO
           <span class="cal-service-sub">Production, editing, delivery</span>
@@ -2008,7 +2029,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       </div>
       <textarea class="modal-input" id="cal-bottleneck-other" placeholder="Describe your biggest bottleneck..." rows="3" style="display:none;resize:none;margin-bottom:16px;font-family:'Orbitron',sans-serif;font-size:12px;"></textarea>
 
-      <button class="cal-confirm-btn" onclick="confirmBooking()">CONFIRM BOOKING →</button>
+      <button class="cal-confirm-btn b3" onclick="confirmBooking()">CONFIRM BOOKING →</button>
     </div>
 
     <!-- ── Success state ── -->
@@ -2016,9 +2037,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <div class="cal-success-icon" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c8e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
       <div class="cal-success-title">ONE LAST STEP!</div>
       <div class="cal-success-date" id="cal-success-date"></div>
-      <a id="cal-zoom-btn" href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener" class="cal-gcal-btn" style="background:var(--cyan);color:#000;font-weight:800;">📅 PICK YOUR EXACT TIME ON ZOOM →</a>
+      <a id="cal-zoom-btn" href="https://scheduler.zoom.us/victor-polanco/skyrise-pro-free-strategy-call" target="_blank" rel="noopener" class="cal-gcal-btn b3" style="font-weight:800;">📅 PICK YOUR EXACT TIME ON ZOOM →</a>
       <div class="cal-success-sub">Your details are in! Tap above to lock your exact time — it syncs straight to our calendar and you'll get your Zoom link by email instantly.</div>
-      <button class="cal-close-btn" onclick="closeModal('booking')">CLOSE</button>
+      <button class="cal-close-btn b3 b3-dark" onclick="closeModal('booking')">CLOSE</button>
     </div>
   </div>
 </div>
@@ -2057,7 +2078,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <label class="modal-label">COMPANY NAME</label>
       <input class="modal-input" id="iq-company" placeholder="Your Company" type="text">
       <div class="intake-nav">
-        <button class="intake-next-btn" onclick="intakeNext(1)">NEXT — YOUR BUSINESS →</button>
+        <button class="intake-next-btn b3" onclick="intakeNext(1)">NEXT — YOUR BUSINESS →</button>
       </div>
     </div>
 
@@ -2104,8 +2125,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <option>Something else</option>
       </select>
       <div class="intake-nav">
-        <button class="intake-back-btn" onclick="intakeBack(2)">←</button>
-        <button class="intake-next-btn" onclick="intakeNext(2)">NEXT — YOUR GOALS →</button>
+        <button class="intake-back-btn b3 b3-dark" onclick="intakeBack(2)">←</button>
+        <button class="intake-next-btn b3" onclick="intakeNext(2)">NEXT — YOUR GOALS →</button>
       </div>
     </div>
 
@@ -2134,8 +2155,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <option>Just exploring for now</option>
       </select>
       <div class="intake-nav">
-        <button class="intake-back-btn" onclick="intakeBack(3)">←</button>
-        <button class="intake-next-btn" onclick="intakeSubmit()">SUBMIT →</button>
+        <button class="intake-back-btn b3 b3-dark" onclick="intakeBack(3)">←</button>
+        <button class="intake-next-btn b3" onclick="intakeSubmit()">SUBMIT →</button>
       </div>
     </div>
 
@@ -2147,7 +2168,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         </div>
         <div class="intake-success-title">YOU'RE IN, <span id="intake-fname-display"></span>!</div>
         <div class="intake-success-sub">We've received your intake and our team is already reviewing your profile. The fastest way to get your system live is to book a 15-minute TI strategy call — fifteen minutes on your build.</div>
-        <button class="intake-success-btn" onclick="intakeBookCall()">BOOK A 15-MINUTE TI STRATEGY CALL →</button>
+        <button class="intake-success-btn b3" onclick="intakeBookCall()">BOOK A 15-MINUTE TI STRATEGY CALL →</button>
       </div>
     </div>
 
@@ -2198,8 +2219,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <p class="hero-body-line">Court Vision tracks every RFI, submittal and permit from LOI to C.O., and chases whoever holds the ball, so you don&rsquo;t have to.</p>
     <p class="hero-audience"><span class="ha"><em>BUILT FOR</em> LANDLORDS &amp; PROJECT MANAGERS</span><span class="ha"><em>EASY FOR</em> ARCHITECTS, ENGINEERS &amp; GCS</span></p>
     <div class="hero-btns">
-      <a href="#services" class="hero-btn-cyan">SEE HOW IT WORKS <span>→</span></a>
-      <a href="#sprc" class="hero-btn-book">
+      <a href="#services" class="hero-btn-cyan b3">SEE HOW IT WORKS <span>→</span></a>
+      <a href="#sprc" class="hero-btn-book b3 b3-quiet">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
         GET YOUR FREE RENT&#8209;START RISK MAP
       </a>
@@ -2570,11 +2591,11 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
     <!-- Controls inside modal -->
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;padding-bottom:12px;">
-      <button onclick="cvAdvance()" style="background:#00c8e8;border:none;border-radius:8px;padding:11px 22px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#000;cursor:pointer;letter-spacing:1px;">ADVANCE</button>
-      <button onclick="cvSteal()" style="background:transparent;border:1.5px solid #e53e3e;border-radius:8px;padding:11px 18px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#e53e3e;cursor:pointer;letter-spacing:1px;">⚡ STEAL</button>
-      <button onclick="cvReset()" style="background:transparent;border:1.5px solid rgba(0,200,232,.3);border-radius:8px;padding:11px 16px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:rgba(0,200,232,.65);cursor:pointer;letter-spacing:1px;">↺ RESET</button>
-      <button onclick="cvRunAutoDemo()" id="cvAutoBtn" style="background:linear-gradient(135deg,#081828,#0d2040);border:1.5px solid rgba(0,200,232,.55);border-radius:8px;padding:11px 20px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#00c8e8;cursor:pointer;letter-spacing:1px;">▶ AUTO DEMO</button>
-      <button onclick="cvCloseModal()" style="background:transparent;border:1.5px solid rgba(255,255,255,.15);border-radius:8px;padding:11px 18px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);cursor:pointer;letter-spacing:1px;">✕ CLOSE</button>
+      <button class="b3" onclick="cvAdvance()" style="background:#00c8e8;border:none;border-radius:8px;padding:11px 22px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#000;cursor:pointer;letter-spacing:1px;">ADVANCE</button>
+      <button class="b3 b3-dark" onclick="cvSteal()" style="background:transparent;border:1.5px solid #e53e3e;border-radius:8px;padding:11px 18px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#e53e3e;cursor:pointer;letter-spacing:1px;">⚡ STEAL</button>
+      <button class="b3 b3-dark" onclick="cvReset()" style="background:transparent;border:1.5px solid rgba(0,200,232,.3);border-radius:8px;padding:11px 16px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:rgba(0,200,232,.65);cursor:pointer;letter-spacing:1px;">↺ RESET</button>
+      <button class="b3 b3-dark" onclick="cvRunAutoDemo()" id="cvAutoBtn" style="background:linear-gradient(135deg,#081828,#0d2040);border:1.5px solid rgba(0,200,232,.55);border-radius:8px;padding:11px 20px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#00c8e8;cursor:pointer;letter-spacing:1px;">▶ AUTO DEMO</button>
+      <button class="b3 b3-dark" onclick="cvCloseModal()" style="background:transparent;border:1.5px solid rgba(255,255,255,.15);border-radius:8px;padding:11px 18px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);cursor:pointer;letter-spacing:1px;">✕ CLOSE</button>
     </div>
 
   </div>
@@ -2719,6 +2740,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   @keyframes csRedFlash{0%,100%{opacity:0}30%,70%{opacity:1}}
   @keyframes csSwish{0%{transform:translate(-50%,0) scale(1)}20%{transform:translate(-50%,-44px) scale(1.25)}50%{transform:translate(-50%,-18px) scale(0.85)}70%{transform:translate(-50%,-32px) scale(1.15)}90%{transform:translate(-50%,-6px) scale(1.05)}100%{transform:translate(-50%,0) scale(1)}}
   @keyframes csPassGlide{0%{opacity:.7}50%{opacity:1}100%{opacity:1}}
+  @keyframes csSecured{0%{opacity:0;transform:translateY(10px) scale(.96)}12%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
   @keyframes csSwishFlash{0%,100%{opacity:0}40%,70%{opacity:1}}
   @keyframes csHoopPulse{0%{box-shadow:0 0 0 0 rgba(255,215,0,0),inset 0 0 0 0 rgba(255,215,0,0)}40%{box-shadow:0 0 28px 8px rgba(255,215,0,.9),inset 0 0 12px 4px rgba(255,215,0,.4)}70%{box-shadow:0 0 48px 16px rgba(255,215,0,1),inset 0 0 20px 6px rgba(255,215,0,.6)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0),inset 0 0 0 0 rgba(255,215,0,0)}}
   @keyframes csHoopNet{0%{transform:translate(-50%,0) scaleY(0);opacity:0}30%{transform:translate(-50%,0) scaleY(1.2);opacity:1}60%{transform:translate(-50%,0) scaleY(0.85);opacity:1}100%{transform:translate(-50%,0) scaleY(1);opacity:0}}
@@ -2734,16 +2756,18 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   #csCourtWrap .cs-pin .ring{position:absolute;left:0;top:0;width:5.4cqw;height:1.9cqw;transform:translate(-50%,-50%);border-radius:50%;border:max(1px,.2cqw) solid var(--ring);box-shadow:0 0 .7cqw var(--glow),0 0 1.6cqw var(--glow),inset 0 0 .6cqw var(--glow);transition:box-shadow .25s;}
   #csCourtWrap .cs-pin .ring::before{content:'';position:absolute;inset:22% 24%;border-radius:50%;border:max(1px,.14cqw) solid var(--ring);box-shadow:0 0 .5cqw var(--glow);}
   #csCourtWrap .cs-pin .ring::after{content:'';position:absolute;left:50%;top:50%;width:.7cqw;height:.42cqw;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 .6cqw #fff,0 0 1.2cqw var(--glow);}
-  #csCourtWrap .cs-pin .beam{position:absolute;left:0;bottom:0;width:max(1px,.16cqw);height:var(--beam,6.2cqw);transform:translateX(-50%);background:linear-gradient(to top,rgba(255,255,255,.95),var(--glow) 55%,rgba(255,255,255,0));box-shadow:0 0 .5cqw var(--glow);}
-  #csCourtWrap .cs-pin .name{position:absolute;left:0;bottom:calc(var(--beam,6.2cqw) + .3cqw);transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:max(1.5cqw,7px);line-height:1.05;letter-spacing:.03cqw;color:#fff;text-transform:uppercase;text-shadow:0 0 .35cqw var(--glow),0 0 .9cqw var(--glow),0 0 1.6cqw var(--glow);}
+  #csCourtWrap .cs-pin .beam{position:absolute;left:0;bottom:0;width:max(1px,.16cqw);height:var(--beam,5cqw);transform:translateX(-50%);background:linear-gradient(to top,rgba(255,255,255,.95),var(--glow) 55%,rgba(255,255,255,0));box-shadow:0 0 .5cqw var(--glow);}
+  #csCourtWrap .cs-pin .name{position:absolute;left:0;bottom:calc(var(--beam,5cqw) + .3cqw);transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:max(1.16cqw,4.6px);line-height:1.05;letter-spacing:.03cqw;color:#fff;text-transform:uppercase;text-shadow:0 0 .35cqw var(--glow),0 0 .9cqw var(--glow),0 0 1.6cqw var(--glow);}
   #csCourtWrap .cs-pin .name small{display:block;font-size:.72em;font-weight:600;text-transform:none;}
-  #csCourtWrap .cs-pin .hit{position:absolute;left:-4cqw;width:8cqw;bottom:-1.4cqw;height:calc(var(--beam,6.2cqw) + 5.2cqw);}
+  #csCourtWrap .cs-pin .hit{position:absolute;left:-4cqw;width:8cqw;bottom:-1.4cqw;height:calc(var(--beam,5cqw) + 4.6cqw);}
   #csCourtWrap .cs-pin:hover .ring,#csCourtWrap .cs-pin:focus-visible .ring{box-shadow:0 0 1cqw var(--glow),0 0 2.4cqw var(--glow),inset 0 0 .9cqw var(--glow);}
   #csCourtWrap .cs-pin:focus-visible{outline:none;}
   @container (max-width:480px){
     #csCourtWrap .cs-pin{--beam:3.2cqw;}
     #csCourtWrap .cs-pin[data-who="inspector"]{--beam:1.6cqw !important;}
     #csPlayerLabel{bottom:1.5% !important;}
+    #csPlayerLabel{font-size:7px !important;padding:3px 9px !important;letter-spacing:.8px !important;border-radius:5px !important;}
+    #court-active-badge{top:5px !important;left:5px !important;padding:3px 7px !important;font-size:6px !important;letter-spacing:.6px !important;border-radius:5px !important;}
   }
   </style>
 
@@ -2779,21 +2803,22 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <!-- Player name label -->
     <div id="csPlayerLabel" style="display:none;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:rgba(0,8,22,.9);backdrop-filter:blur(6px);border:1px solid rgba(0,200,232,.45);border-radius:6px;padding:5px 14px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;color:#e8f8ff;letter-spacing:1px;white-space:nowrap;z-index:2;transition:opacity .4s;"></div>
     <!-- RCD achieved popup — matching demo text -->
-    <div id="csSwishLabel" style="display:none;position:absolute;bottom:1%;left:50%;transform:translateX(-50%);background:rgba(255,215,0,.15);border:2px solid rgba(255,215,0,.9);border-radius:12px;padding:9px 24px;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:var(--gold);letter-spacing:2px;white-space:nowrap;z-index:4;box-shadow:0 0 32px rgba(255,215,0,.6);animation:csSwishFlash .4s ease-in-out 4;text-align:center;">🏆 THREE POINTER — BUZZER BEATER! RCD SECURED!</div>
+    <!-- The score: just the words, no confetti (Victor 2026-12-11) -->
+    <div id="csSwishLabel" style="display:none;position:absolute;top:9.5%;left:0;right:0;text-align:center;font-family:'Orbitron',sans-serif;font-size:max(3.7cqw,13px);font-weight:900;line-height:1.1;letter-spacing:.06em;color:#fff;white-space:nowrap;z-index:4;pointer-events:none;text-shadow:0 2px 0 #0a2350,0 4px 14px rgba(4,14,36,.95),0 0 34px rgba(0,200,232,.75);">Secured CO</div>
     <!-- Steal flash overlay -->
     <div id="csStealOverlay" style="display:none;position:absolute;inset:0;background:rgba(229,62,62,.22);border-radius:14px;pointer-events:none;animation:csRedFlash .45s ease-in-out 3;z-index:3;"></div>
     <!-- Basket hoop ring -->
     <div id="csHoopRing" style="display:none;position:absolute;left:24.75%;bottom:62.3%;transform:translate(-50%,50%);width:2.8cqw;height:.95cqw;border:max(2px,.28cqw) solid var(--gold);border-radius:50%;z-index:6;pointer-events:none;box-shadow:0 0 14px rgba(255,215,0,.8);"></div>
     <div id="csHoopNet"  style="display:none;position:absolute;left:24.75%;top:38.2%;transform:translate(-50%,0);transform-origin:50% 0;width:2cqw;height:1.9cqw;border:max(1.5px,.2cqw) solid rgba(255,215,0,.75);border-top:none;border-radius:0 0 .9cqw .9cqw;z-index:6;pointer-events:none;opacity:0;"></div>
     <!-- The eight players on the arena floor (Victor 2026-12-08). The ball positions in AUTO_PASSES sit on these rings. -->
-    <div class="cs-pin" data-who="gc" role="button" tabindex="0" aria-label="General Contractor" style="--x:47.7%;--y:28.8%;" onclick="csOpenPlayerPanel('gc')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('gc');}"><span class="ring"></span><span class="beam"></span><span class="name">General<br>Contractor</span><span class="hit"></span></div>
-    <div class="cs-pin" data-who="landlord" role="button" tabindex="0" aria-label="Landlord (Project Manager)" style="--x:65%;--y:20.5%;" onclick="csOpenPlayerPanel('landlord')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('landlord');}"><span class="ring"></span><span class="beam"></span><span class="name">Landlord<small>(Project Manager)</small></span><span class="hit"></span></div>
-    <div class="cs-pin" data-who="engineer" role="button" tabindex="0" aria-label="Engineer" style="--x:86%;--y:41%;" onclick="csOpenPlayerPanel('engineer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('engineer');}"><span class="ring"></span><span class="beam"></span><span class="name">Engineer</span><span class="hit"></span></div>
-    <div class="cs-pin city" data-who="permit" role="button" tabindex="0" aria-label="Permit Office" style="--x:38.5%;--y:42%;" onclick="csOpenPlayerPanel('permit')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('permit');}"><span class="ring"></span><span class="beam"></span><span class="name">Permit<br>Office</span><span class="hit"></span></div>
-    <div class="cs-pin city" data-who="inspector" role="button" tabindex="0" aria-label="Inspector" style="--x:37.5%;--y:55%;--beam:3cqw;" onclick="csOpenPlayerPanel('inspector')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('inspector');}"><span class="ring"></span><span class="beam"></span><span class="name">Inspector</span><span class="hit"></span></div>
-    <div class="cs-pin" data-who="leasing" role="button" tabindex="0" aria-label="Leasing Agent" style="--x:41%;--y:77%;" onclick="csOpenPlayerPanel('leasing')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('leasing');}"><span class="ring"></span><span class="beam"></span><span class="name">Leasing<br>Agent</span><span class="hit"></span></div>
-    <div class="cs-pin" data-who="tenant" role="button" tabindex="0" aria-label="Tenant" style="--x:58%;--y:74%;" onclick="csOpenPlayerPanel('tenant')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('tenant');}"><span class="ring"></span><span class="beam"></span><span class="name">Tenant</span><span class="hit"></span></div>
-    <div class="cs-pin" data-who="architect" role="button" tabindex="0" aria-label="Architect" style="--x:75.5%;--y:55%;" onclick="csOpenPlayerPanel('architect')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('architect');}"><span class="ring"></span><span class="beam"></span><span class="name">Architect</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="gc" role="button" tabindex="0" aria-label="General Contractor" style="--x:53.8%;--y:78.9%;" onclick="csOpenPlayerPanel('gc')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('gc');}"><span class="ring"></span><span class="beam"></span><span class="name">General<br>Contractor</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="landlord" role="button" tabindex="0" aria-label="Landlord (Project Manager)" style="--x:47.8%;--y:44.5%;" onclick="csOpenPlayerPanel('landlord')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('landlord');}"><span class="ring"></span><span class="beam"></span><span class="name">Landlord<small>(Project Manager)</small></span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="engineer" role="button" tabindex="0" aria-label="Engineer" style="--x:72.5%;--y:47.1%;" onclick="csOpenPlayerPanel('engineer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('engineer');}"><span class="ring"></span><span class="beam"></span><span class="name">Engineer</span><span class="hit"></span></div>
+    <div class="cs-pin city" data-who="permit" role="button" tabindex="0" aria-label="Permit Office" style="--x:39.6%;--y:54.8%;" onclick="csOpenPlayerPanel('permit')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('permit');}"><span class="ring"></span><span class="beam"></span><span class="name">Permit<br>Office</span><span class="hit"></span></div>
+    <div class="cs-pin city" data-who="inspector" role="button" tabindex="0" aria-label="Inspector" style="--x:32.9%;--y:64.8%;--beam:3cqw;" onclick="csOpenPlayerPanel('inspector')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('inspector');}"><span class="ring"></span><span class="beam"></span><span class="name">Inspector</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="leasing" role="button" tabindex="0" aria-label="Leasing Agent" style="--x:40.4%;--y:82.2%;" onclick="csOpenPlayerPanel('leasing')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('leasing');}"><span class="ring"></span><span class="beam"></span><span class="name">Leasing<br>Agent</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="tenant" role="button" tabindex="0" aria-label="Tenant" style="--x:63%;--y:38.4%;" onclick="csOpenPlayerPanel('tenant')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('tenant');}"><span class="ring"></span><span class="beam"></span><span class="name">Tenant</span><span class="hit"></span></div>
+    <div class="cs-pin" data-who="architect" role="button" tabindex="0" aria-label="Architect" style="--x:60.8%;--y:56%;" onclick="csOpenPlayerPanel('architect')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();csOpenPlayerPanel('architect');}"><span class="ring"></span><span class="beam"></span><span class="name">Architect</span><span class="hit"></span></div>
   </div>
 
   <!-- Sky Narrator — inside court-outer-box matching demo -->
@@ -2817,7 +2842,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <div id="skyQuickReplies" style="padding:10px 16px 8px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(0,200,232,.1);min-height:44px;"></div>
     <div style="padding:12px 16px;display:flex;gap:8px;border-top:1px solid rgba(0,200,232,.1);">
       <input id="skyChatInput" type="text" placeholder="Ask Sky anything about the deal process..." style="flex:1;background:rgba(0,200,232,.05);border:1px solid rgba(0,200,232,.22);border-radius:8px;padding:10px 14px;font-family:system-ui,sans-serif;font-size:13px;color:#e8f8ff;outline:none;caret-color:#00c8e8;" onkeydown="if(event.key==='Enter')skySend()">
-      <button onclick="skySend()" style="background:#00c8e8;border:none;border-radius:8px;padding:10px 20px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;color:#000;cursor:pointer;letter-spacing:.5px;white-space:nowrap;transition:background .2s;" onmouseover="this.style.background='#00e5ff'" onmouseout="this.style.background='#00c8e8'">SEND ▶</button>
+      <button class="b3 b3-sm" onclick="skySend()" style="background:#00c8e8;border:none;border-radius:8px;padding:10px 20px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;color:#000;cursor:pointer;letter-spacing:.5px;white-space:nowrap;transition:background .2s;" onmouseover="this.style.background='#00e5ff'" onmouseout="this.style.background='#00c8e8'">SEND ▶</button>
     </div>
   </div>
 
@@ -3128,25 +3153,25 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
        Flow: Leasing Agent → Landlord/PM → GC → Permit Office → Inspector
              → GC (C of O flash) → Landlord/PM SHOOTS for RCD 🏆 */
     var AUTO_PASSES=[
-      /* 0  */ {player:'Leasing Agent',               left:'41%', bottom:'25%', label:'📝 LEASING AGENT',                    stageIdx:0},
-      /* 1  */ {player:'Landlord / PM',               left:'65%', bottom:'81.5%', label:'🏢 LANDLORD / PROJECT MGR',           stageIdx:1},
-      /* 2  */ {player:'General Contractor',          left:'47.7%', bottom:'73.2%', label:'🔨 GENERAL CONTRACTOR',               stageIdx:2},
+      /* 0  */ {player:'Leasing Agent',               left:'40.4%', bottom:'19.8%', label:'📝 LEASING AGENT',                    stageIdx:0},
+      /* 1  */ {player:'Landlord / PM',               left:'47.8%', bottom:'57.5%', label:'🏢 LANDLORD / PROJECT MGR',           stageIdx:1},
+      /* 2  */ {player:'General Contractor',          left:'53.8%', bottom:'23.1%', label:'🔨 GENERAL CONTRACTOR',               stageIdx:2},
       /* 3  STEAL — Plan Examiner rejects → back to Architect */
-               {player:'Permit Office (Plan Examiner)',left:'38.5%', bottom:'60%', label:'🏛️ PERMIT OFFICE — PLAN EXAMINER',  stageIdx:5,
+               {player:'Permit Office (Plan Examiner)',left:'39.6%', bottom:'47.2%', label:'🏛️ PERMIT OFFICE — PLAN EXAMINER',  stageIdx:5,
                 steal:true, stealBadge:'🚨 PLANS REJECTED — RETURNED TO ARCHITECT', stealLabel:'📋 PLANS REJECTED — ARCHITECT REVISING'},
-      /* 4  */ {player:'Architect',                   left:'75.5%', bottom:'47%', label:'📐 ARCHITECT — REVISING PLANS',       stageIdx:4},
+      /* 4  */ {player:'Architect',                   left:'60.8%', bottom:'46%', label:'📐 ARCHITECT — REVISING PLANS',       stageIdx:4},
       /* 5  Resubmission — approved */
-               {player:'Permit Office (Plan Examiner)',left:'38.5%', bottom:'60%', label:'✅ PERMIT OFFICE — PLANS APPROVED',  stageIdx:5},
+               {player:'Permit Office (Plan Examiner)',left:'39.6%', bottom:'47.2%', label:'✅ PERMIT OFFICE — PLANS APPROVED',  stageIdx:5},
       /* 6  STEAL — Inspector fails → back to GC */
-               {player:'Inspector',                   left:'37.5%', bottom:'47%', label:'🔍 INSPECTOR',                        stageIdx:7,
+               {player:'Inspector',                   left:'32.9%', bottom:'37.2%', label:'🔍 INSPECTOR',                        stageIdx:7,
                 steal:true, stealBadge:'🚨 NOT MATCHING DRAWINGS — MUST REINSPECT', stealLabel:'⚠️ GC BUILD NOT MATCHING DRAWINGS. MUST REINSPECT.'},
-      /* 7  */ {player:'General Contractor',          left:'47.7%', bottom:'73.2%', label:'🔨 GC — CORRECTING VIOLATIONS',       stageIdx:6},
+      /* 7  */ {player:'General Contractor',          left:'53.8%', bottom:'23.1%', label:'🔨 GC — CORRECTING VIOLATIONS',       stageIdx:6},
       /* 8  Re-inspection passes */
-               {player:'Inspector',                   left:'37.5%', bottom:'47%', label:'✅ INSPECTOR — RE-INSPECTION PASSED',  stageIdx:7},
+               {player:'Inspector',                   left:'32.9%', bottom:'37.2%', label:'✅ INSPECTOR — RE-INSPECTION PASSED',  stageIdx:7},
       /* 9  Punch List / C of O flash at GC */
-               {player:'General Contractor',          left:'47.7%', bottom:'73.2%', label:'🏗️ GC — PUNCH LIST & C OF O COMPLETE', stageIdx:8, coAchieved:true},
+               {player:'General Contractor',          left:'53.8%', bottom:'23.1%', label:'🏗️ GC — PUNCH LIST & C OF O COMPLETE', stageIdx:8, coAchieved:true},
       /* 10 Landlord/PM shoots for RCD */
-               {player:'Landlord / PM',               left:'65%', bottom:'81.5%', label:'🏆 LANDLORD (PROJECT MANAGER) — SHOOTS!', stageIdx:10, swish:true}
+               {player:'Landlord / PM',               left:'47.8%', bottom:'57.5%', label:'🏆 LANDLORD (PROJECT MANAGER) — SHOOTS!', stageIdx:10, swish:true}
     ];
     var _apTimer=null, _apRunning=false, _apIdx=0;
 
@@ -3189,7 +3214,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       /* Shot path: Landlord/PM → the arena's LEFT rim. The ball's centre is aimed at the rim centre, so it goes in at any screen size (Victor 2026-12-08) */
       var wrap=ball.parentNode;
       var halfBall=(wrap&&wrap.offsetHeight)?(ball.offsetHeight/2)/wrap.offsetHeight*100:1.5;
-      var sx=65, sy=81.5; /* start  left%, bottom% — Landlord/PM          */
+      var sx=parseFloat(ball.style.left)||47.8, sy=parseFloat(ball.style.bottom)||57.5; /* start: wherever the Landlord/PM stands */
       var RIM_X=24.75, RIM_Y=62.3; /* rim centre, left% / bottom% of the court */
       var tx=RIM_X, ty=RIM_Y-halfBall; /* target: ball centre on the rim  */
       var archH=20;        /* high arch that stays inside the court */
@@ -3397,13 +3422,6 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           /* Landlord/PM shoots for Rent Commencement Date — parabolic arch */
           _apTimer=setTimeout(function(){
             if(!_apRunning)return;
-            /* turn badge gold before the shot */
-            if(badge){
-              badge.style.borderColor='#ffd700';
-              badge.style.color='#ffd700';
-              badge.style.opacity='1';
-              badge.textContent='🏆 RCD — RENT COMMENCEMENT SECURED!';
-            }
             apHighlightStage(10);
             /* arch shot via RAF */
             csDoBasketShot(ball,function(){
@@ -3414,7 +3432,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
                 sw.style.display='block';
                 sw.style.animation='none';
                 void sw.offsetWidth;
-                sw.style.animation='csSwishFlash .4s ease-in-out 4';
+                sw.style.animation='csSecured 2.6s cubic-bezier(.2,.8,.2,1) both';
                 setTimeout(function(){if(sw)sw.style.display='none';},2600);
               }
               /* loop back after banner */
@@ -3706,7 +3724,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       if(!qr)return;
       qr.innerHTML='';
       keys.forEach(function(k){
-        var btn=document.createElement('button');
+        var btn=document.createElement('button');btn.className='b3 b3-dark b3-sm';
         btn.textContent=QUICK_LABELS[k]||k;
         btn.style.cssText='background:rgba(0,200,232,.07);border:1px solid rgba(0,200,232,.22);border-radius:20px;padding:6px 14px;font-family:\'Orbitron\',sans-serif;font-size:8px;font-weight:700;color:rgba(0,200,232,.75);cursor:pointer;letter-spacing:.5px;transition:all .2s;white-space:nowrap;';
         btn.onmouseover=function(){this.style.background='rgba(0,200,232,.16)';this.style.borderColor='rgba(0,200,232,.55)';this.style.color='#00c8e8';};
@@ -4278,10 +4296,10 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   <p class="disclaimer">Illustrative estimate only, built from the assumptions shown next to each slider. Actual numbers vary by project, team, and how the work is run. No pricing here — that's a conversation for the walkthrough.</p>
 
   <div class="roles" role="group" aria-label="Choose your role">
-    <button class="role-btn active" data-role="ll">🏢 Landlord<span class="who">You own the building</span></button>
-    <button class="role-btn" data-role="dev">🏗️ Developer<span class="who">You build to lease or sell</span></button>
-    <button class="role-btn" data-role="ae">📐 Architect / Engineer<span class="who">You design &amp; certify it</span></button>
-    <button class="role-btn" data-role="gc"><span class="hh-icon" aria-hidden="true"></span>General Contractor<span class="who">You run the build</span></button>
+    <button class="role-btn active b3 b3-quiet b3-sm" data-role="ll">🏢 Landlord<span class="who">You own the building</span></button>
+    <button class="role-btn b3 b3-quiet b3-sm" data-role="dev">🏗️ Developer<span class="who">You build to lease or sell</span></button>
+    <button class="role-btn b3 b3-quiet b3-sm" data-role="ae">📐 Architect / Engineer<span class="who">You design &amp; certify it</span></button>
+    <button class="role-btn b3 b3-quiet b3-sm" data-role="gc"><span class="hh-icon" aria-hidden="true"></span>General Contractor<span class="who">You run the build</span></button>
   </div>
 
   <div class="grid">
@@ -4327,7 +4345,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           <h3 id="sprc-cta-h">Catch the ball before it costs you this.</h3>
           <p>Skyrise Pro is the AI that flags the slip, chases the answer, and keeps every stakeholder on the same page — automatically. See it on a real build-out.</p>
         </div>
-        <a class="btn" href="https://skyrisepro.ai" target="_blank" rel="noopener" onclick="if(typeof openModal==='function'){event.preventDefault();openModal('booking');}">Book a 15-minute TI strategy call</a>
+        <a class="btn b3" href="https://skyrisepro.ai" target="_blank" rel="noopener" onclick="if(typeof openModal==='function'){event.preventDefault();openModal('booking');}">Book a 15-minute TI strategy call</a>
       </div>
     </div>
     <footer>
@@ -4645,10 +4663,10 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <h2 class="cs-title">AUTOMATION WORKFLOW</h2>
     <p class="cs-sub">From executed lease to Certificate of Occupancy — every document, approval and inspection routed to whoever holds the ball.</p>
     <div class="pipeline-filter-pills">
-      <button class="filter-pill active">WHAT COMES IN</button>
-      <button class="filter-pill">PROJECT HUB</button>
-      <button class="filter-pill">COURT VISION ENGINE</button>
-      <button class="filter-pill">OUTPUTS</button>
+      <button class="filter-pill active b3 b3-quiet b3-sm">WHAT COMES IN</button>
+      <button class="filter-pill b3 b3-quiet b3-sm">PROJECT HUB</button>
+      <button class="filter-pill b3 b3-quiet b3-sm">COURT VISION ENGINE</button>
+      <button class="filter-pill b3 b3-quiet b3-sm">OUTPUTS</button>
     </div>
     <div class="pipeline-diagram-wrap">
     <div class="pipeline-diagram-box orange-theme">
@@ -4794,7 +4812,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     </script>
 
     <div class="pipe-demo-btn">
-      <button class="pipe-demo-link" onclick="openModal('cre-iq')">▶ GET STARTED</button>
+      <button class="pipe-demo-link b3 b3-quiet b3-sm" onclick="openModal('cre-iq')">▶ GET STARTED</button>
     </div>
   </div>
 </section>
@@ -4812,12 +4830,12 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   <div class="demo-inner">
     <h2 class="demo-title">WANT TO SEE IT WORK?<br><span style="color:var(--cyan);font-size:.75em;">RIGHT NOW.</span></h2>
     <p class="demo-sub">Let's walk you through one Court Vision build in three parts —<br>the tracker, the automation behind it, and the film it ends with. Live.</p>
-    <a href="demo.html" class="demo-launch-btn">
+    <a href="demo.html" class="demo-launch-btn b3">
       <span class="play-icon">▶</span>
       SEE IT WORK — 60 SECONDS →
     </a>
     <div class="demo-book-wrap" style="margin-top:20px;">
-      <a href="#" onclick="openModal('booking');return false;" class="demo-book-btn">
+      <a href="#" onclick="openModal('booking');return false;" class="demo-book-btn b3">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         BOOK A 15-MINUTE TI STRATEGY CALL
       </a>
@@ -4868,8 +4886,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           <li><span class="price-check">✓</span>Runs through your rent commencement date</li>
           <li><span class="price-check">✓</span>Paid in stages as the job moves — not a subscription</li>
         </ul>
-        <button class="price-cta solid" onclick="openModal('cre-iq')" style="margin-bottom:10px;">REQUEST A QUOTE</button>
-        <a href="#" onclick="openModal('booking');return false;" class="price-book">
+        <button class="price-cta solid b3" onclick="openModal('cre-iq')" style="margin-bottom:10px;">REQUEST A QUOTE</button>
+        <a href="#" onclick="openModal('booking');return false;" class="price-book b3">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           BOOK A 15-MINUTE TI STRATEGY CALL
         </a>
@@ -4947,7 +4965,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <label class="support-label">HOW CAN WE HELP?</label>
       <textarea class="support-textarea" id="sup-message" placeholder="Describe your issue with as much detail as possible. It helps us help you!"></textarea>
 
-      <button class="support-submit" id="sup-submit-btn" onclick="submitSupport()">SUBMIT REQUEST →</button>
+      <button class="support-submit b3" id="sup-submit-btn" onclick="submitSupport()">SUBMIT REQUEST →</button>
 
       <div class="support-divider"></div>
       <div class="support-alt">Prefer to talk? Call us at <a href="tel:+16892203491">(689) 220-3491</a></div>
@@ -5032,7 +5050,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         </div>
       </div>
       <span class="admin-user" id="client-user-label"></span>
-      <button class="admin-signout" onclick="closeClientPortal()">SIGN OUT</button>
+      <button class="admin-signout b3 b3-quiet b3-sm" onclick="closeClientPortal()">SIGN OUT</button>
     </div>
   </div>
   <div class="client-body" id="client-body">
@@ -5055,11 +5073,11 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <div class="sky-choice-body">
       <div class="sky-choice-msg">How would you like to connect?</div>
       <div class="sky-choice-btns">
-        <button class="sky-choice-btn" onclick="skyChooseTalk()">
+        <button class="sky-choice-btn b3 b3-dark" onclick="skyChooseTalk()">
           <span class="sky-choice-btn-icon">🎙️</span>
           TALK
         </button>
-        <button class="sky-choice-btn" onclick="skyChooseText()">
+        <button class="sky-choice-btn b3 b3-dark" onclick="skyChooseText()">
           <span class="sky-choice-btn-icon">💬</span>
           TEXT
         </button>
@@ -5078,7 +5096,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button onclick="skyChooseTalk()" title="Switch to voice" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;color:#fff;cursor:pointer;letter-spacing:1px;transition:all .2s;" onmouseover="this.style.background='rgba(255,255,255,.25)'" onmouseout="this.style.background='rgba(255,255,255,.15)'">🎙️ TALK</button>
+        <button class="b3 b3-dark b3-sm" onclick="skyChooseTalk()" title="Switch to voice" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;color:#fff;cursor:pointer;letter-spacing:1px;transition:all .2s;" onmouseover="this.style.background='rgba(255,255,255,.25)'" onmouseout="this.style.background='rgba(255,255,255,.15)'">🎙️ TALK</button>
         <button class="sky-chat-hclose" onclick="closeSky()">×</button>
       </div>
     </div>
@@ -5092,7 +5110,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <div class="sky-chat-input-row">
       <input class="sky-chat-input" type="text" placeholder="Type or use mic..." id="sky-input" onkeydown="if(event.key==='Enter')sendSky()">
       <button class="sky-mic-btn" id="sky-mic" onclick="toggleMic()" title="Voice input"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="9" y1="22" x2="15" y2="22"/></svg></button>
-      <button class="sky-chat-send" onclick="sendSky()">SEND</button>
+      <button class="sky-chat-send b3 b3-sm" onclick="sendSky()">SEND</button>
     </div>
   </div>
 
@@ -5117,7 +5135,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <div class="pp-rot" aria-live="polite">
         <div class="pp-msg is-on" id="pp-msg"></div>
       </div>
-      <button class="proactive-popup-cta" onclick="proactivePopupCTA()">CLICK HERE TO GET STARTED →</button>
+      <button class="proactive-popup-cta b3 b3-sm" onclick="proactivePopupCTA()">CLICK HERE TO GET STARTED →</button>
     </div>
   </div>
 </div>
@@ -7293,7 +7311,7 @@ window._stopClientSky = stopClientSky;
 </script>
 
 <!-- The homepage in 3D (clock, dashboard charts, the court, the slip cost). Without WebGL the flat versions stay. -->
-<script type="module" src="/js/home-3d.js?v=4"></script>
+<script type="module" src="/js/home-3d.js?v=5"></script>
 <script src="/js/home-popups.js?v=3" defer></script>
 </body>
 </html>

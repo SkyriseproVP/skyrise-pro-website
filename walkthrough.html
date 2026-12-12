@@ -17,6 +17,7 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
+<link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
 <body>
 <div id="stage" aria-label="3D cutaway plan of a sample tenant-improvement suite. Drag to orbit, scroll to zoom."></div>
@@ -26,11 +27,11 @@
   <div class="wt-title"><span class="k">Sample build-out</span><span class="t">Walk the build-out</span></div>
   <div class="wt-spacer"></div>
   <div class="wt-actions">
-    <button class="btn" id="btn-plan" type="button" aria-pressed="true">
+    <button class="btn b3 b3-quiet b3-sm" id="btn-plan" type="button" aria-pressed="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg><span class="lbl">Plan view</span></button>
-    <button class="btn" id="btn-walk" type="button" aria-pressed="false">
+    <button class="btn b3 b3-quiet b3-sm" id="btn-walk" type="button" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M12 15l-1-5 4 1 2 3M11 10l-3 2-1 3"/></svg><span class="lbl" id="walk-lbl">Walk it ▶</span></button>
-    <button class="btn btn-icon" id="btn-replay" type="button" aria-label="Replay the build" title="Replay the build">
+    <button class="btn btn-icon b3 b3-quiet b3-sm" id="btn-replay" type="button" aria-label="Replay the build" title="Replay the build">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
   </div>
 </header>
@@ -44,17 +45,17 @@
 <aside class="panel glass" id="trades" aria-label="Trades" hidden>
   <div class="pn-head"><span class="k">Trades</span><span class="s">Sample MEP</span></div>
   <div class="tr-list" id="tr-list"></div>
-  <div class="pn-row"><button class="btn btn-sm" id="tr-all" type="button">Show all</button><button class="btn btn-sm" id="tr-none" type="button">Hide all</button><button class="btn btn-sm only-phone" id="btn-stack-m" type="button">Stack view</button></div>
-  <button class="btn btn-wide" id="btn-stack" type="button">
+  <div class="pn-row"><button class="btn btn-sm b3 b3-quiet b3-sm" id="tr-all" type="button">Show all</button><button class="btn btn-sm b3 b3-quiet b3-sm" id="tr-none" type="button">Hide all</button><button class="btn btn-sm only-phone b3 b3-quiet b3-sm" id="btn-stack-m" type="button">Stack view</button></div>
+  <button class="btn btn-wide b3 b3-quiet b3-sm" id="btn-stack" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 17.5L12 22l9-4.5"/></svg>Stack view</button>
 </aside>
 
 <aside class="panel glass" id="layers" aria-label="Stack view layers" hidden>
   <div class="pn-head"><span class="k">Stack view</span><span class="s">Tap a layer to solo it</span></div>
   <div class="ly-list" id="ly-list"></div>
-  <button class="btn btn-wide btn-cta" id="btn-walk-stack" type="button">
+  <button class="btn btn-wide btn-cta b3 b3-sm" id="btn-walk-stack" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M12 15l-1-5 4 1 2 3M11 10l-3 2-1 3"/></svg>Walk the build-out</button>
-  <button class="btn btn-wide" id="btn-back" type="button">
+  <button class="btn btn-wide b3 b3-quiet b3-sm" id="btn-back" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to plan</button>
 </aside>
 <div class="stack-lbls" id="stack-lbls" aria-hidden="true"></div>
@@ -68,21 +69,21 @@
 </div>
 
 <div class="walkbar glass" id="walkbar" hidden>
-  <button class="btn" id="btn-tour" type="button" aria-pressed="false" title="Walk room to room, 4 seconds a stop (T)">
+  <button class="btn b3 b3-quiet b3-sm" id="btn-tour" type="button" aria-pressed="false" title="Walk room to room, 4 seconds a stop (T)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span class="lbl" id="tour-lbl">Room tour</span></button>
-  <button class="btn" id="btn-go" type="button" aria-haspopup="true" aria-expanded="false" title="Pick a room and follow the arrows (G)">
+  <button class="btn b3 b3-quiet b3-sm" id="btn-go" type="button" aria-haspopup="true" aria-expanded="false" title="Pick a room and follow the arrows (G)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 19-8-4-8 4z"/></svg><span class="lbl">Go to</span></button>
-  <button class="btn only-phone" id="btn-trades-m" type="button" aria-label="Trades">
+  <button class="btn only-phone b3 b3-quiet b3-sm" id="btn-trades-m" type="button" aria-label="Trades">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button class="btn" id="btn-bob" type="button" aria-pressed="false" title="Head bob while walking">
+  <button class="btn b3 b3-quiet b3-sm" id="btn-bob" type="button" aria-pressed="false" title="Head bob while walking">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c3-5 5-5 8 0s5 5 8 0 3-2 4-1"/></svg><span class="lbl">Head bob <span id="bob-state">off</span></span></button>
 </div>
 <div class="go-menu glass" id="go-menu" hidden><div class="go-t">Take me to</div><div class="go-list" id="go-list"></div></div>
 <div class="nav-card glass" id="nav-card" hidden>
   <svg class="nav-arrow" id="nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 19-7-4-7 4z"/></svg>
   <div class="nav-txt"><b id="nav-name"></b><span id="nav-dist"></span></div>
-  <button class="btn btn-sm" id="nav-go" type="button">Walk me there</button>
-  <button class="btn btn-sm btn-icon" id="nav-end" type="button" aria-label="End directions">×</button>
+  <button class="btn btn-sm b3 b3-quiet b3-sm" id="nav-go" type="button">Walk me there</button>
+  <button class="btn btn-sm btn-icon b3 b3-quiet b3-sm" id="nav-end" type="button" aria-label="End directions">×</button>
 </div>
 <div class="minimap glass" id="minimap-wrap" hidden><canvas id="minimap" aria-label="Mini-map. Click a room to jump there."></canvas></div>
 <div class="room-label glass off" id="room-label" role="status" aria-live="polite" hidden><span class="rl-k" id="rl-k"></span><b id="rl-name"></b><div class="rl-chips" id="rl-chips"></div></div>
@@ -91,12 +92,12 @@
 
 <section class="tl glass" id="tl" aria-label="Build timeline" hidden>
   <div class="tl-top">
-    <button class="btn btn-icon" id="tl-play" type="button" aria-pressed="false" aria-label="Play the build" title="Play the build">
+    <button class="btn btn-icon b3 b3-quiet b3-sm" id="tl-play" type="button" aria-pressed="false" aria-label="Play the build" title="Play the build">
       <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
       <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg></button>
     <div class="tl-now"><span class="tl-k"><span class="w">Build timeline</span> <em>Sample schedule</em></span><b id="tl-name">Move-In</b></div>
     <div class="tl-dates" id="tl-dates"></div>
-    <button class="btn btn-icon only-phone" id="tl-trades" type="button" aria-label="Trades" aria-expanded="false">
+    <button class="btn btn-icon only-phone b3 b3-quiet b3-sm" id="tl-trades" type="button" aria-label="Trades" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="tl-track" id="tl-track" role="slider" tabindex="0" aria-label="Build stage" aria-valuemin="0" aria-valuemax="7" aria-valuenow="7">
@@ -122,7 +123,7 @@
     <p>This device can't show the live 3D model, so here is the tour on video.</p>
     <video data-src="/media/walkthrough-tour.mp4" data-poster="/media/walkthrough-still.jpg" autoplay muted loop playsinline></video>
     <p class="fb-note">Sample TI build-out. Your project's plans can be loaded the same way.</p>
-    <a class="btn btn-primary" href="/">Back to Skyrise Pro</a>
+    <a class="btn btn-primary b3 b3-sm" href="/">Back to Skyrise Pro</a>
   </div>
 </section>
 

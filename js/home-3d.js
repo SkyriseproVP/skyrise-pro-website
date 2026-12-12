@@ -8,7 +8,7 @@
  * glass cards whose stats count up and whose charts animate in once; the slip-cost graph
  * gets a 3D suite on its left with day-blocks stacking grey, then cyan, then amber; the
  * court gets player tokens, a real ball that arcs between them, a shake on a steal and a
- * swish plus confetti at "Rent Commencement Secured". Light grey and white, cyan accent,
+ * swish at the end (no confetti: Victor 2026-12-11, just the words "Secured CO"). Light grey and white, cyan accent,
  * sample data only, fast on a phone.
  *
  * Every figure is read from what the page already shows (the live-project record, the
@@ -317,8 +317,8 @@ function css() {
 #csCourtWrap.h3d-on .cs-pin .ring{opacity:0}
 #csCourtWrap.h3d-on #csBall,#csCourtWrap.h3d-on #csHoopRing,#csCourtWrap.h3d-on #csHoopNet{visibility:hidden!important}
 #csCourtWrap.h3d-on #csStealOverlay{background:rgba(229,62,62,.14)!important}
-/* the flat shot's glow particles: the 3D ball and confetti replace them */
-#csCourtWrap.h3d-on>div[style*="radial-gradient"][style*="border-radius:50%"]{display:none!important}
+/* the flat shot's glow particles: the 3D ball replaces them */
+#csCourtWrap.h3d-on>div[style*="radial-gradient"][style*="border-radius:50%"],#csCourtWrap.h3d-on>div[style*="radial-gradient"][style*="border-radius: 50%"]{display:none!important}
 /* 4 · slip cost */
 .h3d-slipwrap.h3d-on>svg{visibility:hidden}
 .h3d-slip{position:absolute;inset:0}
@@ -631,6 +631,81 @@ function woodTex(logo) {
   if (logo && logo.complete && logo.naturalWidth) { const lw = P(5.2), lh = lw * logo.naturalHeight / logo.naturalWidth; x.globalAlpha = 0.9; x.drawImage(logo, Wc / 2 - lw / 2, Hc / 2 - lh / 2, lw, lh); x.globalAlpha = 1; }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
 }
+// Thin bars between point pairs, merged into one geometry (nets, frames, struts).
+function bars(pairs, r, sides = 4) {
+  const pos = [], nor = [], idx = [], a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3(), n = new THREE.Vector3();
+  for (const [p, q] of pairs) {
+    a.set(...p); b.set(...q); d.subVectors(b, a).normalize();
+    u.set(Math.abs(d.y) < 0.9 ? 0 : 1, Math.abs(d.y) < 0.9 ? 1 : 0, 0).cross(d).normalize(); w.crossVectors(d, u);
+    const at = pos.length / 3;
+    for (let i = 0; i < sides; i++) { const t = (i / sides) * Math.PI * 2 + Math.PI / 4; n.copy(u).multiplyScalar(Math.cos(t)).addScaledVector(w, Math.sin(t)); for (const e of [a, b]) { pos.push(e.x + n.x * r, e.y + n.y * r, e.z + n.z * r); nor.push(n.x, n.y, n.z); } }
+    for (let i = 0; i < sides; i++) { const A = at + i * 2, B = at + ((i + 1) % sides) * 2; idx.push(A, B, A + 1, B, B + 1, A + 1); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g;
+}
+// A padded block: rounded on every edge, centred on x/z, standing on y = 0.
+function padded(w, h, d, r = 0.1) {
+  const g = new THREE.ExtrudeGeometry(roundedRect(w - r, h - r, r), { depth: d - r, bevelEnabled: true, bevelThickness: r / 2, bevelSize: r / 2, bevelSegments: 4, curveSegments: 5 });
+  g.translate(0, h / 2, -(d - r) / 2); return g;
+}
+// The clock over each backboard: the game clock on top, the shot clock under it. Digits only.
+function clockFace() {
+  const c = D.createElement('canvas'); c.width = 256; c.height = 192; const x = c.getContext('2d');
+  const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+  const digits = (str, cx, cy, h, col) => {
+    const w = h * 0.5, gap = h * 0.2, tw = [...str].reduce((t, ch) => t + (ch === ':' ? w * 0.36 : w) + gap, -gap); let X = cx - tw / 2; const T = cy - h / 2, M = cy, B = cy + h / 2;
+    x.lineCap = 'round'; x.lineWidth = h * 0.13; x.shadowBlur = 14;
+    for (const ch of str) {
+      if (ch === ':') { x.fillStyle = x.shadowColor = col; for (const y of [cy - h * 0.2, cy + h * 0.2]) { x.beginPath(); x.arc(X + w * 0.18, y, h * 0.075, 0, 7); x.fill(); } X += w * 0.36 + gap; continue; }
+      const L = X, Rr = X + w, on = SEG[ch] || '', S = { a: [L, T, Rr, T], b: [Rr, T, Rr, M], c: [Rr, M, Rr, B], d: [L, B, Rr, B], e: [L, M, L, B], f: [L, T, L, M], g: [L, M, Rr, M] };
+      for (const k in S) { const lit = on.includes(k); x.strokeStyle = lit ? col : 'rgba(255,120,60,.07)'; x.shadowColor = lit ? col : 'transparent'; const q = S[k], m = h * 0.05; x.beginPath(); x.moveTo(q[0] + (q[0] === q[2] ? 0 : m), q[1] + (q[1] === q[3] ? 0 : m)); x.lineTo(q[2] - (q[0] === q[2] ? 0 : m), q[3] - (q[1] === q[3] ? 0 : m)); x.stroke(); }
+      X += w + gap;
+    }
+    x.shadowBlur = 0;
+  };
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; let was = '';
+  t.userData.show = (game, left) => {
+    if (was === game + '|' + left) return; was = game + '|' + left;
+    x.fillStyle = '#05080f'; x.fillRect(0, 0, 256, 192);
+    digits(game, 128, 54, 62, '#ffb437'); digits(left, 128, 140, 78, '#ff4a2e'); t.needsUpdate = true;
+  };
+  t.userData.show('12:00', '24'); return t;
+}
+// The seating bowl: rows of real seats around all four sides, with stepped aisles.
+function stadium(cg, A, B) {
+  const ROWS = PHONE ? 8 : 13, RD = 0.88, RR = 0.44, P = PHONE ? 0.74 : 0.62, RC = 3.2, H0 = 0.95, AISLE = 0.62, EVERY = 7.4;
+  const loop = (d) => { const a = A + d, b = B + d, r = RC + d, s = new THREE.Shape(); s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0, false); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2, false); s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI, false); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5, false); return s; };
+  const ringGeo = (d0, d1, h) => { const s = loop(d1); s.holes.push(new THREE.Path(loop(d0).getPoints(10))); const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 10 }); g.rotateX(-Math.PI / 2); return g; };
+  const step = matte(0x0d1a33, { roughness: 0.9 }), step2 = matte(0x0a152a, { roughness: 0.9 });
+  cg.add(new THREE.Mesh(ringGeo(-0.14, 0, H0), matte(0x10254d, { roughness: 0.6 }))); // the front wall
+  for (let i = 0; i < ROWS; i++) cg.add(new THREE.Mesh(ringGeo(i * RD, (i + 1) * RD, H0 + i * RR), i % 2 ? step : step2));
+  // one clean light line along the front wall
+  const line = loop(-0.16).getPoints(14).map((q) => new THREE.Vector3(q.x, H0 - 0.1, q.y)).filter((q, i, all) => q.distanceTo(all[i ? i - 1 : all.length - 1]) > 0.01);
+  cg.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line, true, 'catmullrom', 0), 260, 0.05, 6, true), new THREE.MeshBasicMaterial({ color: 0x00c8e8 })));
+  // every seat and every aisle step
+  const seats = [], lamps = [];
+  for (let i = 0; i < ROWS; i++) {
+    const d = i * RD + RD * 0.56, a = A + d, b = B + d, r = RC + d, y = H0 + i * RR, sx = a - r, sz = b - r;
+    const put = (x, z, nx, nz) => seats.push({ x, y, z, t: Math.atan2(-nz, nx), i });
+    const run = (len, at) => { const n = Math.floor(len / P), m = Math.max(1, Math.round(len / EVERY)), w = len / m; for (let k = 0; k <= m; k++) lamps.push(at(-len / 2 + k * w, -RD * 0.56 + 0.04, y)); for (let k = 0; k < n; k++) { const u = -len / 2 + (k + 0.5) * (len / n), near = Math.abs(((u + len / 2 + w / 2) % w) - w / 2); if (near > AISLE) put(...at(u, 0, y).slice(0, 2), ...at(u, 0, y).slice(3)); } };
+    run(2 * sx, (u, o) => [u, -b - o, y, 0, -1]); run(2 * sx, (u, o) => [u, b + o, y, 0, 1]);
+    run(2 * sz, (u, o) => [a + o, u, y, 1, 0]); run(2 * sz, (u, o) => [-a - o, u, y, -1, 0]);
+    for (const [qx, qz, t0] of [[1, -1, -Math.PI / 2], [1, 1, 0], [-1, 1, Math.PI / 2], [-1, -1, Math.PI]]) {
+      const n = Math.floor((r * Math.PI / 2) / P);
+      for (let k = 0; k < n; k++) { const t = t0 + ((k + 0.5) / n) * Math.PI / 2; if (Math.abs(t - t0 - Math.PI / 4) * r < AISLE || Math.min(t - t0, Math.PI / 2 - (t - t0)) * r < AISLE) continue; put(qx * sx + Math.cos(t) * r, qz * sz + Math.sin(t) * r, Math.cos(t), Math.sin(t)); }
+      const tm = t0 + Math.PI / 4, rr = r - RD * 0.56 + 0.04; lamps.push([qx * sx + Math.cos(tm) * rr, qz * sz + Math.sin(tm) * rr, y, Math.cos(tm), Math.sin(tm)]);
+    }
+  }
+  // a tip-up seat seen side on (pan, back, leg), drawn out across its width
+  const sh = new THREE.Shape(); [[-0.24, 0.36], [-0.25, 0.45], [0.1, 0.43], [0.2, 0.92], [0.28, 0.92], [0.24, 0.36], [0.1, 0.34], [0.12, 0], [0.04, 0], [0.02, 0.34]].forEach(([u, v], k) => (k ? sh.lineTo(u, v) : sh.moveTo(u, v))); sh.closePath();
+  const sg = new THREE.ExtrudeGeometry(sh, { depth: P * 0.8, bevelEnabled: false }); sg.translate(0, 0, -P * 0.4);
+  const sm = new THREE.InstancedMesh(sg, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.05, emissive: 0x0b2a78, emissiveIntensity: 0.32, envMapIntensity: 0.7 }), seats.length);
+  const o = new THREE.Object3D(), col = new THREE.Color(); let q = 11; const rnd = () => (q = (q * 9301 + 49297) % 233280) / 233280;
+  seats.forEach((e, k) => { o.position.set(e.x, e.y, e.z); o.rotation.set(0, e.t, 0); o.updateMatrix(); sm.setMatrixAt(k, o.matrix); col.setHex(0x2f66e0).multiplyScalar((0.86 + rnd() * 0.2) * (1 - e.i * 0.022)); sm.setColorAt(k, col); });
+  cg.add(sm);
+  const lm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.035, AISLE * 1.5), new THREE.MeshBasicMaterial({ color: 0xffe3b0 }), lamps.length);
+  lamps.forEach(([x, z, y, nx, nz], k) => { o.position.set(x, y + 0.02, z); o.rotation.set(0, Math.atan2(-nz, nx), 0); o.updateMatrix(); lm.setMatrixAt(k, o.matrix); }); cg.add(lm);
+}
 function court() {
   // The homepage court, or the same court on the demo page (Victor 2026-12-10: the updated 3D court
   // in the demo section). The demo has no ball element: the ball goes to the stage's lit player.
@@ -638,9 +713,11 @@ function court() {
   const demo = !home, PIN = demo ? '.dc-ap' : '.cs-pin', ball = demo ? null : $('#csBall', wrap);
   const logo = new Image(); logo.src = '/cyan-logo.png';
   const host = D.createElement('div'); host.className = 'h3d-host h3d-court'; wrap.prepend(host);
-  const RIM = { h: 3.05 }; // rim height, metres
+  // The basket is drawn a little over life size, as the ball and the players are, so the ball
+  // clearly drops through it (Victor 2026-12-11: "it goes directly inside the basket").
+  const RIM = { h: 3.3, r: 0.37 }, BALL = 0.27;
   const L = 28.65, Wd = 15.24, RIM_IN = L / 2 - 1.575;
-  let tokens = [], ballM = null, cur = null, from = null, to = null, tMove = 0, shot = null, conf = null, rimP = null, net = null, stealT = -1e9, swishT = -1e9;
+  let tokens = [], ballM = null, cur = null, from = null, to = null, tMove = 0, shot = null, rimP = null, net = null, edge = null, clock = null, stealT = -1e9;
   const v = new View(host, {
     fov: 34, clear: 0x060c1a, envI: 0.55,
     fixed: (vv) => {
@@ -648,51 +725,100 @@ function court() {
       // the one now, but just in 3D"): from off the near-left corner, the floor running from the
       // left hoop in the foreground up to the far right, matched to the photo by eye.
       vv.cam.fov = 30; vv.cam.aspect = vv.w / vv.h; vv.cam.updateProjectionMatrix();
-      vv.target.set(-3.0, 0, 1.5); vv.yaw = -0.85; vv.pitch = 0.66; vv.r = 32;
+      // A touch further back (2026-12-11) so both baskets and the seats are in the frame. The homepage
+      // and the demo share this view and the same player spots.
+      vv.target.set(-0.8, 1.2, 0); vv.yaw = -0.8; vv.pitch = 0.56; vv.r = 40;
       vv.place(); placeCourt(vv);
     },
     build: (vv) => {
-      const s = vv.scene; s.fog = new THREE.Fog(0x060c1a, 34, 70);
+      const s = vv.scene; s.fog = new THREE.Fog(0x060c1a, 40, 78);
       s.add(new THREE.HemisphereLight(0xcfe6ff, 0x0a1426, 0.55));
       const key = new THREE.SpotLight(0xffffff, 900, 0, 0.55, 0.6, 1.6); key.position.set(-4, 22, 10); key.target.position.set(0, 0, 0); s.add(key, key.target);
       if (renderer.shadowMap.enabled) { key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0003; }
       const fill = new THREE.DirectionalLight(0x9fd8ff, 0.6); fill.position.set(10, 8, -10); s.add(fill);
       const cg = new THREE.Group(); cg.name = 'court'; s.add(cg); vv.cg = cg;
       // apron + floor
-      const apron = new THREE.Mesh(new THREE.PlaneGeometry(L + 8, Wd + 7), matte(0x0d1b33, { roughness: 0.6 })); apron.rotation.x = -Math.PI / 2; apron.position.y = -0.01; apron.receiveShadow = true; cg.add(apron);
+      const A = L / 2 + 4.9, B = Wd / 2 + 3.5; // the front wall of the seats
+      const apron = new THREE.Mesh(new THREE.PlaneGeometry(A * 2 + 1, B * 2 + 1), matte(0x0b1730, { roughness: 0.55 })); apron.rotation.x = -Math.PI / 2; apron.position.y = -0.01; apron.receiveShadow = true; cg.add(apron);
       const tex = woodTex(logo); logo.onload = () => { const t2 = woodTex(logo); floor.material.map = t2; floor.material.needsUpdate = true; tex.dispose(); vv.dirty = true; kick(); };
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(L, Wd), new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.35 }));
       floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; cg.add(floor);
-      // LED ribbon and stands, dark and quiet so the floor carries the eye
-      const led = new THREE.Mesh(new THREE.BoxGeometry(L + 6, 0.5, 0.15), new THREE.MeshBasicMaterial({ color: 0x00c8e8 })); led.position.set(0, 0.25, -(Wd / 2 + 3.2)); cg.add(led);
-      const ledG = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow(), color: 0x00c8e8, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending })); ledG.scale.set(L + 10, 3, 1); ledG.position.copy(led.position).setY(0.6); cg.add(ledG);
-      for (let i = 0; i < 6; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(L + 10 + i * 2, 0.8, 1.6), matte(0x0b1628)); st.position.set(0, 0.4 + i * 0.8, -(Wd / 2 + 4.4 + i * 1.6)); cg.add(st); }
-      for (let i = 0; i < 5; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, Wd + 8 + i * 2), matte(0x0b1628)); st.position.set(-(L / 2 + 4.2 + i * 1.6), 0.4 + i * 0.8, 0); cg.add(st); const st2 = st.clone(); st2.position.x *= -1; cg.add(st2); }
-      // hoops
+      // the stadium, quieter than the floor so the floor carries the eye
+      stadium(cg, A, B);
+      // hoops: padded base and post, tapered arm, glass board, rim, net and clock. No names or marks on any of it.
+      clock = clockFace();
+      const vinyl = phys(0x1c50be, { roughness: 0.5, clearcoat: 0.4 }), stitch = matte(0x0c2c74), navy = phys(0x12264d, { metalness: 0.35, roughness: 0.36 }), pearl = phys(0xf1f5fa, { roughness: 0.26, clearcoat: 0.9 }), chrome = phys(0xe4eaf1, { metalness: 0.92, roughness: 0.16 }), white = phys(0xf2f6fb, { roughness: 0.3 }), orange = phys(0xff5a1c, { emissive: 0xff3c00, emissiveIntensity: 0.28, roughness: 0.35 });
+      const glass = new THREE.MeshPhysicalMaterial({ color: 0xdcefff, transparent: true, opacity: 0.2, roughness: 0.04, clearcoat: 1, envMapIntensity: 1.7, depthWrite: false, side: THREE.DoubleSide });
+      const face = new THREE.MeshBasicMaterial({ map: clock }), dark = phys(0x0a101b, { roughness: 0.45 });
       const hoop = (side) => {
-        const hg = new THREE.Group(), x = side * RIM_IN; hg.position.set(x, 0, 0);
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 3.6, 12), phys(0x1b2a44)); post.position.set(side * 1.55, 1.8, 0); hg.add(post);
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.12, 0.12), phys(0x1b2a44)); arm.position.set(side * 0.95, 3.5, 0); hg.add(arm);
-        const bb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.07, 1.83), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.28, roughness: 0.05, clearcoat: 1, depthWrite: false })); bb.position.set(side * 0.36, 3.45, 0); hg.add(bb);
-        const frame = new THREE.LineSegments(new THREE.EdgesGeometry(bb.geometry), new THREE.LineBasicMaterial({ color: 0xffffff })); frame.position.copy(bb.position); hg.add(frame);
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.022, 8, 32), phys(0xffb020, { emissive: 0xff8a00, emissiveIntensity: 0.4 })); rim.rotation.x = Math.PI / 2; rim.position.set(0, RIM.h, 0); hg.add(rim);
-        const np = []; for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; np.push(Math.cos(a) * 0.23, RIM.h, Math.sin(a) * 0.23, Math.cos(a) * 0.13, RIM.h - 0.42, Math.sin(a) * 0.13); }
-        const ng = new THREE.BufferGeometry(); ng.setAttribute('position', new THREE.Float32BufferAttribute(np, 3));
-        const nt = new THREE.LineSegments(ng, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })); hg.add(nt);
-        cg.add(hg); return { hg, nt };
+        const hg = new THREE.Group(); hg.position.set(side * RIM_IN, 0, 0); cg.add(hg);
+        const X = (m) => side * m, add = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; hg.add(m); return m; };
+        const BD = RIM.r + 0.26, BW = 2.9, BH = 1.7, BY = RIM.h - 0.24, HW = BW / 2; // the board: distance from the rim, width, height, lower edge
+        // glass board in a white frame, the shooter's square, a light line that fires on the swish
+        const gl = add(new THREE.BoxGeometry(0.05, BH, BW), glass, X(BD + 0.03), BY + BH / 2); gl.castShadow = false;
+        const rect = (x, y0, y1, z) => [[[x, y0, -z], [x, y0, z]], [[x, y1, -z], [x, y1, z]], [[x, y0, -z], [x, y1, -z]], [[x, y0, z], [x, y1, z]]];
+        add(bars(rect(X(BD + 0.03), BY, BY + BH, HW), 0.055), white);
+        add(bars(rect(X(BD - 0.005), RIM.h + 0.06, RIM.h + 0.82, 0.5), 0.022), white);
+        const ed = add(bars(rect(X(BD - 0.02), BY + 0.12, BY + BH - 0.12, HW - 0.12), 0.016), new THREE.MeshBasicMaterial({ color: 0x27406b })); ed.castShadow = false;
+        add(padded(0.2, 0.24, BW + 0.2, 0.07), vinyl, X(BD + 0.03), BY - 0.15); // padding along the lower edge, up round both corners
+        for (const z of [-HW, HW]) add(padded(0.2, 0.62, 0.17, 0.06), vinyl, X(BD + 0.03), BY - 0.12, z);
+        // rim and its bracket
+        const rim = add(new THREE.TorusGeometry(RIM.r, 0.03, 12, 44), orange, 0, RIM.h); rim.rotation.x = Math.PI / 2;
+        add(new THREE.BoxGeometry(0.26, 0.07, 0.34), orange, X(RIM.r + 0.12), RIM.h - 0.01);
+        // a knotted net
+        const LV = [[0, RIM.r], [-0.2, RIM.r * 0.9], [-0.4, RIM.r * 0.76], [-0.58, RIM.r * 0.66], [-0.74, RIM.r * 0.62]], K = 12, pairs = [];
+        const knot = (l, k) => { const a = ((k + (l % 2) / 2) / K) * Math.PI * 2; return [Math.cos(a) * LV[l][1], LV[l][0], Math.sin(a) * LV[l][1]]; };
+        for (let l = 0; l < LV.length - 1; l++) for (let k = 0; k < K; k++) { pairs.push([knot(l, k), knot(l + 1, l % 2 ? k + 1 : k)]); pairs.push([knot(l, k), knot(l + 1, l % 2 ? k : k - 1)]); }
+        const nt = add(bars(pairs, 0.011), new THREE.MeshBasicMaterial({ color: 0xf6f9ff }), 0, RIM.h); nt.castShadow = false;
+        // the support: a full arena unit, finished from every side (the homepage looks at the near one
+        // from behind). x runs outward from the rim, y up; every part is a rounded side profile.
+        const slab = (pts, depth, r, bev) => { // a profile with rounded corners, given its width, with softened edges
+          const q = new THREE.Shape(), n = pts.length, P = pts.map(([x, y]) => [X(x), y]);
+          for (let i = 0; i < n; i++) {
+            const p = P[i], o = P[(i + n - 1) % n], w = P[(i + 1) % n], la = Math.hypot(o[0] - p[0], o[1] - p[1]), lb = Math.hypot(w[0] - p[0], w[1] - p[1]), k = Math.min(r, la * 0.45, lb * 0.45);
+            const s = [p[0] + ((o[0] - p[0]) / la) * k, p[1] + ((o[1] - p[1]) / la) * k], e = [p[0] + ((w[0] - p[0]) / lb) * k, p[1] + ((w[1] - p[1]) / lb) * k];
+            if (i) q.lineTo(...s); else q.moveTo(...s); q.quadraticCurveTo(p[0], p[1], e[0], e[1]);
+          }
+          q.closePath(); const g = new THREE.ExtrudeGeometry(q, { depth: depth - bev * 2, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: 8 }); g.translate(0, 0, -(depth - bev * 2) / 2); return g;
+        };
+        const seam = (pts) => { const p = []; for (let i = 0; i < pts.length - 1; i++) p.push([pts[i], pts[i + 1]]); const m = add(bars(p, 0.011), stitch); m.castShadow = false; };
+        const pin = (x, y, r, w) => { const c = add(new THREE.CylinderGeometry(r, r, w, 24), navy, X(x), y); c.rotation.x = Math.PI / 2; const d = add(new THREE.CylinderGeometry(r * 0.5, r * 0.5, w + 0.05, 20), chrome, X(x), y); d.rotation.x = Math.PI / 2; };
+        // base: navy chassis, one padded shell over it, a light line at the foot
+        add(slab([[2.5, 0.05], [5.35, 0.05], [5.35, 0.24], [2.5, 0.24]], 1.74, 0.05, 0.03), navy);
+        add(slab([[2.54, 0.2], [5.28, 0.2], [5.28, 0.68], [4.75, 0.98], [2.54, 1.06]], 1.62, 0.16, 0.07), vinyl);
+        const foot = add(bars([[[X(2.46), 0.15, -0.88], [X(5.39), 0.15, -0.88]], [[X(2.46), 0.15, 0.88], [X(5.39), 0.15, 0.88]], [[X(2.46), 0.15, -0.88], [X(2.46), 0.15, 0.88]], [[X(5.39), 0.15, -0.88], [X(5.39), 0.15, 0.88]]], 0.018), new THREE.MeshBasicMaterial({ color: 0x00c8e8 })); foot.castShadow = false;
+        for (const x of [3.35, 4.2]) seam([[X(x), 0.24, 0.815], [X(x), 0.95, 0.815]]), seam([[X(x), 0.24, -0.815], [X(x), 0.95, -0.815]]), seam([[X(x), 1.045, -0.74], [X(x), 1.045, 0.74]]);
+        // post: a navy spine leaning toward the court, padded down its front and sides
+        add(slab([[4.0, 0.9], [4.74, 0.9], [3.78, 3.2], [3.36, 3.2]], 0.5, 0.1, 0.04), navy);
+        add(slab([[3.1, 0.92], [4.2, 0.92], [3.62, 2.52], [3.24, 2.62]], 0.76, 0.14, 0.07), vinyl);
+        for (const k of [0.3, 0.64]) { const y = 0.92 + 1.65 * k, x0 = 3.1 + 0.14 * k, x1 = 4.2 - 0.58 * k; for (const z of [-0.385, 0.385]) seam([[X(x0 + 0.1), y, z], [X(x1 - 0.08), y, z]]); seam([[X(x0 - 0.005), y, -0.31], [X(x0 - 0.005), y, 0.31]]); }
+        // boom: one tapered pearl arm, its parallel link under it, and the lift cylinder
+        const MX = BD + 0.2, MY = BY + 0.98; // where it meets the board
+        add(slab([[3.82, 2.86], [3.86, 3.24], [3.5, 3.44], [MX, MY + 0.17], [MX, MY - 0.13], [3.3, 2.9]], 0.36, 0.13, 0.045), pearl);
+        for (const z of [-0.27, 0.27]) add(slab([[3.66, 2.24], [3.7, 2.4], [MX, BY + 0.47], [MX, BY + 0.33]], 0.1, 0.05, 0.02), pearl, 0, 0, z);
+        const rod = (p, q, r, mat) => add(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(X(p[0]), p[1], 0), new THREE.Vector3(X(q[0]), q[1], 0)), 1, r, 18), mat);
+        rod([3.56, 2.5], [2.72, 2.93], 0.085, navy); rod([2.74, 2.92], [2.02, 3.29], 0.045, chrome);
+        pin(3.58, 3.1, 0.17, 0.5); pin(3.64, 2.33, 0.1, 0.72); pin(2.04, 3.3, 0.085, 0.46);
+        // the mount behind the glass: a spine up to the clock and a rib to each side of the frame
+        const bk = BD + 0.13;
+        add(slab([[bk - 0.04, BY + 0.18], [MX + 0.06, BY + 0.26], [MX + 0.06, MY + 0.24], [bk - 0.04, MY + 0.32]], 0.64, 0.06, 0.03), navy);
+        add(slab([[bk - 0.04, BY + 0.2], [bk + 0.08, BY + 0.2], [bk + 0.08, BY + BH + 0.24], [bk - 0.04, BY + BH + 0.24]], 0.15, 0.03, 0.02), pearl);
+        for (const y of [BY + 0.4, BY + BH - 0.3]) add(padded(0.07, 0.1, BW - 0.06, 0.03), pearl, X(BD + 0.1), y);
+        for (const y of [BY + 0.45, BY + BH - 0.25]) for (const z of [-HW + 0.05, HW - 0.05]) { const c = add(new THREE.CylinderGeometry(0.055, 0.055, 0.12, 16), chrome, X(BD + 0.1), y, z); c.rotation.z = Math.PI / 2; }
+        // the clock, readable from both ends
+        const cx = X(BD + 0.12), cy = BY + BH + 0.62;
+        add(padded(0.26, 0.96, 1.3, 0.06), dark, cx, cy - 0.48);
+        for (const f of [1, -1]) { const pl = add(new THREE.PlaneGeometry(1.16, 0.84), face, cx + f * 0.137, cy); pl.rotation.y = f * Math.PI / 2; pl.castShadow = false; }
+        return { nt, ed };
       };
-      const left = hoop(-1); hoop(1); net = left.nt; vv.leftHoop = left.hg;
+      const left = hoop(-1); hoop(1); net = left.nt; edge = left.ed;
       // the ball
       const bc = D.createElement('canvas'); bc.width = 256; bc.height = 128; const bx = bc.getContext('2d'); bx.fillStyle = '#e8701f'; bx.fillRect(0, 0, 256, 128); bx.strokeStyle = '#2a1306'; bx.lineWidth = 4;
       bx.beginPath(); bx.moveTo(0, 64); bx.lineTo(256, 64); bx.moveTo(128, 0); bx.lineTo(128, 128); bx.moveTo(64, 0); bx.bezierCurveTo(40, 40, 40, 88, 64, 128); bx.moveTo(192, 0); bx.bezierCurveTo(216, 40, 216, 88, 192, 128); bx.stroke();
       const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
-      ballM = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 20), new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.55, clearcoat: 0.2, emissive: 0xff3a1a, emissiveIntensity: 0 }));
+      ballM = new THREE.Mesh(new THREE.SphereGeometry(BALL, 32, 20), new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.55, clearcoat: 0.2, emissive: 0xff3a1a, emissiveIntensity: 0 }));
       ballM.castShadow = true; s.add(ballM);
       const bglow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow(), color: 0x00c8e8, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending })); bglow.scale.setScalar(1.8); ballM.add(bglow); ballM.userData.glow = bglow;
-      // confetti
-      const N = PHONE ? 90 : 170, cm = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.16, 0.09), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, vertexColors: false }), N);
-      const palette = [0x00c8e8, 0xffd700, 0xffffff, 0x7fe8f8]; for (let i = 0; i < N; i++) cm.setColorAt(i, new THREE.Color(palette[i % 4]));
-      cm.visible = false; s.add(cm); conf = { m: cm, N, p: [], t0: 0 };
       vv.tick = (sec) => { animateBall(vv, performance.now()); return 0; };
       vv.shake = (cam, now) => { const k = now - stealT; if (k < 700) { const a = (1 - k / 700) * 0.12; cam.position.x += Math.sin(now * 0.09) * a; cam.position.y += Math.cos(now * 0.11) * a * 0.6; cam.updateMatrixWorld(); } };
     },
@@ -725,16 +851,28 @@ function court() {
     return best && bd < 3.5 ? best.at.clone() : p;
   }
   let lastKey = '';
+  const GATHER = 0.4, FLY = 1.9, GOLD = new THREE.Color(0xffd23c); // seconds: the ball is through the ring as the page calls it
+  // The shot holds until the play starts over (homepage) or the next player lights up (demo).
+  const keyOf = () => (demo ? String(tokens.findIndex((k) => k.pin.classList.contains('active'))) : (ball.style.left || '') + '|' + (ball.style.bottom || ''));
+  const shotOver = (now) => now - shot.t0 > 12000 || (now - shot.t0 > 600 && (demo ? keyOf() !== shot.key : /csBounce|csStealAnim/.test(ball.style.animation || '')));
   function animateBall(vv, now) {
     if (!ballM || !tokens.length) return;
-    const shooting = shot && now < shot.t0 + shot.dur + 900;
-    const key = demo ? String(tokens.findIndex((k) => k.pin.classList.contains('active'))) : (ball.style.left || '') + '|' + (ball.style.bottom || '');
+    if (shot && shotOver(now)) { shot = null; lastKey = ''; clock.userData.show('12:00', '24'); }
+    const shooting = !!shot;
+    const key = keyOf();
     if (key !== lastKey && !shooting) { lastKey = key; from = ballM.position.clone(); to = groundOf(vv); tMove = now; }
     if (shooting) {
-      const k = clamp((now - shot.t0) / shot.dur, 0, 1), e = k < 0.35 ? 0.35 * Math.pow(k / 0.35, 2) : k; // a slow lift, then the release
-      if (k < 1) { const p = shot.a.clone().lerp(shot.b, e); p.y = shot.a.y + (shot.b.y - shot.a.y) * e + Math.sin(Math.PI * e) * shot.arc; ballM.position.copy(p); }
-      else { const d = clamp((now - shot.t0 - shot.dur) / 450, 0, 1); ballM.position.copy(shot.b).setY(shot.b.y - d * 1.4 * d); if (net) net.scale.y = 1 + Math.sin(d * Math.PI) * 0.35; }
-      ballM.rotation.z -= 0.2;
+      const t = (now - shot.t0) / 1000, b = shot.b, f = t - GATHER - FLY;
+      if (t < GATHER) ballM.position.lerpVectors(shot.a, shot.h, easeInOut(t / GATHER));
+      else if (f < 0) { const k = (t - GATHER) / FLY; ballM.position.lerpVectors(shot.h, b, k).setY(shot.h.y + (b.y - shot.h.y) * k + shot.arc * 4 * k * (1 - k)); ballM.rotation.z += 0.16; }
+      else {
+        // through the middle of the ring, then straight down and a few bounces under the basket
+        const g = 9.8, v0 = 2.4, t1 = (-v0 + Math.sqrt(v0 * v0 + 2 * g * (b.y - BALL))) / g; let y, u = f, v = v0 + g * t1;
+        if (u < t1) y = b.y - v0 * u - 0.5 * g * u * u;
+        else { u -= t1; v *= 0.6; while (v > 0.9 && u > (2 * v) / g) { u -= (2 * v) / g; v *= 0.6; } y = BALL + (v > 0.9 ? Math.max(0, v * u - 0.5 * g * u * u) : 0); }
+        ballM.position.set(b.x + Math.min(1.1, Math.max(0, f - t1) * 0.5), y, b.z + Math.min(0.4, Math.max(0, f - t1) * 0.18)); ballM.rotation.z += f < t1 + 2 ? 0.05 : 0;
+      }
+      clock.userData.show('0:0' + Math.max(0, Math.ceil(-f)), String(Math.max(0, Math.ceil(-f))));
     } else if (from && to && now - tMove < 1600) {
       const k = easeInOut(clamp((now - tMove) / 1600, 0, 1)), dist = from.distanceTo(to);
       const p = from.clone().lerp(to, k); p.y = (1 - k) * from.y + k * 1.0 + Math.sin(Math.PI * k) * (1.2 + dist * 0.18); ballM.position.copy(p);
@@ -744,36 +882,32 @@ function court() {
       const dt = (now % 720) / 720, y = 0.32 + Math.abs(Math.cos(dt * Math.PI)) * 0.85;
       ballM.position.set(to.x + 0.75, y, to.z + 0.35); ballM.rotation.x += 0.05;
     }
+    // the net snaps as the ball drops through, and the board's light line turns gold
+    const fs = shot ? (now - shot.t0) / 1000 - GATHER - FLY : -1, sn = fs > 0 ? Math.exp(-fs * 4.2) * Math.sin(Math.min(fs * 13, 40)) : 0;
+    if (net) net.scale.set(1 + sn * 0.16, 1 + sn * 0.42, 1 + sn * 0.16);
+    if (edge) edge.material.color.setHex(0x27406b).lerp(GOLD, fs > 0 && fs < 3 ? 0.65 + 0.35 * Math.cos(fs * 12) : 0);
     // the holder's token lights up
     tokens.forEach((t) => { const hold = to && t.at.distanceTo(to) < 0.05; t.gl.material.opacity = hold ? 0.75 + Math.sin(now / 220) * 0.2 : 0.38; t.ring.scale.setScalar(hold ? 1.06 + Math.sin(now / 260) * 0.04 : 1); });
     // a steal: the ball glows red for its flash
     const st = now - stealT; ballM.material.emissiveIntensity = st < 1400 ? 0.6 * (0.5 + 0.5 * Math.sin(st / 70)) : 0;
     ballM.userData.glow.material.color.set(st < 1400 ? 0xff3b3b : 0x00c8e8);
-    // confetti
-    if (conf.m.visible) {
-      const k = (now - conf.t0) / 1000, o = new THREE.Object3D();
-      conf.p.forEach((q, i) => { o.position.set(q.x + q.vx * k, Math.max(0.02, q.y + q.vy * k - 4.9 * k * k * 0.55), q.z + q.vz * k); o.rotation.set(q.r + k * q.s, q.r * 2 + k * q.s * 0.7, 0); o.updateMatrix(); conf.m.setMatrixAt(i, o.matrix); });
-      conf.m.instanceMatrix.needsUpdate = true; if (k > 3.2) conf.m.visible = false;
-    }
-  }
-  function burst() {
-    if (!conf || !rimP) return; conf.t0 = performance.now(); conf.p = [];
-    for (let i = 0; i < conf.N; i++) { const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5; conf.p.push({ x: rimP.x + 0.4, y: rimP.y + 0.3, z: rimP.z, vx: Math.cos(a) * sp * 0.8 + 1.2, vy: 3 + Math.random() * 5, vz: Math.sin(a) * sp * 0.6, r: Math.random() * 6, s: 4 + Math.random() * 8 }); }
-    conf.m.visible = true;
   }
   // The page's own court script drives the play; the 3D court follows it.
   const watch = (id, fn) => { const el = D.getElementById(id); if (!el) return; let was = el.style.display; new MutationObserver(() => { const now = el.style.display; if (now !== was) { was = now; fn(now); } }).observe(el, { attributes: true, attributeFilter: ['style'] }); };
-  const shoot = () => { if (ballM && rimP) shot = { a: ballM.position.clone(), b: rimP.clone().setY(RIM.h + 0.2), t0: performance.now(), dur: 2400, arc: 4.2 }; };
+  const shoot = () => {
+    if (!ballM || !rimP) return; const at = to || ballM.position, h = new THREE.Vector3(at.x, 2.15, at.z);
+    // a high release, so the ball comes down into the ring instead of across it
+    const dist = Math.hypot(rimP.x - h.x, rimP.z - h.z); shot = { a: ballM.position.clone(), h, b: rimP.clone(), t0: performance.now(), arc: (dist * 1.35 + rimP.y - h.y) / 4, key: keyOf() };
+  };
   watch('csStealOverlay', (d) => { if (d === 'block') stealT = performance.now(); });
   watch('csHoopRing', (d) => { if (d === 'block') shoot(); });
-  watch('csSwishLabel', (d) => { if (d === 'block') { swishT = performance.now(); burst(); } });
   if (demo) {
     // The demo script drives it: it builds its pins when the screen opens, flashes red at the
     // steal, and shows the lessons box at the end, which is where the shot goes up.
     const pins = $('#dc-pins'), steal = $('#dc-steal-overlay');
     if (pins) new MutationObserver(() => { to = null; from = null; lastKey = ''; if (v.built) { placeCourt(v); v.dirty = true; kick(); } }).observe(pins, { childList: true });
     if (steal) new MutationObserver(() => { if (steal.classList.contains('flash')) stealT = performance.now(); }).observe(steal, { attributes: true, attributeFilter: ['class'] });
-    watch('dc-lessons', (d) => { if (d === 'block') { shoot(); setTimeout(() => { swishT = performance.now(); burst(); }, 2400); } });
+    watch('dc-lessons', (d) => { if (d === 'block') { shoot(); } });
   }
   const ready = () => { if (v.ready) { wrap.classList.add('h3d-on'); } else setTimeout(ready, 120); };
   ready();

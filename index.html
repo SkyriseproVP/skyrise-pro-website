@@ -4798,12 +4798,14 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     </div>
     <script>
     (function(){
-      function center(cont,id){var el=document.getElementById(id);if(!el)return null;var c=el.querySelector('.afl-circle')||el;var r=c.getBoundingClientRect();var cr=cont.getBoundingClientRect();return{x:r.left+r.width/2-cr.left,y:r.top+r.height/2-cr.top};}
+      // Phones shrink the page (body zoom .95). Screen measurements come back shrunk, the drawing's units do not.
+      function zoomOf(cont){return cont.getBoundingClientRect().width/cont.offsetWidth||1;}
+      function center(cont,id){var el=document.getElementById(id);if(!el)return null;var c=el.querySelector('.afl-circle')||el;var r=c.getBoundingClientRect();var cr=cont.getBoundingClientRect();var k=zoomOf(cont);return{x:(r.left+r.width/2-cr.left)/k,y:(r.top+r.height/2-cr.top)/k};}
       function draw(){
         var flow=document.querySelector('.afl-flow'),svg=document.getElementById('afl-svg'),cont=document.getElementById('afl-inner');
         if(!flow||!svg||!cont)return;
         if(getComputedStyle(flow).display==='none')return;
-        var cr=cont.getBoundingClientRect();svg.setAttribute('width',cr.width);svg.setAttribute('height',cr.height);
+        var cr=cont.getBoundingClientRect(),k=zoomOf(cont),W=cont.offsetWidth,H=cont.offsetHeight;svg.setAttribute('width',W);svg.setAttribute('height',H);
         var hub=center(cont,'afl-hub');if(!hub)return;
         var defs='<defs>',lines='',dots='',pid=0;
         function addLine(from,to,spd){
@@ -4816,12 +4818,20 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         ['afl-0-0','afl-0-1','afl-0-2','afl-0-3','afl-0-4'].forEach(function(id,i){var s=center(cont,id);if(s)addLine(s,hub,11+i*0.8);});
         ['afl-2-0','afl-2-1','afl-2-2','afl-2-3','afl-2-4'].forEach(function(id,i){var t=center(cont,id);if(t)addLine(hub,t,10+i*0.7);});
         ['afl-3-0','afl-3-1','afl-3-2','afl-3-3','afl-3-4'].forEach(function(id,i){var t=center(cont,id);if(t)addLine(hub,t,10.5+i*0.8);});
-        svg.innerHTML=defs+'</defs>'+lines+dots;
+        // leave a gap in every line where a word sits
+        var holes='';
+        cont.querySelectorAll('.afl-label,.afl-collabel').forEach(function(el){
+          var r=el.getBoundingClientRect();
+          holes+='<rect fill="#000" x="'+((r.left-cr.left)/k-3).toFixed(1)+'" y="'+((r.top-cr.top)/k-4).toFixed(1)+'" width="'+(r.width/k+6).toFixed(1)+'" height="'+(r.height/k+8).toFixed(1)+'"/>';
+        });
+        defs+='<mask id="afl-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect fill="#fff" width="'+W+'" height="'+H+'"/>'+holes+'</mask>';
+        svg.innerHTML=defs+'</defs><g mask="url(#afl-gaps)">'+lines+dots+'</g>';
       }
       window.addEventListener('load',function(){setTimeout(draw,150);setTimeout(draw,650);});
       window.addEventListener('resize',function(){clearTimeout(window._aflT);window._aflT=setTimeout(draw,150);});
       document.addEventListener('DOMContentLoaded',function(){setTimeout(draw,350);});
       window.drawAflConnections=draw;
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(draw,80);});
     })();
     </script>
 

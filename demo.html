@@ -933,6 +933,37 @@ canvas.orb-canvas{border-radius:50%;display:block;}
 <style>/* phone header: room for the back button beside the logo */
 @media(max-width:600px){#demo-nav{padding-left:16px !important;padding-right:16px !important;}#demo-nav .logo img{height:84px;}#demo-nav .nav-back-btn{white-space:nowrap;flex-shrink:0;padding:9px 12px;}}</style>
 <link rel="stylesheet" href="/css/buttons.css?v=1">
+<style>
+/* Victor 2026-12-12: the demo reads light (faded blue and grey), and the logo matches the homepage's. */
+#demo-nav{height:136px;}
+#demo-nav .logo img{height:99px;}
+.d-screen{top:136px;}
+@media(max-width:1024px){#demo-nav{height:108px;}#demo-nav .logo img{height:87px;}.d-screen{top:108px;}}
+html,body{background:#dbe5ed;}
+.d-screen,.demo-final-cta,.vdemo-final-cta{background:linear-gradient(170deg,#eaf6fc 0%,#dfe9f1 45%,#d1dae3 100%);}
+.demo-orb-bar,.vdemo-orb-bar{background:transparent;}
+#court-status,#vdemo-status,.demo-status{color:#4a5d77;}
+#court-status.speaking,#vdemo-status.speaking,.demo-status.speaking{color:#00708a;}
+.vdemo-num{background:#fff;border-color:#b4c3d2;color:#5d6f86;}
+.vdemo-stage.done .vdemo-num{background:#fff2e8;border-color:#e5915f;color:#a8430a;}
+.vdemo-title{color:#51637c;}
+.vdemo-stage.active .vdemo-title{color:#0a1628;}
+.vdemo-stage.done .vdemo-title{color:#5d6f86;}
+.vdemo-sub{color:#667890;}
+.vdemo-stage.active .vdemo-sub,.vdemo-stage.done .vdemo-sub{color:#a8430a;}
+.vdemo-detail-text{color:#2c3e57;}
+.dc-save-txt{color:#2c3e57;}
+.dc-save-txt b{color:#0a1628;}
+.dc-stat{background:#fff;border-color:#c6d3e0;}
+.dc-stat-n{color:#0a1628;}
+.dc-stat-l{color:#51637c;}
+.dc-chart-label{color:#3a4c66;}
+.demo-narr-text,.vfinal-sub,.final-sub{color:#33455f;}
+.final-headline,.vfinal-headline{color:#0a1628;}
+.chooser-sky-label,.chooser-headline,.dc-lessons-head,.final-badge,.final-trial{color:#00708a;}
+.vdemo-final-cta .vfinal-sub[style*="color"]{color:#00708a !important;}
+.vdemo-topbar button,.demo-topbar button{white-space:nowrap;}
+</style>
 </head>
 <body>
 
@@ -1284,7 +1315,10 @@ function stopSkyAudio() {
   orbMode = 'idle'; orbVolume = 0;
 }
 
+const SKY_HELLO = "Hi, I'm Sky. Welcome to Court Vision. Let me show you how it works.";
+let skyGreeted = false;
 async function skySpeak(text, wrapId, onDone) {
+  if (!skyGreeted && !text.startsWith(SKY_HELLO)) text = SKY_HELLO + ' ' + text;
   stopSkyAudio();
   const myToken = ++skySpeakToken;
   orbMode = 'speaking';
@@ -1317,7 +1351,8 @@ async function skySpeak(text, wrapId, onDone) {
     if (myToken !== skySpeakToken) return;
     const url = URL.createObjectURL(blob);
     if (!skyAudio) skyAudio = new Audio();
-    skyAudio.onended = () => { URL.revokeObjectURL(url); finish(); };
+    skyAudio.onended = () => { skyGreeted = true; URL.revokeObjectURL(url); finish(); };
+    skyAudio.ontimeupdate = () => { if (skyAudio.currentTime > 5) skyGreeted = true; };
     skyAudio.onerror = () => { URL.revokeObjectURL(url); finish(); };
     skyAudio.src = url;
     skyAudio.load();
@@ -1488,10 +1523,10 @@ function buildDcCharts() {
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: true, labels: { color: 'rgba(255,255,255,.6)', font: { size: 9 }, boxWidth: 10 } } },
+      plugins: { legend: { display: true, labels: { color: '#2c3e57', font: { size: 9 }, boxWidth: 10 } } },
       scales: {
-        x: { ticks: { color: 'rgba(255,255,255,.4)', font: { size: 8 } }, grid: { color: 'rgba(255,255,255,.05)' } },
-        y: { ticks: { color: 'rgba(255,255,255,.4)', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,.05)' } },
+        x: { ticks: { color: '#5d6f86', font: { size: 8 } }, grid: { color: 'rgba(10,22,40,.09)' } },
+        y: { ticks: { color: '#5d6f86', font: { size: 9 } }, grid: { color: 'rgba(10,22,40,.09)' } },
       },
     },
   });
@@ -1506,10 +1541,10 @@ function buildDcCharts() {
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: true, labels: { color: 'rgba(255,255,255,.6)', font: { size: 9 }, boxWidth: 10 } } },
+      plugins: { legend: { display: true, labels: { color: '#2c3e57', font: { size: 9 }, boxWidth: 10 } } },
       scales: {
-        x: { ticks: { color: 'rgba(255,255,255,.4)', font: { size: 8 } }, grid: { color: 'rgba(255,255,255,.05)' } },
-        y: { min: 0, ticks: { color: 'rgba(255,255,255,.4)', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,.05)' } },
+        x: { ticks: { color: '#5d6f86', font: { size: 8 } }, grid: { color: 'rgba(10,22,40,.09)' } },
+        y: { min: 0, ticks: { color: '#5d6f86', font: { size: 9 } }, grid: { color: 'rgba(10,22,40,.09)' } },
       },
     },
   });
@@ -2162,7 +2197,7 @@ window.startFullDemo = () => {
   const statusEl = document.getElementById('chooser-status');
   if (statusEl) { statusEl.textContent = 'Sky is speaking…'; statusEl.classList.add('speaking'); }
   skySpeak(
-    "Here we go. Part one is the board itself: one tenant build, from the letter of intent to the certificate of occupancy.",
+    "Part one is the board itself: one tenant build, from the letter of intent to the certificate of occupancy.",
     'chooser-orb-wrap',
     () => { if (statusEl) statusEl.classList.remove('speaking'); goCourtDemo(); }
   );
@@ -2406,7 +2441,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   setTimeout(() => {
     skySpeak(
-      "Hi, I'm Sky. I run the background on every Court Vision build. I'm going to walk you through one tenant build in four parts: the tracker, the automation behind it, a space you can walk, and the film it ends with. Press start when you're ready.",
+      SKY_HELLO + " One tenant build, in four parts: the tracker, the automation behind it, a space you can walk, and the film it ends with. Press start when you're ready.",
       'chooser-orb-wrap',
       () => {
         // After Sky speaks — show headline then cards

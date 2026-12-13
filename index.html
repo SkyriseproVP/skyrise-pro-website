@@ -2001,20 +2001,10 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
       <div class="cal-section-lbl" style="margin-top:4px;">INTERESTED IN?</div>
       <div class="cal-service-grid">
-        <button type="button" class="cal-service-btn b3 b3-dark" id="svc-court" style="grid-column:1 / -1;"
+        <button type="button" class="cal-service-btn b3 b3-dark court-pick" id="svc-court" style="grid-column:1 / -1;"
                 onclick="calSelectService('Court Vision - Project Tracker',this,'court')">
           COURT VISION
           <span class="cal-service-sub">LOI to C.O. — RFIs, submittals, permits and inspections</span>
-        </button>
-        <button type="button" class="cal-service-btn b3 b3-dark" id="svc-auto"
-                onclick="calSelectService('Automation',this,'auto')">
-          ⚡ AUTOMATION
-          <span class="cal-service-sub">Monthly back-office plans</span>
-        </button>
-        <button type="button" class="cal-service-btn b3 b3-dark" id="svc-video"
-                onclick="calSelectService('Cinematic Video',this,'video')">
-          🎬 CINEMATIC VIDEO
-          <span class="cal-service-sub">Production, editing, delivery</span>
         </button>
       </div>
 
@@ -2028,11 +2018,8 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
           <option value="Permits stuck in review">🏛 Permits stuck in review</option>
           <option value="Rent commencement date at risk">📅 Rent commencement date at risk</option>
           <option value="Chasing status across stakeholders">🔁 Chasing status across stakeholders</option>
-          <option value="Leads not being followed up fast enough">⏱ Leads not followed up fast enough</option>
           <option value="Too much manual admin work">📋 Too much manual admin work</option>
           <option value="Slow proposal or quote turnaround">📄 Slow proposal / quote turnaround</option>
-          <option value="Leads falling through the cracks">🚨 Leads falling through the cracks</option>
-          <option value="Invoicing and payment collection delays">💸 Invoicing &amp; payment delays</option>
           <option value="No CRM or disorganized pipeline">🗂 No CRM / disorganized pipeline</option>
           <option value="Inconsistent client communication">💬 Inconsistent client communication</option>
           <option value="Can't scale — too much on my plate">📈 Can't scale — too much on my plate</option>
@@ -5362,7 +5349,7 @@ function resetIntake(){
 /* ── BOOKING CALENDAR ──────────────────────────────────────── */
 const CAL_MONTHS=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 const CAL_MONTHS_SHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let calYear,calMonth,calSelectedDay=null,calSelectedTime=null,calSelectedService=null;
+let calYear,calMonth,calSelectedDay=null,calSelectedTime=null,calSelectedService='Court Vision - Project Tracker';
 
 function initCal(){
   const now=new Date();
@@ -5378,7 +5365,6 @@ function resetCal(){
     document.getElementById('cal-form-wrap').style.display='';
     document.getElementById('cal-success-wrap').style.display='none';
     document.querySelectorAll('.cal-time-pill').forEach(p=>p.classList.remove('cal-time-selected'));
-    document.querySelectorAll('.cal-service-btn').forEach(b=>b.classList.remove('auto-pick','video-pick','court-pick'));
     document.getElementById('cal-name').value='';
     document.getElementById('cal-email').value='';
     document.getElementById('cal-phone').value='';
@@ -5388,7 +5374,7 @@ function resetCal(){
     document.getElementById('cal-bottleneck-other').value='';
     calSelectedDay=null;
     calSelectedTime=null;
-    calSelectedService=null;
+    calSelectedService='Court Vision - Project Tracker';
   },400);
 }
 

@@ -95,3 +95,9 @@
   from   = "/demo/clr-command-center.html"
   to     = "https://app.skyrisepro.ai/clr"
   status = 301
+
+# 3D Building Explorer preview page
+[[redirects]]
+  from   = "/explorer"
+  to     = "/explorer.html"
+  status = 200

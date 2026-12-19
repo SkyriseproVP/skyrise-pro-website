@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Building Explorer · 150 N. Orange Avenue · Skyrise Pro</title>
+<meta name="description" content="Interactive 3D explorer of 150 N. Orange Avenue, Orlando: exterior finishes, drone floor scan, structural floor-plate cutaway, and MEP discipline overlay for architects and engineers.">
+<link rel="canonical" href="https://skyrisepro.ai/explorer">
+<link rel="icon" href="/cyan-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/explorer.css?v=2">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="loader">Loading 150 N. Orange Avenue…</div>
+
+<div id="header" class="card">
+  <a href="/" aria-label="Skyrise Pro home"><img alt="Skyrise Pro · Tenant Improvement Intelligence" src="/cyan-logo.png" /></a>
+  <div class="divider"></div>
+  <div>
+    <h1 id="siteTitle">150 N. Orange Avenue</h1>
+    <div class="sub" id="siteSub">Orlando, FL 32801 · 4 stories · ≈141K SF · Built 1960 / renovated 2020</div>
+  </div>
+  <div class="divider"></div>
+  <div id="tabsMode">
+    <button class="active" data-mode="overview">Overview</button>
+    <button data-mode="floors">Floors</button>
+  </div>
+</div>
+
+<div id="sampleSwitch" class="card" role="tablist" aria-label="Showcase samples">
+  <button class="sampleBtn active" data-sample="orange" role="tab" aria-selected="true">150 N. Orange Ave · TI Build-Out</button>
+  <button class="sampleBtn" data-sample="ground" role="tab" aria-selected="false">Florida Ground-Up · Commercial Sample</button>
+</div>
+
+<div id="sun" class="card">
+  <div class="row"><span>☀ Sun / Time of Day</span><span id="sunTime">1:00 PM</span></div>
+  <input id="sunSlider" type="range" min="6.5" max="19.5" step="0.1" value="13" />
+  <div class="ticks"><span>Sunrise</span><span>Noon</span><span>Sunset</span></div>
+  <button id="nightBtn"><span>Day → Night</span><span id="nightState">Day</span></button>
+</div>
+
+<div id="floorPicker" class="card">
+  <div class="vt">Floor picker</div>
+  <button class="fpBtn" data-f="3">4</button>
+  <button class="fpBtn" data-f="2">3</button>
+  <button class="fpBtn" data-f="1">2</button>
+  <button class="fpBtn" data-f="0">1</button>
+</div>
+
+<div id="tools">
+  <label class="ctrl card" id="dropZone" for="fileInput">
+    ⬆ Drop real drone photo / 3D scan (.glb)
+    <small>Swaps in the real exterior scan. Stays on your device.</small>
+    <input id="fileInput" type="file" accept=".glb,.gltf,image/*" hidden />
+  </label>
+  <button id="revitBtn">🔗 Connect Revit</button>
+</div>
+
+<div id="displayMode" class="card">
+  <h4>Display Mode · Discipline Layers</h4>
+  <button class="dmBtn active" data-dm="finishes"><span class="swatch" style="background:#4A4E53"></span>Exterior Finishes</button>
+  <button class="dmBtn" data-dm="structure"><span class="swatch" style="background:linear-gradient(90deg,#fff 50%,#00B8E6 50%)"></span>Structural Wireframe</button>
+  <button class="dmBtn" data-dm="mep"><span class="swatch" style="background:linear-gradient(90deg,#00B8E6,#FF8A3D,#F45B9E)"></span>MEP Discipline Overlay</button>
+  <div id="mepLegend">
+    <div class="mepRow" data-mep="hvac"><i style="background:#00B8E6"></i>HVAC ductwork</div>
+    <div class="mepRow" data-mep="plumb"><i style="background:#FF8A3D"></i>Plumbing / risers</div>
+    <div class="mepRow" data-mep="elec"><i style="background:#F45B9E"></i>Electrical / life-safety</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:3px"><span class="ex">Example Data</span> routing is illustrative until MEP drawings load.</div>
+  </div>
+</div>
+
+<div id="legend" class="card">
+  <h3>Facade &amp; Finishes</h3>
+  <div id="legendList"></div>
+  <div style="font-size:10.5px;color:var(--muted);margin-top:8px">Finishes read from public architect photos (Smith Dalia Architects, 2020 renovation). Colors are visual approximations.</div>
+</div>
+
+<div id="hint">Hover a floor to inspect · Click a floor to scan, then pull the structural cutaway</div>
+<div id="tip"></div>
+<div id="scanLabel"></div>
+<div id="toast"></div>
+
+<aside id="stackPanel" class="card">
+  <header>
+    <h2 id="dTitle">Floor 1</h2>
+    <div class="meta" id="dMeta"></div>
+  </header>
+  <div id="floorList"></div>
+  <div class="dtabs">
+    <button class="dtab active" data-tab="suites">Floor Plan</button>
+    <button class="dtab" data-tab="structure">Floor Structure</button>
+    <button class="dtab" data-tab="ti">TI Build-Out</button>
+    <button class="dtab" data-tab="permits">Permits &amp; Inspections</button>
+  </div>
+  <div id="tabBody"></div>
+  <button id="backBtn">← Back to Overview (Esc)</button>
+</aside>
+
+<div id="status" class="card"><span class="dot"></span><span id="statusText">System Ready</span></div>
+<div id="hud" class="card"><span><span class="k">Building</span><span id="hudBuilding">150 N. Orange Ave</span></span><span class="sep"></span><span><span class="k">Floor</span><span id="hudFloor">All · 4 stories</span></span><span class="sep"></span><span><span class="k">Mode</span><span id="hudMode">Drone Overview</span></span></div>
+
+<div id="groundUi" class="card hidden">
+  <div class="guHead">
+    <div>
+      <b>5-Stage Ground-Up Scrub</b>
+      <span class="ex">Sample · Example Data</span>
+    </div>
+    <button id="groundPlay" type="button">Auto-Play Timelapse</button>
+  </div>
+  <input id="groundSlider" type="range" min="0" max="100" step="0.2" value="0" />
+  <div class="guStages" id="groundStages"></div>
+  <div class="guNote" id="groundNote">Stage 1 — Vacant FL Parcel</div>
+</div>
+<div id="acreCallout" class="acreCallout hidden">4.2 ACRES · SAMPLE</div>
+
+<nav id="ctrlBar" class="card">
+  <button class="cBtn active" data-ctl="orbit"><span class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="3"/></svg></span>Drone Orbit</button>
+  <button class="cBtn" data-ctl="scan"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></span>Floor-by-Floor Scan</button>
+  <button class="cBtn" data-ctl="facade"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></svg></span>Facade / Finishes</button>
+  <button class="cBtn" data-ctl="stack"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span>Floor Pull · Cutaway</button>
+  <button class="cBtn active" data-ctl="context"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="6" height="12"/><rect x="11" y="3" width="5" height="18"/><rect x="18" y="12" width="3" height="9"/></svg></span>Surrounding Blocks</button>
+</nav>
+<div id="revitModal">
+  <div class="modal">
+    <h2>Connect Revit</h2>
+    <div class="lead">Bring your Revit model into this building. Pick one way. Both are free.</div>
+    <div class="paths">
+      <div class="path">
+        <div class="tag">Path 1 · Fastest · No plugins · Free</div>
+        <h3>Drop an IFC file</h3>
+        <ol>
+          <li>In Revit: <b>File → Export → IFC</b>.</li>
+          <li>Drag and drop your <b>.ifc</b> file right here.</li>
+          <li>Click any floor to inspect structure &amp; MEP.</li>
+        </ol>
+        <label class="ifcDrop" id="ifcDrop" for="ifcInput">⬆ Drop .ifc file here or click to choose
+          <small>Stays on your device. Nothing is uploaded.</small>
+          <input id="ifcInput" type="file" accept=".ifc" hidden />
+        </label>
+        <div class="statusLine" id="ifcStatus"></div>
+      </div>
+      <div class="path">
+        <div class="tag">Path 2 · Live from Revit · Free</div>
+        <h3>Send with Speckle</h3>
+        <ol>
+          <li>Install the free <b>Speckle Revit Connector</b>.</li>
+          <li>Click <b>Send</b> in Revit.</li>
+          <li>Paste your Speckle model link here.</li>
+        </ol>
+        <div class="spkRow"><input id="speckleLink" placeholder="https://app.speckle.systems/projects/.../models/..." /><button id="speckleLoad">Load</button></div>
+        <div class="statusLine" id="speckleStatus"></div>
+      </div>
+    </div>
+    <div class="modalFoot"><span>Path 1 reads the IFC in this browser when the parser can start. Path 2 stores a public Speckle link. Files never leave your device.</span><button class="closeBtn" id="revitClose">Close</button></div>
+  </div>
+</div>
+<div id="labels"></div>
+<div id="attrib">Context blocks: © OpenStreetMap contributors (positions/heights) · Building massing: placeholder pending real drone scan</div>
+
+<script type="module" src="/js/explorer/main.js?v=2"></script>
+</body>
+</html>

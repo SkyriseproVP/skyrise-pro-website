@@ -1,6 +1,7 @@
 /* Florida Ground-Up · Commercial Sample
    Procedural 5-stage site. All quantities and geometry are SAMPLE · EXAMPLE DATA. */
 import * as THREE from 'three';
+import { asphaltMaps, concreteMaps, dirtMaps } from './textures.js';
 
 export const GROUND_STAGES = [
   { id: 1, name: 'Vacant FL Parcel', note: 'Raw Florida lot, scrub, and a glowing property line' },
@@ -16,25 +17,24 @@ function mat(color, extras = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness: 0.82, metalness: 0.04, ...extras });
 }
 
-function palm(x, z, scale = 1) {
+function foliageCluster(x, z, s = 1) {
   const g = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.28 * scale, 4.2 * scale, 7), mat('#8A6A3E'));
-  trunk.position.y = 2.1 * scale; g.add(trunk);
-  for (let i = 0; i < 6; i++) {
-    const frond = new THREE.Mesh(new THREE.ConeGeometry(0.35 * scale, 2.6 * scale, 5), mat('#3F7A3A'));
-    frond.position.set(Math.cos(i) * 0.7 * scale, 4.3 * scale, Math.sin(i) * 0.7 * scale);
-    frond.rotation.z = Math.cos(i) * 0.9;
-    frond.rotation.x = Math.sin(i) * 0.9;
-    g.add(frond);
-  }
+  const olive = mat('#4C5846', { roughness: 0.92 });
+  [[0, 0.7, 0, 1.3], [0.7, 0.55, 0.3, 0.9], [-0.6, 0.5, -0.25, 0.85]].forEach(([cx, cy, cz, r]) => {
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 0), olive);
+    c.position.set(cx * s, cy * s, cz * s); c.scale.y = 0.55; c.castShadow = true; g.add(c);
+  });
   g.position.set(x, 0, z);
   return g;
 }
 
-function scrub(x, z, s = 1) {
-  const m = new THREE.Mesh(new THREE.SphereGeometry(1.1 * s, 8, 6), mat('#6B8A45'));
-  m.scale.y = 0.55; m.position.set(x, 0.5 * s, z); m.castShadow = true;
-  return m;
+function planterTree(x, z) {
+  const g = new THREE.Group();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.45, 2.2), mat('#C5CCD3'));
+  box.position.y = 0.24; g.add(box);
+  g.add(foliageCluster(0, 0, 0.85));
+  g.position.set(x, 0, z);
+  return g;
 }
 
 function equipment(kind) {
@@ -69,15 +69,18 @@ export function createGroundUp() {
   root.name = 'groundUpSample';
   root.visible = false;
 
-  const earth = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), mat('#C9B48A', { roughness: 0.95 }));
+  const asphalt = asphaltMaps();
+  const concrete = concreteMaps();
+  const dirtTex = dirtMaps();
+  const earth = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), new THREE.MeshStandardMaterial({ color: '#B9A57A', map: dirtTex.map, roughness: 0.95 }));
   earth.rotation.x = -Math.PI / 2; earth.receiveShadow = true; root.add(earth);
 
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(420, 16), mat('#5C6570', { roughness: 0.9 }));
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(420, 16), new THREE.MeshStandardMaterial({ color: '#2C323A', map: asphalt.map, roughness: 0.88 }));
   road.rotation.x = -Math.PI / 2; road.position.set(0, 0.03, LOT / 2 + 14); road.receiveShadow = true; root.add(road);
   const roadLine = new THREE.Mesh(new THREE.PlaneGeometry(420, 0.25), new THREE.MeshBasicMaterial({ color: '#E8C547' }));
   roadLine.rotation.x = -Math.PI / 2; roadLine.position.set(0, 0.04, LOT / 2 + 14); root.add(roadLine);
 
-  const lot = new THREE.Mesh(new THREE.PlaneGeometry(LOT, LOT), mat('#B7A06A', { roughness: 0.96 }));
+  const lot = new THREE.Mesh(new THREE.PlaneGeometry(LOT, LOT), new THREE.MeshStandardMaterial({ color: '#B7A06A', map: dirtTex.map, roughness: 0.96 }));
   lot.rotation.x = -Math.PI / 2; lot.position.y = 0.02; lot.receiveShadow = true; root.add(lot);
 
   const boundPts = [
@@ -96,8 +99,8 @@ export function createGroundUp() {
   root.add(glow);
 
   const vacant = new THREE.Group();
-  [[-48, -40], [-30, 36], [42, -28], [50, 30], [-10, -52], [18, 48], [-52, 12], [8, -8]].forEach(([x, z], i) => vacant.add(palm(x, z, 1.15 + (i % 3) * 0.16)));
-  for (let i = 0; i < 28; i++) vacant.add(scrub(-55 + (i * 17) % 110, -50 + (i * 29) % 100, 0.7 + (i % 4) * 0.15));
+  [[-48, -40], [-30, 36], [42, -28], [50, 30], [-10, -52], [18, 48], [-52, 12], [8, -8]].forEach(([x, z], i) => vacant.add(foliageCluster(x, z, 2.8 + (i % 3) * 0.25)));
+  for (let i = 0; i < 18; i++) vacant.add(foliageCluster(-55 + (i * 17) % 110, -50 + (i * 29) % 100, 1.6 + (i % 4) * 0.15));
   root.add(vacant);
 
   const clearing = new THREE.Group();
@@ -117,8 +120,8 @@ export function createGroundUp() {
   const civil = new THREE.Group();
   const drive = new THREE.Mesh(new THREE.PlaneGeometry(16, 62), mat('#3F4750'));
   drive.rotation.x = -Math.PI / 2; drive.position.set(0, 0.07, 46); civil.add(drive);
-  const slabA = new THREE.Mesh(new THREE.BoxGeometry(36, 0.45, 24), mat('#D5D8DC')); slabA.position.set(-10, 0.28, -8); civil.add(slabA);
-  const slabB = new THREE.Mesh(new THREE.BoxGeometry(22, 0.45, 18), mat('#D5D8DC')); slabB.position.set(22, 0.28, -4); civil.add(slabB);
+  const slabA = new THREE.Mesh(new THREE.BoxGeometry(36, 0.45, 24), new THREE.MeshStandardMaterial({ color: '#D8DCE1', map: concrete.map, roughness: 0.72 })); slabA.position.set(-10, 0.28, -8); civil.add(slabA);
+  const slabB = new THREE.Mesh(new THREE.BoxGeometry(22, 0.45, 18), new THREE.MeshStandardMaterial({ color: '#D8DCE1', map: concrete.map, roughness: 0.72 })); slabB.position.set(22, 0.28, -4); civil.add(slabB);
   [[-18, -16], [-4, -16], [10, -16], [-18, 0], [10, 0]].forEach(([x, z]) => {
     const stub = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1.1, 10), mat('#00B8E6', { emissive: '#00B8E6', emissiveIntensity: 0.25 }));
     stub.position.set(x, 0.7, z); civil.add(stub);
@@ -133,7 +136,7 @@ export function createGroundUp() {
       c.position.set(x, 4.8, z); c.castShadow = true; shell.add(c); cols.push(c);
     }
   }
-  const wallMat = mat('#C5CCD3');
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#D5DBE1', map: concrete.map, roughness: 0.62, metalness: 0.04 });
   const walls = [
     new THREE.Mesh(new THREE.BoxGeometry(36, 9, 0.4), wallMat),
     new THREE.Mesh(new THREE.BoxGeometry(36, 9, 0.4), wallMat),
@@ -149,24 +152,28 @@ export function createGroundUp() {
   root.add(shell);
 
   const finished = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(36.4, 9.2, 26.4), mat('#E8EAED', { roughness: 0.55 }));
+  const body = new THREE.Mesh(new THREE.BoxGeometry(36.4, 9.2, 26.4), new THREE.MeshStandardMaterial({ color: '#ECEEF1', map: concrete.map, roughness: 0.5 }));
   body.position.set(0, 4.8, -4); body.castShadow = true; body.receiveShadow = true; finished.add(body);
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: '#3E6F86', roughness: 0.05, metalness: 0.2, transmission: 0.18, transparent: true, opacity: 0.92, emissive: '#FFC27A', emissiveIntensity: 0 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: '#4A7388', roughness: 0.04, metalness: 0.16, transmission: 0.32, transparent: true, opacity: 0.9, clearcoat: 1, envMapIntensity: 1.8, emissive: '#FFC27A', emissiveIntensity: 0 });
   const curtain = new THREE.Mesh(new THREE.BoxGeometry(30, 7.8, 0.28), glassMat);
   curtain.position.set(0, 4.7, 9.35); finished.add(curtain);
+  for (let i = -4; i <= 4; i++) {
+    const mull = new THREE.Mesh(new THREE.BoxGeometry(0.08, 7.8, 0.32), mat('#1A1E22', { metalness: 0.7, roughness: 0.3 }));
+    mull.position.set(i * 3.2, 4.7, 9.4); finished.add(mull);
+  }
   const accent = new THREE.Mesh(new THREE.BoxGeometry(36.6, 0.35, 26.6), mat('#00B8E6', { emissive: '#00B8E6', emissiveIntensity: 0.15 }));
   accent.position.set(0, 8.9, -4); finished.add(accent);
   const canopy = new THREE.Mesh(new THREE.BoxGeometry(16, 0.25, 3.2), mat('#0B192C'));
   canopy.position.set(0, 3.4, 11.1); finished.add(canopy);
   const roofCap = new THREE.Mesh(new THREE.BoxGeometry(37, 0.4, 27), mat('#F4F6F8'));
   roofCap.position.set(0, 9.5, -4); finished.add(roofCap);
-  const parking = new THREE.Mesh(new THREE.PlaneGeometry(70, 28), mat('#5A6270'));
+  const parking = new THREE.Mesh(new THREE.PlaneGeometry(70, 28), new THREE.MeshStandardMaterial({ color: '#2E343C', map: asphalt.map, roughness: 0.9 }));
   parking.rotation.x = -Math.PI / 2; parking.position.set(0, 0.05, 28); finished.add(parking);
   for (let i = 0; i < 10; i++) {
     const stall = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 5.2), new THREE.MeshBasicMaterial({ color: '#F4F6F8' }));
     stall.rotation.x = -Math.PI / 2; stall.position.set(-30 + i * 6.4, 0.06, 28); finished.add(stall);
   }
-  [[-28, 18], [28, 18], [-32, -22], [32, -20], [-24, 8], [26, 6]].forEach(([x, z]) => finished.add(palm(x, z, 0.9)));
+  [[-28, 18], [28, 18], [-32, -22], [32, -20], [-24, 8], [26, 6]].forEach(([x, z]) => finished.add(planterTree(x, z)));
   root.add(finished);
 
   const windowMats = [glassMat];
@@ -212,7 +219,7 @@ export function createGroundUp() {
     if (clearing.visible) {
       scan.position.z = THREE.MathUtils.lerp(-LOT / 2, LOT / 2, (Math.sin(t * 1.4) + 1) / 2);
     }
-    windowMats.forEach(m => { m.emissiveIntensity = night * 1.15; });
+    windowMats.forEach(m => { m.emissiveIntensity = night * 1.55; });
   }
 
   function setNight(k) { night = k; }

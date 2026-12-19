@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createGroundUp, GROUND_STAGES } from './groundup.js';
+import { charcoalMaps, cortenMaps, woodMaps, asphaltMaps, concreteMaps, clayMaps, roofMaps } from './textures.js';
 
 /* =====================================================================
    1. DATA
@@ -91,12 +92,17 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const envScene = new THREE.Scene();
+envScene.add(new THREE.HemisphereLight('#dce9f7', '#8b939c', 1.1));
+const envSun = new THREE.DirectionalLight('#fff4e0', 2.2); envSun.position.set(40, 60, 20); envScene.add(envSun);
+envScene.add(new THREE.Mesh(new THREE.SphereGeometry(40, 24, 16), new THREE.MeshBasicMaterial({ color: '#9ec4ea', side: THREE.BackSide })));
+scene.environment = pmrem.fromScene(envScene, 0.02).texture;
+pmrem.fromScene(new RoomEnvironment(), 0.04);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 2000);
 const CAM_OVERVIEW = { pos: new THREE.Vector3(105, 62, 118), target: new THREE.Vector3(0, 8, 0) };
@@ -108,12 +114,13 @@ controls.maxPolarAngle = Math.PI * 0.49;
 controls.minDistance = 14; controls.maxDistance = 420;
 controls.autoRotate = true; controls.autoRotateSpeed = 0.5;
 
-const hemi = new THREE.HemisphereLight('#ffffff', '#9aa5b1', 0.8); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff4e0', 2.4);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -160, right: 160, top: 160, bottom: -160, near: 1, far: 600 });
-sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+const hemi = new THREE.HemisphereLight('#eef4fb', '#8d969f', 0.72); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff3dc', 2.65);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -180, right: 180, top: 180, bottom: -180, near: 1, far: 640 });
+sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.03;
 scene.add(sun);
+const fill = new THREE.DirectionalLight('#c9d8ea', 0.45); fill.position.set(-80, 40, -50); scene.add(fill);
 
 // sky dome with simple gradient driven by time of day
 const skyMat = new THREE.ShaderMaterial({
@@ -123,13 +130,18 @@ const skyMat = new THREE.ShaderMaterial({
   fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(normalize(vP).y, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, pow(h, 0.6)), 1.0); }',
 });
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMat));
-scene.fog = new THREE.Fog('#E3E8EE', 420, 880);
+scene.fog = new THREE.Fog('#C9D3DE', 340, 820);
 
 /* =====================================================================
    3. SITE: ground, street grid, surrounding blocks
 ===================================================================== */
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshStandardMaterial({ color: '#DDE1E6', roughness: 0.95 }));
+const asphalt = asphaltMaps();
+const concrete = concreteMaps();
+const clay = clayMaps();
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshStandardMaterial({ color: '#3A4048', map: asphalt.map, roughness: 0.92, metalness: 0.04 }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const cityGrid = new THREE.GridHelper(900, 90, '#4A5560', '#3A424C');
+cityGrid.position.y = 0.015; cityGrid.material.transparent = true; cityGrid.material.opacity = 0.18; scene.add(cityGrid);
 const contextRoot = new THREE.Group(); scene.add(contextRoot);
 const labelLayer = document.getElementById('labels');
 const worldLabels = [];
@@ -137,49 +149,82 @@ function addWorldLabel(text, pos, cls = '', parent = contextRoot) {
   const el = document.createElement('div'); el.className = 'lbl ' + cls; el.innerHTML = text; labelLayer.appendChild(el);
   worldLabels.push({ el, pos: pos.clone(), parent });
 }
-const streetMat = new THREE.MeshStandardMaterial({ color: '#BFC6CF', roughness: 1 });
-const walkMat = new THREE.MeshStandardMaterial({ color: '#ECEFF2', roughness: 0.9 });
+const streetMat = new THREE.MeshStandardMaterial({ color: '#2A3038', map: asphalt.map, roughness: 0.88, metalness: 0.06 });
+const walkMat = new THREE.MeshStandardMaterial({ color: '#E4E8ED', map: concrete.map, roughness: 0.78 });
+const curbMat = new THREE.MeshStandardMaterial({ color: '#C5CCD4', roughness: 0.7 });
 STREETS.forEach(s => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), streetMat);
-  m.rotation.x = -Math.PI / 2; m.position.y = 0.02;
-  if (s.axis === 'z') { m.scale.set(s.width, 900, 1); m.position.x = s.at; addWorldLabel(s.name, new THREE.Vector3(s.at, 0.5, 120), 'street'); }
-  else {
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.025;
+  if (s.axis === 'z') {
+    m.scale.set(s.width, 900, 1); m.position.x = s.at; addWorldLabel(s.name, new THREE.Vector3(s.at, 0.5, 120), 'street');
+    for (let z = -420; z < 420; z += 14) {
+      const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 6), new THREE.MeshBasicMaterial({ color: '#E8C547' }));
+      dash.rotation.x = -Math.PI / 2; dash.position.set(s.at, 0.03, z); contextRoot.add(dash);
+    }
+  } else {
     const x0 = s.xMin ?? -450, x1 = s.xMax ?? 450;
     m.scale.set(x1 - x0, s.width, 1); m.position.x = (x0 + x1) / 2; m.position.z = s.at;
     addWorldLabel(s.name, new THREE.Vector3(s.xMin ? 120 : -120, 0.5, s.at), 'street');
+    for (let x = x0 + 8; x < x1 - 8; x += 14) {
+      const dash = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.28), new THREE.MeshBasicMaterial({ color: '#E8C547' }));
+      dash.rotation.x = -Math.PI / 2; dash.position.set(x, 0.03, s.at); contextRoot.add(dash);
+    }
   }
   m.receiveShadow = true; contextRoot.add(m);
 });
-// sidewalk ring around the block + surface parking on the west side (seen in public photos)
-const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(W + 12, 0.15, D + 12), walkMat); sidewalk.position.y = 0.075; sidewalk.receiveShadow = true; scene.add(sidewalk);
-const lot = new THREE.Mesh(new THREE.PlaneGeometry(34, D + 4), new THREE.MeshStandardMaterial({ color: '#AEB5BE', roughness: 1 }));
-lot.rotation.x = -Math.PI / 2; lot.position.set(-W / 2 - 24, 0.03, 0); lot.receiveShadow = true; scene.add(lot);
-const orangeSite = new THREE.Group(); scene.add(orangeSite);
-orangeSite.add(sidewalk); orangeSite.add(lot);
-for (let i = 0; i < 9; i++) {
-  const l = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 5.5), new THREE.MeshBasicMaterial({ color: '#F4F6F8' }));
-  l.rotation.x = -Math.PI / 2; l.position.set(-W / 2 - 12, 0.04, -D / 2 + 3 + i * 4.2); orangeSite.add(l);
-  const l2 = l.clone(); l2.position.x = -W / 2 - 36; orangeSite.add(l2);
+// crosswalks at N Orange / Jefferson
+for (let i = 0; i < 8; i++) {
+  const cw = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 8), new THREE.MeshBasicMaterial({ color: '#F2F4F6' }));
+  cw.rotation.x = -Math.PI / 2; cw.position.set(38 + i * 1.6, 0.032, -40); contextRoot.add(cw);
 }
-const ctxMat = new THREE.MeshStandardMaterial({ color: '#CDD3DB', roughness: 0.85 });
-const ctxGlass = new THREE.MeshStandardMaterial({ color: '#9FB0BF', roughness: 0.3, metalness: 0.3 });
+const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(W + 14, 0.22, D + 14), walkMat); sidewalk.position.y = 0.11; sidewalk.receiveShadow = true; scene.add(sidewalk);
+const curb = new THREE.Mesh(new THREE.BoxGeometry(W + 15.2, 0.28, D + 15.2), curbMat); curb.position.y = 0.08; scene.add(curb);
+const lot = new THREE.Mesh(new THREE.PlaneGeometry(36, D + 6), new THREE.MeshStandardMaterial({ color: '#2E343C', map: asphalt.map, roughness: 0.9 }));
+lot.rotation.x = -Math.PI / 2; lot.position.set(-W / 2 - 25, 0.03, 0); lot.receiveShadow = true; scene.add(lot);
+const orangeSite = new THREE.Group(); scene.add(orangeSite);
+orangeSite.add(sidewalk); orangeSite.add(curb); orangeSite.add(lot);
+for (let i = 0; i < 10; i++) {
+  const l = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 5.4), new THREE.MeshBasicMaterial({ color: '#F4F6F8' }));
+  l.rotation.x = -Math.PI / 2; l.position.set(-W / 2 - 13, 0.04, -D / 2 + 3 + i * 4.1); orangeSite.add(l);
+  const l2 = l.clone(); l2.position.x = -W / 2 - 37; orangeSite.add(l2);
+}
+const ctxClay = new THREE.MeshStandardMaterial({ color: '#E8EAED', map: clay.map, roughness: 0.78, metalness: 0.02 });
+const ctxSlate = new THREE.MeshStandardMaterial({ color: '#C5CDD6', map: clay.map, roughness: 0.7, metalness: 0.04 });
+const aoMat = new THREE.MeshBasicMaterial({ color: '#1A1F26', transparent: true, opacity: 0.22, depthWrite: false });
 CONTEXT.forEach(c => {
-  const mat = c.h > 40 ? ctxGlass : ctxMat;
+  const g = new THREE.Group();
+  const mat = c.h > 40 ? ctxSlate : ctxClay;
   const m = new THREE.Mesh(new THREE.BoxGeometry(c.w, c.h, c.d), mat);
-  m.position.set(c.e, c.h / 2, -c.n); m.castShadow = true; m.receiveShadow = true;
-  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: '#9AA6B4', transparent: true, opacity: 0.5 })));
-  contextRoot.add(m);
+  m.position.y = c.h / 2; m.castShadow = true; m.receiveShadow = true;
+  g.add(m);
+  const floors = Math.max(2, Math.round(c.h / 3.6));
+  for (let f = 1; f < floors; f++) {
+    const line = new THREE.Mesh(new THREE.BoxGeometry(c.w + 0.08, 0.08, c.d + 0.08), new THREE.MeshStandardMaterial({ color: '#B7C0C9', roughness: 0.8 }));
+    line.position.y = (c.h / floors) * f; g.add(line);
+  }
+  const parapet = new THREE.Mesh(new THREE.BoxGeometry(c.w + 0.5, 0.45, c.d + 0.5), new THREE.MeshStandardMaterial({ color: '#D5DBE1', roughness: 0.72 }));
+  parapet.position.y = c.h + 0.1; g.add(parapet);
+  const skirt = new THREE.Mesh(new THREE.PlaneGeometry(c.w + 4, c.d + 4), aoMat);
+  skirt.rotation.x = -Math.PI / 2; skirt.position.y = 0.03; g.add(skirt);
+  g.position.set(c.e, 0, -c.n);
+  contextRoot.add(g);
   addWorldLabel(c.name + '<small>' + c.h + ' m' + (c.est ? ' (approx.)' : '') + '</small>', new THREE.Vector3(c.e, c.h + 3, -c.n));
 });
-// street trees
-function tree(x, z) {
+function architecturalTree(x, z) {
   const g = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 3.2, 7), new THREE.MeshStandardMaterial({ color: '#6E5A45' })); trunk.position.y = 1.6; g.add(trunk);
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(2.4, 12, 10), new THREE.MeshStandardMaterial({ color: '#4F7F4A', roughness: 0.9 })); crown.position.y = 4.6; crown.castShadow = true; g.add(crown);
+  const planter = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.42, 1.6), new THREE.MeshStandardMaterial({ color: '#C9D0D6', roughness: 0.7 }));
+  planter.position.y = 0.28; g.add(planter);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.11, 3.4, 8), new THREE.MeshStandardMaterial({ color: '#3A332C', roughness: 0.85 }));
+  trunk.position.y = 2.0; g.add(trunk);
+  const olive = new THREE.MeshStandardMaterial({ color: '#4A5644', roughness: 0.9, transparent: true, opacity: 0.88 });
+  [[0, 3.7, 0, 1.15], [0.45, 4.15, 0.2, 0.8], [-0.4, 4.05, -0.15, 0.75], [0.1, 4.55, -0.25, 0.62]].forEach(([cx, cy, cz, r]) => {
+    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), olive);
+    crown.position.set(cx, cy, cz); crown.scale.y = 0.72; crown.castShadow = true; g.add(crown);
+  });
   g.position.set(x, 0, z); orangeSite.add(g);
 }
-for (let z = -D / 2; z <= D / 2; z += 9) tree(W / 2 + 8, z);
-for (let x = -W / 2 + 4; x <= W / 2; x += 12) tree(x, -D / 2 - 8);
+for (let z = -D / 2; z <= D / 2; z += 11) architecturalTree(W / 2 + 8.4, z);
+for (let x = -W / 2 + 6; x <= W / 2; x += 14) architecturalTree(x, -D / 2 - 8.4);
 
 // Concentric cyan site-radius rings on the city ground plane (toggle with Surrounding Blocks)
 const ringsRoot = new THREE.Group(); scene.add(ringsRoot);
@@ -187,7 +232,7 @@ const ringMeshes = [];
 [22, 38, 56, 78].forEach((r, idx) => {
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(r, r + 0.85, 96),
-    new THREE.MeshBasicMaterial({ color: '#00B8E6', transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+    new THREE.MeshBasicMaterial({ color: '#00B8E6', transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false })
   );
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.07 + idx * 0.01;
   ring.userData.phase = idx * 0.7;
@@ -207,16 +252,20 @@ const CAM_GROUND = groundUp.camera;
 const buildingRoot = new THREE.Group(); scene.add(buildingRoot);
 const procedural = new THREE.Group(); buildingRoot.add(procedural);
 
+const charcoal = charcoalMaps();
+const corten = cortenMaps();
+const wood = woodMaps();
+const roofTex = roofMaps();
 const MAT = {
-  charcoal: () => new THREE.MeshStandardMaterial({ color: '#4A4E53', roughness: 0.72, metalness: 0.05 }),
-  white: () => new THREE.MeshStandardMaterial({ color: '#E9E7E1', roughness: 0.8 }),
-  ledge: () => new THREE.MeshStandardMaterial({ color: '#F2F1ED', roughness: 0.6 }),
-  frame: () => new THREE.MeshStandardMaterial({ color: '#1E2226', roughness: 0.4, metalness: 0.5 }),
-  glass: () => new THREE.MeshPhysicalMaterial({ color: '#6E7E8C', roughness: 0.05, metalness: 0.1, transmission: 0.25, transparent: true, opacity: 0.9, clearcoat: 1, envMapIntensity: 1.6 }),
-  storefront: () => new THREE.MeshPhysicalMaterial({ color: '#3A4650', roughness: 0.04, metalness: 0.2, transmission: 0.35, transparent: true, opacity: 0.88, clearcoat: 1, envMapIntensity: 1.8 }),
-  steel: () => new THREE.MeshStandardMaterial({ color: '#8B4A2F', roughness: 0.85, metalness: 0.3 }),
-  wood: () => new THREE.MeshStandardMaterial({ color: '#A8703F', roughness: 0.55 }),
-  slab: () => new THREE.MeshStandardMaterial({ color: '#D6D9DD', roughness: 0.85 }),
+  charcoal: () => new THREE.MeshStandardMaterial({ color: '#4A4F55', map: charcoal.map, roughnessMap: charcoal.roughnessMap, bumpMap: charcoal.bumpMap, bumpScale: 0.045, roughness: 0.62, metalness: 0.12 }),
+  white: () => new THREE.MeshStandardMaterial({ color: '#F1EFEA', roughness: 0.58, metalness: 0.04 }),
+  ledge: () => new THREE.MeshStandardMaterial({ color: '#F6F4EF', roughness: 0.48 }),
+  frame: () => new THREE.MeshStandardMaterial({ color: '#1A1E22', roughness: 0.32, metalness: 0.72 }),
+  glass: () => new THREE.MeshPhysicalMaterial({ color: '#7E93A3', roughness: 0.04, metalness: 0.08, transmission: 0.42, transparent: true, opacity: 0.82, clearcoat: 1, clearcoatRoughness: 0.06, reflectivity: 0.9, envMapIntensity: 1.85, thickness: 0.4 }),
+  storefront: () => new THREE.MeshPhysicalMaterial({ color: '#2C3842', roughness: 0.03, metalness: 0.18, transmission: 0.48, transparent: true, opacity: 0.8, clearcoat: 1, envMapIntensity: 2.0 }),
+  steel: () => new THREE.MeshStandardMaterial({ color: '#8B4A2F', map: corten.map, roughness: 0.78, metalness: 0.38 }),
+  wood: () => new THREE.MeshStandardMaterial({ color: '#A8703F', map: wood.map, roughness: 0.5 }),
+  slab: () => new THREE.MeshStandardMaterial({ color: '#D6D9DD', roughness: 0.82 }),
 };
 const floorGroups = [], floorMeshes = [], suiteMeshes = [];
 
@@ -224,10 +273,12 @@ const floorGroups = [], floorMeshes = [], suiteMeshes = [];
 const glassPanes = [];
 function windowUnit(w, h, axis, sign, mullCols = 2, mullRows = 3) {
   const g = new THREE.Group();
-  const fr = new THREE.Mesh(new THREE.BoxGeometry(axis === 'z' ? w : 0.25, h, axis === 'z' ? 0.25 : w), MAT.frame());
-  const gl = new THREE.Mesh(new THREE.BoxGeometry(axis === 'z' ? w - 0.18 : 0.12, h - 0.18, axis === 'z' ? 0.12 : w - 0.18), MAT.glass());
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(axis === 'z' ? w : 0.22, h, axis === 'z' ? 0.22 : w), MAT.frame());
+  const backing = new THREE.Mesh(new THREE.BoxGeometry(axis === 'z' ? w - 0.22 : 0.04, h - 0.22, axis === 'z' ? 0.04 : w - 0.22), new THREE.MeshStandardMaterial({ color: '#1B242C', roughness: 0.9 }));
+  backing.position[axis] = -sign * 0.08;
+  const gl = new THREE.Mesh(new THREE.BoxGeometry(axis === 'z' ? w - 0.18 : 0.08, h - 0.18, axis === 'z' ? 0.08 : w - 0.18), MAT.glass());
   gl.position[axis] = sign * 0.08;
-  g.add(fr, gl); glassPanes.push(gl);
+  g.add(fr, backing, gl); glassPanes.push(gl);
   for (let c = 1; c < mullCols; c++) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(axis === 'z' ? 0.06 : 0.14, h - 0.18, axis === 'z' ? 0.14 : 0.06), MAT.frame());
     const off = -w / 2 + (w / mullCols) * c;
@@ -290,8 +341,10 @@ for (let i = 0; i < N; i++) {
         g.add(wu);
         // white canopy ledge under window
         if (i >= 1) {
-          const lg = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.18, (tall ? 2.4 : 3.0) + 1.2), MAT.ledge());
+          const lg = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.16, (tall ? 2.4 : 3.0) + 1.2), MAT.ledge());
           lg.position.set(sign * (W / 2 + 0.45), 0.95, z); lg.castShadow = true; g.add(lg);
+          const under = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.04, (tall ? 2.4 : 3.0) + 1.05), new THREE.MeshStandardMaterial({ color: '#8E959C', roughness: 0.9 }));
+          under.position.set(sign * (W / 2 + 0.42), 0.85, z); g.add(under);
         }
       }
       // tall slot windows in white bay
@@ -412,14 +465,18 @@ for (let i = 0; i < N; i++) {
 
 // roof + parapet + rooftop mechanicals
 const roof = new THREE.Group(); roof.position.y = N * FH;
-const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(W, 0.4, D), new THREE.MeshStandardMaterial({ color: '#C9CDD2', roughness: 0.9 }));
+const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(W, 0.4, D), new THREE.MeshStandardMaterial({ color: '#C9CDD2', map: roofTex.map, roughness: 0.86 }));
 roofSlab.position.y = 0.2; roofSlab.castShadow = true; roofSlab.receiveShadow = true; roof.add(roofSlab);
 for (const [px, pz, pw, pd] of [[0, D / 2 - 0.2, W, 0.4], [0, -D / 2 + 0.2, W, 0.4], [W / 2 - 0.2, 0, 0.4, D], [-W / 2 + 0.2, 0, 0.4, D]]) {
   const p = new THREE.Mesh(new THREE.BoxGeometry(pw, 1.0, pd), MAT.charcoal()); p.position.set(px, 0.9, pz); p.castShadow = true; roof.add(p);
+  const coping = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.12, 0.12, pd + 0.12), MAT.ledge());
+  coping.position.set(px, 1.46, pz); roof.add(coping);
 }
 for (const [rx, rz, rw, rd] of [[-18, -8, 5, 3], [-8, 6, 4, 2.6], [6, -4, 5.5, 3], [18, 8, 3.5, 2.4]]) {
-  const u = new THREE.Mesh(new THREE.BoxGeometry(rw, 1.8, rd), new THREE.MeshStandardMaterial({ color: '#B8C1CB', metalness: 0.45, roughness: 0.5 }));
+  const u = new THREE.Mesh(new THREE.BoxGeometry(rw, 1.8, rd), new THREE.MeshStandardMaterial({ color: '#B8C1CB', metalness: 0.55, roughness: 0.38 }));
   u.position.set(rx, 1.3, rz); u.castShadow = true; roof.add(u);
+  const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 16), new THREE.MeshStandardMaterial({ color: '#6E7882', metalness: 0.6, roughness: 0.3 }));
+  fan.position.set(rx, 2.28, rz); roof.add(fan);
 }
 const penthouse = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 6), MAT.charcoal()); penthouse.position.set(24, 1.9, -12); penthouse.castShadow = true; roof.add(penthouse);
 roof.userData = { baseY: N * FH };
@@ -864,6 +921,7 @@ function setOrangeVisible(on) {
   buildingRoot.visible = on;
   orangeSite.visible = on;
   contextRoot.visible = on && contextOn;
+  cityGrid.visible = on;
   ringsRoot.visible = on && contextOn;
   scanGroup.visible = on && scanOn && mode === S.OVERVIEW;
   drone.visible = on && scanOn && mode === S.OVERVIEW;
@@ -1116,7 +1174,7 @@ function animate() {
   if (ringsRoot.visible) {
     ringMeshes.forEach((ring, idx) => {
       const wave = 0.5 + 0.5 * Math.sin(t * 1.6 - ring.userData.phase);
-      ring.material.opacity = 0.18 + wave * 0.38;
+      ring.material.opacity = 0.42 + wave * 0.4;
       const s = 1 + wave * 0.035;
       ring.scale.set(s, s, 1);
     });
@@ -1180,7 +1238,10 @@ function animate() {
     if (!vis) { l.el.style.display = 'none'; return; }
     const s = project(l.pos);
     const dist = camera.position.distanceTo(l.pos);
-    l.el.style.display = s.behind || dist > 330 ? 'none' : 'block';
+    const hero = project(new THREE.Vector3(0, 10, 0));
+    const overlapsHero = !l.el.classList.contains('street') && Math.hypot(s.x - hero.x, s.y - hero.y) < 150;
+    l.el.style.display = s.behind || dist > 330 || overlapsHero ? 'none' : 'block';
+    l.el.style.opacity = dist > 240 ? '0.45' : '1';
     l.el.style.left = s.x + 'px'; l.el.style.top = s.y + 'px';
   });
   // facade pins

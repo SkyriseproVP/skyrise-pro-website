@@ -20,3 +20,8 @@ New Video Is King/
 # margins and burn rate, and they go stale on pricing. Same treatment as
 # "New Video Is King". Keep them locally, keep them off the public site.
 Skyrise-Pro-Launch-Checklist.html
+
+# Internal files taken off the public site 2026-12-21 (the Claude Code prompt,
+# the intake questionnaire, the untitled service agreement, the Court Vision
+# acknowledgment). Kept here locally, never deployed.
+_internal/

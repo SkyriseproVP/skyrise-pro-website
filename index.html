@@ -126,7 +126,7 @@
           "name": "Does Skyrise Pro handle RFIs and submittals?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — it is the core of what Skyrise Pro does. Every RFI and submittal runs on a clock against the turnaround each firm agreed to; past it, the item reads “Days Past Due” with the firm’s name on it. Each firm ticks Issued, then Received, and every tick records who and when — “Not received” sends it straight back to the sender. Sky emails whoever holds the item until it moves, and the clear time is recorded when it closes. The live build at the top of this page shows its submittals cleared, straight from the record."
+            "text": "Yes — it is the core of what Skyrise Pro does. Every RFI and submittal runs on a clock against the turnaround each firm agreed to; past it, the item reads “Days Past Due” with the firm’s name on it. Each firm ticks Issued, then Received, and every tick records who and when — “Not received” sends it straight back to the sender. Sky emails whoever holds the item until it moves, and the clear time is recorded when it closes. The live build on this page shows its submittals cleared, straight from the record."
           }
         },
         {
@@ -371,7 +371,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .hero-autopilot-svg{flex:0 0 70px;width:70px;height:3px;overflow:visible;}
 .hero-autopilot-text{font-family:'Orbitron',sans-serif;font-size:clamp(14px,1.6vw,22px);font-weight:700;letter-spacing:1px;color:var(--cyan);white-space:nowrap;text-transform:uppercase;}
 .hero-btns{display:flex;flex-direction:column;gap:12px;width:min(100%,380px);align-items:stretch;justify-content:center;}
-/* The hero's Rent-Start Risk Map button lands on the slipped-build calculator (#sprc): clear the fixed nav. */
+/* Links to the slipped-build calculator (#sprc) clear the fixed nav. */
 #sprc{scroll-margin-top:150px;}
 @media (max-width:768px){#sprc{scroll-margin-top:96px;}}
 .hero-btn-dark,.hero-btn-cyan,.hero-btn-book{height:46px;box-sizing:border-box;width:100%;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;text-decoration:none;-webkit-appearance:none;appearance:none;margin:0;padding:0 24px;line-height:1.15;border:1.5px solid transparent;text-align:center;}
@@ -1604,6 +1604,145 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 .price-book{margin-top:16px !important;}
 #sprc .role-btn.b3.active span.who{color:rgba(255,255,255,.82);}
 .sky-choice-btn.b3 *,.portal-oauth-btn.b3{color:#f2f8fd;}
+
+/* ── THE STORY: problem, guide, plan, success, and the one button (Victor 2026-12-21) ──
+   Desktop body text is set large because body zoom shrinks the page to .60-.78 there. */
+.story{padding:92px 60px;background:#fff;}
+.story-inner{max-width:1300px;margin:0 auto;}
+.story-h{font-family:'Orbitron',sans-serif;font-size:46px;line-height:1.18;letter-spacing:.3px;margin:0;text-wrap:balance;text-transform:none;}
+.story-p{font-family:system-ui,sans-serif;font-size:23px;line-height:1.6;letter-spacing:0;text-transform:none;color:#3a4d66;margin:0;max-width:58ch;text-wrap:pretty;}
+.story-p + .story-p{margin-top:20px;}
+.story-turn{color:#0a2350;font-weight:650;}
+.hero-content .hero-body-line{font-size:21px;line-height:1.55;max-width:640px;color:#3a4d66;}
+.story-split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.story-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;box-sizing:border-box;padding:14px 30px;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:800;letter-spacing:1px;line-height:1.35;text-align:center;text-decoration:none;white-space:nowrap;}
+.story-cta svg{flex:0 0 auto;width:19px;height:19px;}
+.nb{white-space:nowrap;}
+.hero-btns .story-cta{align-self:center;}
+.nav-get-started.b3:hover{color:#fff !important;}
+#guide,#success{background:linear-gradient(135deg,#0a1628 0%,#102743 55%,#0a1628 100%);border-top:2px solid var(--cyan);border-bottom:2px solid var(--cyan);}
+.story-dark .story-p{color:#dcecf6;}
+.story-dark .story-turn{color:#fff;}
+.story-copy .story-h + .story-p{margin-top:24px;}
+.story-copy .story-cta{margin-top:38px;}
+#guide .story-split{grid-template-columns:1.35fr 1fr;}
+/* Each box is the size of the strategy-call button beside it (Victor 2026-12-21) */
+.guide-stats{grid-template-columns:459px;justify-content:end;gap:20px;margin:0;}
+.guide-stats .cr-stat{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:16px;box-sizing:border-box;width:100%;min-height:60px;padding:8px 20px;text-align:left;}
+.guide-stats .cr-n{font-size:25px;}
+.guide-stats .cr-l{font-family:system-ui,sans-serif;font-size:17px;line-height:1.3;letter-spacing:0;text-transform:none;margin:0;}
+.bf-open{appearance:none;cursor:pointer;}
+.bf-open:disabled{cursor:default;}
+.bf-open:disabled .bf-cue{display:none;}
+.bf-open:focus-visible{outline:3px solid #fff;outline-offset:4px;}
+.bf-cue{display:inline-flex;align-items:center;gap:8px;font-family:system-ui,sans-serif;font-size:15.5px;font-weight:700;color:#0a6fb4;white-space:nowrap;}
+.bf-cue::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);}
+#modal-tenants{padding:24px;}
+.bf-box{position:relative;box-sizing:border-box;width:100%;max-width:1200px;max-height:88vh;display:flex;flex-direction:column;align-items:center;padding:52px 48px 46px;border-radius:14px;background:linear-gradient(135deg,#0a1628 0%,#102743 55%,#0a1628 100%);box-shadow:0 0 0 1.5px var(--cyan),0 30px 80px rgba(0,0,0,.5);}
+/* White-letter logo: the navy one disappears on this background. On a short screen only the list scrolls. */
+.bf-logo{display:block;flex:0 0 auto;height:118px;width:auto;margin:-14px 0 8px;filter:drop-shadow(0 0 9px rgba(0,200,232,.45));}
+.bf-list img{display:block;height:calc(var(--h)*var(--s,1)*1px);width:auto;max-width:86%;object-fit:contain;}
+#bf-title{font-family:'Orbitron',sans-serif;font-size:32px;line-height:1.3;letter-spacing:.3px;text-align:center;margin:0 0 30px;text-wrap:balance;}
+.bf-list{list-style:none;margin:0 0 34px;padding:4px 4px 10px;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 16px;overflow-y:auto;min-height:0;--per:5;--s:1;}
+.bf-list img{flex:none;}
+/* the page is scaled down on laptops, which would shrink 88vh too: undo that so all rows fit */
+@media (min-width:1440px) and (max-width:1599px){.bf-box{max-height:calc(88vh/.78);}}
+@media (min-width:1280px) and (max-width:1439px){.bf-box{max-height:calc(88vh/.68);}}
+@media (min-width:1025px) and (max-width:1279px){.bf-box{max-height:calc(88vh/.60);}}
+.bf-list:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;}
+.bf-list li{flex:0 0 calc((100% - (var(--per) - 1)*16px)/var(--per));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:82px;box-sizing:border-box;padding:12px 14px;border-radius:8px;text-align:center;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#ffffff 0%,#e4f6fd 100%);box-shadow:inset 0 0 0 1.5px #19b4e6,inset 0 3px 0 #fff,0 4px 0 #7fd0e8;}
+.bf-list b{font-size:19px;font-weight:750;line-height:1.25;color:#0a2350;}
+#plan{background:linear-gradient(135deg,#e8f4fb 0%,#f5fbff 50%,#ffffff 100%);text-align:center;}
+/* Compact, close to the calculator's role boxes below them (Victor 2026-12-21) */
+.plan-steps{list-style:none;margin:36px 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,340px);justify-content:center;gap:24px;text-align:left;}
+.plan-step{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:43px auto;column-gap:12px;row-gap:6px;align-content:start;align-items:center;padding:14px 18px 17px;border-radius:8px;background:linear-gradient(180deg,#ffffff 0%,#e4f6fd 100%);box-shadow:inset 0 0 0 1.5px #19b4e6,inset 0 3px 0 #fff,0 4px 0 #7fd0e8,0 11px 16px -2px rgba(6,24,56,.24);}
+.plan-step:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:24px;height:3px;margin-top:-1px;background:#19b4e6;}
+.plan-n{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#0a2350;color:#fff;font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;}
+.plan-step h3{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:800;line-height:1.25;letter-spacing:.1px;color:#0a2350;margin:0;text-wrap:balance;}
+.plan-step p{grid-column:1 / -1;align-self:start;font-family:system-ui,sans-serif;font-size:17.5px;line-height:1.42;color:#3a4d66;margin:0;}
+/* The last step is where the job is going: the C.O. */
+.plan-step:last-child{background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 46%),linear-gradient(100deg,#0a2350 0%,#0b478e 62%,#0a6fb4 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 4px 0 #00a9cf,0 11px 16px -2px rgba(6,24,56,.34);}
+.plan-step:last-child .plan-n{background:#fff;color:#0a2350;}
+.plan-step:last-child h3{color:#fff;}
+.plan-step:last-child p{color:#e6f3fb;}
+#sprc .stakes{text-align:center;margin:0 auto 60px;padding-bottom:56px;border-bottom:1px solid var(--border);}
+#sprc .stakes-p{font-size:27px;line-height:1.5;color:#3a4d66;max-width:36em;margin:24px auto 0;text-wrap:balance;}
+#sprc .stakes-p b{color:#0a2350;font-weight:800;font-variant-numeric:tabular-nums;}
+#sprc .stakes-src{font-size:17px;color:#5f718b;margin:16px auto 0;}
+section#sprc h1#sprc-hook{font-size:28px;letter-spacing:.2px;text-transform:none;}
+#sprc .cta a.btn.b3{font-family:'Orbitron',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.8px;}
+/* Live project title: the same letters as the other headings, centred like its neighbours (Victor 2026-12-21) */
+#live-build .lb-title{font-size:42px;text-align:center;margin:0 0 14px;}
+#live-build .lb-title .lb-dot{display:inline-block;width:13px;height:13px;margin-right:16px;vertical-align:.2em;}
+#live-build .lb-h{font-size:14px;text-align:center;}
+#live-build .lb-track{font-size:18px;text-align:center;margin-bottom:34px;color:#3a4d66;}
+#success{text-align:center;}
+#success .story-p{margin:24px auto 40px;}
+@media (min-width:1600px){#live-build .lb-h{font-size:12px;}#live-build .lb-track{font-size:15.5px;}.hero-content .hero-body-line{font-size:18px;}.story-p{font-size:20px;}.plan-steps{grid-template-columns:repeat(3,300px);}.plan-step p{font-size:15px;}.plan-step h3{font-size:15px;}.guide-stats{grid-template-columns:426px;gap:18px;}.guide-stats .cr-stat{min-height:54px;grid-template-columns:66px 1fr auto;}.guide-stats .cr-n{font-size:22px;}.guide-stats .cr-l{font-size:15px;}.bf-cue{font-size:14px;}#bf-title{font-size:27px;margin-bottom:26px;}.bf-list b{font-size:17px;}.bf-box{max-width:1060px;}.story-cta{font-size:13.5px;min-height:54px;}#sprc .stakes-p{font-size:23px;}#sprc .stakes-src{font-size:15px;}}
+@media (max-width:1024px){
+  .hero-content .hero-body-line{font-size:17px;}
+  .story{padding:64px 24px;}
+  .story-h{font-size:34px;}
+  .story-p{font-size:18px;}
+  .story-split,#guide .story-split{grid-template-columns:1fr;gap:28px;}
+  #guide .story-split{gap:44px;}
+  .story-cta{font-size:13px;min-height:52px;padding:12px 24px;}
+  .guide-stats{justify-content:stretch;gap:14px;}
+  .guide-stats .cr-stat{min-height:52px;padding:7px 16px;gap:12px;}
+  .guide-stats .cr-n{font-size:20px;}
+  .guide-stats .cr-l{font-size:14.5px;}
+  .bf-cue{font-size:13.5px;}
+  .bf-box{max-width:860px;padding:44px 28px 34px;}
+  #bf-title{font-size:24px;margin-bottom:22px;}
+  .bf-list{margin-bottom:24px;}
+  .bf-list li{min-height:60px;padding:10px 8px;}
+  .bf-list b{font-size:16px;}
+  .bf-logo{height:92px;margin:-10px 0 4px;}
+  .bf-list{--s:.68;}
+  #live-build .lb-title{font-size:32px;}
+  #live-build .lb-h{font-size:11.5px;letter-spacing:1.8px;}
+  #live-build .lb-track{font-size:15px;margin-bottom:26px;}
+  .plan-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0 36px;}
+  .plan-step{padding:14px 14px 16px;column-gap:10px;}
+  .plan-step:not(:last-child)::after{width:16px;}
+  .plan-step h3{font-size:14px;}
+  .plan-step p{font-size:14.5px;}
+  #sprc .stakes{margin-bottom:40px;padding-bottom:40px;}
+  #sprc .stakes-p{font-size:21px;}
+  #sprc .stakes-src{font-size:14.5px;}
+  section#sprc h1#sprc-hook{font-size:23px;}
+}
+@media (min-width:701px) and (max-width:1024px){
+  .guide-stats{grid-template-columns:402px;justify-content:start;}
+  .guide-stats .cr-stat{grid-template-columns:58px 1fr auto;}
+}
+@media (max-width:700px){
+  .plan-steps{grid-template-columns:1fr;gap:16px;}
+  .plan-step{grid-template-rows:auto;padding:14px 16px 16px;row-gap:4px;column-gap:12px;}
+  .plan-step:not(:last-child)::after{left:32px;top:100%;width:3px;height:16px;margin:0;}
+  .plan-step h3{font-size:16px;}
+  .plan-step p{font-size:15.5px;grid-column:2;}
+  .guide-stats{grid-template-columns:1fr;}
+  .guide-stats .cr-stat{grid-template-columns:54px 1fr auto;}
+}
+@media (max-width:600px){
+  .story{padding:54px 22px;}
+  .story-h{font-size:27px;line-height:1.22;}
+  .story-cta{width:100%;white-space:normal;text-wrap:balance;padding:13px 18px;}
+  .story-cta svg{display:none;}
+  .hero-btns .story-cta{align-self:stretch;}
+  .hl-br{display:none;}
+  #modal-tenants{padding:14px;}
+  .bf-box{padding:40px 18px 24px;max-height:90vh;}
+  #bf-title{font-size:min(18px,4.8vw);margin-bottom:16px;}
+  .bf-logo{height:76px;margin:-14px 0 2px;}
+  .bf-list li{min-height:50px;padding:8px 10px;}
+  .bf-list{--per:2;row-gap:12px;--s:.7;margin-bottom:18px;}
+  #live-build .lb-title{font-size:25px;}
+  #live-build .lb-title .lb-dot{width:10px;height:10px;margin-right:10px;}
+  #sprc .stakes-p{font-size:19px;}
+}
+.mobile-menu .story-cta{color:#fff;text-align:center;padding:13px 18px;margin-top:4px;}
 </style>
 <link rel="stylesheet" href="/css/buttons.css?v=1">
 </head>
@@ -1623,7 +1762,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
     <button class="nav-signin b3 b3-quiet b3-sm" onclick="window.location.href='https://app.skyrisepro.ai/command-center.html'">SIGN IN</button>
     <button class="nav-signup b3 b3-quiet b3-sm" onclick="openModal('signup')">SIGN UP</button>
     <a href="demo.html" class="nav-demo-btn b3 b3-quiet b3-sm"><span class="play">▶</span> DEMO</a>
-    <a href="#" onclick="openModal('cre-iq');return false;" class="nav-get-started b3 b3-dark b3-sm">GET STARTED</a>
+    <button type="button" onclick="openModal('booking')" class="nav-get-started b3 b3-sm">BOOK A 15-MINUTE TI STRATEGY CALL</button>
   </div>
   <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -1638,7 +1777,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   <a href="demo.html" onclick="closeMobile()">▶ DEMO</a>
   <button onclick="window.location.href='https://app.skyrisepro.ai/command-center.html'">SIGN IN</button>
   <button onclick="openModal('signup');closeMobile()">SIGN UP</button>
-  <a href="#" onclick="openModal('cre-iq');closeMobile();return false;">GET STARTED →</a>
+  <button type="button" class="story-cta b3" onclick="openModal('booking');closeMobile()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
   <a href="https://app.skyrisepro.ai" onclick="closeMobile()">SWITCH TO APP →</a>
 </div>
 
@@ -2045,6 +2184,22 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   </div>
 </div>
 
+<!-- ── TENANT LOGOS (opens from the 40+ box) ─────────────── -->
+<div class="modal-overlay" id="modal-tenants" role="dialog" aria-modal="true" aria-labelledby="bf-title" onclick="if(event.target===this)bfClose()" onkeydown="if(event.key==='Escape')bfClose()">
+  <div class="bf-box">
+    <button type="button" class="modal-close" aria-label="Close" onclick="bfClose()">&times;</button>
+    <img class="bf-logo" src="skyrise-logo-hud.png" alt="Skyrise Pro">
+    <h2 class="hl-head hl-dark" id="bf-title"><span class="nb">Some of the 40+ projects in</span> <br><span class="hl-blend nb">New York and Orlando.</span></h2>
+    <ul class="bf-list" tabindex="0" aria-label="Tenants"><li><img src="assets/tenants/chipotle.svg" alt="Chipotle" style="--h:56" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/att.svg" alt="AT&amp;T" style="--h:44" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/verizon.svg" alt="Verizon" style="--h:28" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/spectrum.svg" alt="Spectrum" style="--h:27" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/planet-fitness.svg" alt="Planet Fitness" style="--h:50" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/pure-barre.png" alt="Pure Barre" style="--h:24" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/ihop.svg" alt="IHOP" style="--h:52" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/7-eleven.svg" alt="7-Eleven" style="--h:52" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/pret.svg" alt="Pret A Manger" style="--h:42" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/rainbow.svg" alt="Rainbow" style="--h:32" fetchpriority="low" decoding="async"></li></ul>
+    <button type="button" class="story-cta b3" onclick="bfClose();openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
+  </div>
+</div>
+<script>
+var bfFrom=null;
+function bfOpen(el){bfFrom=el;openModal('tenants');document.querySelector('#modal-tenants .modal-close').focus();}
+function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:true});}
+</script>
+
 <!-- ── INTAKE QUESTIONNAIRE MODAL ────────────────────────────── -->
 <div class="modal-overlay" id="modal-intake">
   <div class="intake-box">
@@ -2216,15 +2371,11 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   </svg>
 
   <div class="hero-content">
-    <h1 class="hero-headline">Protect your <span class="hl-co">Rent Commencement Date.</span></h1>
-    <p class="hero-body-line">Court Vision tracks every RFI, submittal and permit from LOI to C.O., and chases whoever holds the ball, so you don&rsquo;t have to.</p>
+    <h1 class="hero-headline">Protect your <span class="hl-co">Rent Commencement <br class="hl-br">&amp;&nbsp;Opening Date.</span></h1>
+    <p class="hero-body-line">One live record for every RFI, submittal, and permit from LOI to <span class="nb">C.O.&mdash;and</span> we chase whoever holds the ball so you don&rsquo;t have to.</p>
     <p class="hero-audience"><span class="ha"><em>BUILT FOR</em> LANDLORDS &amp; PROJECT MANAGERS</span><span class="ha"><em>EASY FOR</em> ARCHITECTS, ENGINEERS &amp; GCS</span></p>
     <div class="hero-btns">
-      <a href="#services" class="hero-btn-cyan b3">SEE HOW IT WORKS <span>→</span></a>
-      <a href="#sprc" class="hero-btn-book b3 b3-quiet">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        GET YOUR FREE RENT&#8209;START RISK MAP
-      </a>
+      <button type="button" class="story-cta b3" onclick="openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
     </div>
   </div>
   <div class="hero-image">
@@ -2265,13 +2416,60 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 </div>
 
 
+
+
+<!-- ── THE STORY (Victor 2026-12-21) ─────────────────────────────
+     The page reads in this order: hero, problem, guide, 3-step plan, the live build
+     as proof, what a slip costs, success. One button throughout: the
+     15-minute TI strategy call. -->
+<!-- 2. The problem -->
+<section id="problem" class="story">
+  <div class="story-inner story-split">
+    <h2 class="story-h hl-head">One stalled submittal shouldn&rsquo;t cost&nbsp;you <span class="hl-blend">a month of rent</span> or a <span class="hl-blend">stalled opening&nbsp;date.</span></h2>
+    <div class="story-copy">
+      <p class="story-p">You know how tenant build-outs slip. An RFI sits in someone&rsquo;s inbox for two weeks, a permit comment gets missed, and nobody agrees on who had the ball.</p>
+      <p class="story-p story-turn">By the time everyone catches up, move-in has slid and free-rent credits are eating the deal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The guide -->
+<section id="guide" class="story story-dark">
+  <div class="story-inner story-split">
+    <div class="story-copy">
+      <h2 class="story-h hl-head hl-dark">Built from the <span class="hl-blend">owner&rsquo;s-rep seat,</span> not a software lab.</h2>
+      <p class="story-p">I&rsquo;ve spent over 20 years managing commercial properties and tenant build-outs in New York and Orlando. Carrying the rent-start date while chasing architects, engineers, and GCs across scattered emails is <span class="nb">exhausting&mdash;and</span> avoidable.</p>
+      <p class="story-p">What if they were really on the same page? <b class="story-turn">One team, one board, one result.</b> Everyone accountable, with less busywork.</p>
+      <button type="button" class="story-cta b3" onclick="openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
+    </div>
+    <div class="cr-stats guide-stats">
+      <div class="cr-stat"><div class="cr-n">20+</div><div class="cr-l">Years in commercial properties and TI</div></div>
+      <button type="button" class="cr-stat bf-open" aria-haspopup="dialog" onclick="bfOpen(this)"><span class="cr-n">40+</span><span class="cr-l">Projects delivered</span><span class="bf-cue">See tenants</span></button>
+      <div class="cr-stat"><div class="cr-n">13M</div><div class="cr-l">Sq ft managed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The plan -->
+<section id="plan" class="story">
+  <div class="story-inner">
+    <h2 class="story-h hl-head">How it works in <span class="hl-blend">three steps</span></h2>
+    <ol class="plan-steps">
+      <li class="plan-step"><span class="plan-n" aria-hidden="true">1</span><h3>Book a <span class="nb">15-minute</span> call.</h3><p>Tell us your build scope, timeline, and lease deadline.</p></li>
+      <li class="plan-step"><span class="plan-n" aria-hidden="true">2</span><h3>We load your job into Court Vision.</h3><p>Every RFI, submittal, permit, and owner goes onto one live board.</p></li>
+      <li class="plan-step"><span class="plan-n" aria-hidden="true">3</span><h3>Protect your C.O. date.</h3><p>We run the clock on what each firm committed to at onboarding, and chase what&rsquo;s late.</p></li>
+    </ol>
+    <button type="button" class="story-cta b3" onclick="openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
+  </div>
+</section>
+
 <!-- ── LIVE BUILD PROOF ───────────────────────────────────────── -->
 <!-- Figures come from the live Court Vision board. To update, edit the four
      .lb-stat values and the .lb-list items below — nothing else depends on them. -->
 <section id="live-build">
   <div class="lb-inner">
-    <div class="lb-tag"><span class="lb-dot"></span>Live Court Vision project</div>
-    <h2 class="lb-h">Base contract executed.</h2>
+    <h2 class="story-h hl-head lb-title"><span class="lb-dot"></span>LIVE <span class="hl-blend">COURT VISION</span> PROJECT</h2>
+    <p class="lb-h">Base contract executed.</p>
     <p class="lb-track">Commercial asset &middot; Orlando &middot; Construction start: June 2026</p>
 
     <div class="rcd" role="group" aria-label="Countdown to commencement: the TCO, from the project record">
@@ -2464,6 +2662,566 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   </div>
 </section>
 
+<!-- 5. What a slip costs: the calculator -->
+<!-- Skyrise Pro: Rent Commencement cost estimator (drop-in block, 2026-12-07)
+     Replaces the homepage section <section id="roi"> ("WHAT IS A SLIPPED TI BUILD COSTING YOUR PROJECT?").
+     Self-contained: every style is scoped under #sprc, every id is prefixed sprc-, the script only touches this block.
+     Fonts: uses the site's Orbitron + Inter (already loaded on skyrisepro.ai). -->
+<section id="sprc" aria-label="Rent Commencement cost estimator">
+<style>
+#sprc{
+  
+  --bg-deep:#f4f8fc; --bg-panel:#ffffff; --bg-sunken:#eef3f9; --bg-sunken-2:#e4ecf5;
+  --border:#d8e2ee; --border-soft:#e6edf5;
+  --text:#0c2245; --text-dim:#4a5d78; --text-faint:#8496ac;
+  
+  --accent:#00c8e8; --accent-soft:rgba(0,200,232,.12); --accent-dim:rgba(0,200,232,.5);
+  --accent-ink:#00c8e8; --accent-on:#04121e; --bar-a:rgba(0,200,232,.5); --bar-b:#00c8e8;
+  --good:#0ea371; --good-soft:rgba(14,163,113,.12);
+  --radius:8px; --radius-lg:14px;
+  --font-display:"Orbitron","Bahnschrift","Segoe UI Semibold",sans-serif;
+  --font-body:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,Menlo,monospace;
+  --shadow:0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20);
+}
+#sprc,#sprc *{box-sizing:border-box;}
+#sprc{margin:0;padding:0;}
+#sprc{
+  background:
+    radial-gradient(1100px 620px at 82% -8%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(0,200,232,.05), transparent 55%),
+    linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb);
+  color:var(--text); font-family:var(--font-body); line-height:1.5;
+  -webkit-font-smoothing:antialiased; 
+  transition:background .4s ease;
+}
+#sprc ::selection{background:var(--accent-soft);}
+#sprc .wrap{max-width:1180px;margin:0 auto;padding:34px 28px 72px;}
+#sprc .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:16px;flex-wrap:wrap;}
+#sprc .brand{display:flex;align-items:center;gap:0;}
+#sprc .brand img{height:54px;width:auto;display:block;}
+#sprc .hh-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.22em;background:url(data:image/png;base64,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) center/contain no-repeat;margin-right:.18em;}
+#sprc .topbar .kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint);}
+#sprc .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;display:flex;align-items:center;gap:10px;}
+#sprc .eyebrow::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+#sprc h1{font-family:var(--font-display);font-size:clamp(29px,4.3vw,46px);font-weight:700;margin:14px 0 12px;letter-spacing:-.01em;text-wrap:balance;max-width:18ch;}
+#sprc h1 em{color:var(--accent-ink);font-style:normal;}
+#sprc h1#sprc-hook{font-family:"Orbitron",var(--font-display);font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:1px;text-transform:uppercase;line-height:1.2;max-width:none;color:#0a2350;}
+#sprc h1#sprc-hook span{color:#0a2350;}
+#sprc .lede{color:var(--text-dim);max-width:64ch;font-size:16px;margin:0 0 6px;}
+#sprc .disclaimer{color:var(--text-faint);font-size:12.5px;max-width:64ch;margin:0 0 34px;}
+#sprc .roles{display:flex;gap:8px;margin:26px 0 38px;flex-wrap:wrap;}
+#sprc .role-btn{
+  font-family:var(--font-body);font-size:13.5px;font-weight:600;
+  padding:11px 17px;border-radius:var(--radius);
+  border:1px solid var(--border);background:var(--bg-panel);color:var(--text-dim);
+  cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:150px;
+}
+#sprc .role-btn span.who{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);letter-spacing:.02em;}
+#sprc .role-btn:hover{border-color:var(--accent-dim);color:var(--text);}
+#sprc .role-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--text);}
+#sprc .role-btn.active span.who{color:var(--accent-ink);}
+#sprc .role-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#sprc .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start;}
+@media (max-width:900px){#sprc .grid{grid-template-columns:1fr;}}
+#sprc .card{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:26px;}
+#sprc .card + .card{margin-top:22px;}
+#sprc .card h2{font-family:var(--font-display);font-size:15px;margin:0 0 22px;letter-spacing:.01em;color:var(--text);}
+#sprc .card h2 .sub{display:block;font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--text-faint);margin-top:3px;letter-spacing:0;}
+#sprc .field{margin-bottom:24px;}
+#sprc .field:last-child{margin-bottom:0;}
+#sprc .field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px;}
+#sprc .field-label{font-size:13.5px;color:var(--text);font-weight:600;}
+#sprc .field-value{font-family:var(--font-mono);font-size:14px;color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+#sprc .field-hint{font-size:11.5px;color:var(--text-faint);margin-top:6px;}
+#sprc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--bg-sunken-2);border-radius:3px;outline:none;margin:0;}
+#sprc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:4px;background:var(--accent);border:2px solid var(--bg-deep);cursor:pointer;box-shadow:0 0 0 1px var(--accent-dim),0 2px 8px rgba(0,0,0,.5);transition:transform .1s;}
+#sprc input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12);}
+#sprc input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:4px;background:var(--accent);border:2px solid var(--bg-deep);cursor:pointer;}
+#sprc input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+#sprc .headline-figure{margin-bottom:22px;}
+#sprc .hf-label{font-size:12.5px;color:var(--text-dim);margin-bottom:6px;}
+#sprc .hf-number{font-family:var(--font-display);font-weight:700;font-size:clamp(38px,5vw,54px);color:var(--accent-ink);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em;}
+#sprc .hf-number small{font-family:var(--font-body);font-size:16px;font-weight:500;color:var(--text-dim);margin-left:6px;}
+#sprc .hf-sub{font-size:13.5px;color:var(--text-dim);margin-top:8px;}
+#sprc .hf-sub b{color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums;}
+#sprc .context-strip{display:block;background:var(--bg-sunken);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:24px;font-size:13px;color:var(--text-dim);}
+#sprc .context-strip b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;}
+#sprc .bars{display:flex;flex-direction:column;gap:16px;}
+#sprc .bar-row{display:grid;grid-template-columns:170px 1fr 96px;align-items:center;gap:12px;}
+#sprc .bar-row .bar-label{font-size:12.5px;color:var(--text-dim);}
+#sprc .bar-track{height:9px;background:var(--bg-sunken-2);border-radius:5px;overflow:hidden;}
+#sprc .bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--bar-a),var(--bar-b));transition:width .25s ease;}
+#sprc .bar-row .bar-val{font-family:var(--font-mono);font-size:12.5px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums;}
+@media (max-width:520px){#sprc .bar-row{grid-template-columns:1fr 84px;}
+#sprc .bar-row .bar-track{grid-column:1 / -1;order:3;}}
+#sprc .chart-wrap{margin-top:6px;}
+#sprc .chart-legend{display:flex;gap:18px;margin-bottom:14px;flex-wrap:wrap;}
+#sprc .chart-legend span{font-size:12px;color:var(--text-dim);display:flex;align-items:center;gap:6px;}
+#sprc .chart-legend .dot{width:8px;height:8px;border-radius:2px;display:inline-block;background:var(--accent);}
+#sprc svg.chart{width:100%;height:auto;overflow:visible;}
+#sprc .axis-label{font-family:var(--font-mono);font-size:10px;fill:var(--text-faint);}
+#sprc .end-label{font-family:var(--font-mono);font-size:11px;fill:var(--accent-ink);font-weight:600;}
+#sprc .cta{margin-top:24px;background:linear-gradient(120deg,var(--bg-panel),var(--bg-sunken));border:1px solid var(--accent-dim);border-radius:var(--radius-lg);padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+#sprc .cta .cta-copy{max-width:52ch;}
+#sprc .cta .cta-copy h3{font-family:var(--font-display);font-size:19px;margin:0 0 6px;color:var(--text);}
+#sprc .cta .cta-copy p{margin:0;font-size:13.5px;color:var(--text-dim);}
+#sprc .cta a.btn{font-family:var(--font-body);font-weight:700;font-size:14px;text-decoration:none;background:var(--accent);color:var(--accent-on);padding:13px 22px;border-radius:var(--radius);white-space:nowrap;transition:transform .12s,box-shadow .12s;box-shadow:0 6px 20px -8px var(--accent-dim);}
+#sprc .cta a.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px var(--accent-dim);}
+#sprc footer{margin-top:34px;color:var(--text-faint);font-size:11.5px;max-width:72ch;}
+#sprc .brandline{font-family:var(--font-mono);letter-spacing:.22em;font-size:11px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px;}
+#sprc .brandline b{color:var(--accent-ink);font-weight:600;}
+@media (prefers-reduced-motion:reduce){#sprc,#sprc *{transition:none !important;}}
+/* ---- embed shell: isolate from site styles, match site section width (1100px) ---- */
+#sprc{display:block;position:relative;text-align:left;text-transform:none;letter-spacing:normal;font-size:16px;overflow:hidden;}
+#sprc *{text-transform:none;}
+#sprc h1#sprc-hook{text-transform:uppercase;}
+#sprc h1,#sprc h2,#sprc h3,#sprc p{padding:0;}
+#sprc button{text-transform:none;letter-spacing:normal;line-height:1.3;}
+#sprc footer{background:none;border:0;padding:0;}
+#sprc .wrap{max-width:1100px;padding:60px 60px 70px;}
+#sprc .eyebrow{justify-content:center;}
+#sprc h1#sprc-hook{text-align:center;margin-left:auto;margin-right:auto;}
+#sprc .lede,#sprc .disclaimer{text-align:center;margin-left:auto;margin-right:auto;}
+#sprc .roles{justify-content:center;}
+#sprc .card h2{font-family:"Inter",var(--font-body);font-size:16px;font-weight:700;}
+#sprc .hf-number{font-family:"Inter",var(--font-body);font-weight:800;}
+#sprc .cta .cta-copy h3{font-family:"Inter",var(--font-body);font-weight:800;}
+/* ---- phones ---- */
+@media (max-width:700px){
+  #sprc .wrap{padding:40px 18px 48px;}
+  #sprc h1#sprc-hook{font-size:22px;letter-spacing:.5px;}
+  #sprc .lede{font-size:15px;}
+  #sprc .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 26px;}
+  #sprc .role-btn{min-width:0;width:100%;padding:10px 12px;font-size:13px;}
+  #sprc .grid{grid-template-columns:1fr;gap:16px;}
+  #sprc .card{padding:18px 16px;}
+  #sprc .card + .card{margin-top:16px;}
+  #sprc .field-label{font-size:14px;}
+  #sprc .field-value{font-size:14px;}
+  #sprc .field-hint{font-size:12.5px;}
+  #sprc .hf-number{font-size:40px;}
+  #sprc .hf-sub,#sprc .context-strip{font-size:14px;}
+  #sprc .bar-row{grid-template-columns:1fr 92px;}
+  #sprc .bar-row .bar-track{grid-column:1 / -1;order:3;}
+  #sprc .bar-row .bar-label,#sprc .bar-row .bar-val{font-size:13px;}
+  #sprc .cta{flex-direction:column;align-items:stretch;padding:20px 18px;}
+  #sprc .cta a.btn{text-align:center;white-space:normal;}
+  #sprc input[type=range]{height:6px;}
+  #sprc input[type=range]::-webkit-slider-thumb{width:24px;height:24px;}
+  #sprc input[type=range]::-moz-range-thumb{width:22px;height:22px;}
+}
+
+#sprc[data-role="dev"] #sprc-controls{--text:#0c2245;--text-dim:#3f526d;--text-faint:#5f718b;--bg-sunken-2:#c5cfdb;--bg-deep:#0c2245;--accent:#00c8e8;--accent-ink:#007f99;--accent-dim:rgba(0,200,232,.6);background:#e4e9f0;border-color:#d3dbe5;color:#0c2245;}
+/* Headline: the PROTECT line is navy on every role, a second color apart from the COSTING line (Victor 2026-12-07) */
+#sprc h1#sprc-hook span span{color:#0c2245;}
+/* Headline: the PROTECT line stays on one line, centered under the first; the headline scales down just enough to fit (Victor 2026-12-07) */
+@media (min-width:701px){
+  #sprc .wrap{container-type:inline-size;}
+  #sprc h1#sprc-hook{font-size:min(40px,3.95cqi);}
+  #sprc h1#sprc-hook span span{white-space:nowrap;}
+}
+/* Landlord view: navy slider knobs, numbers and graph shading (Victor 2026-12-07) */
+#sprc[data-role="ll"] input[type=range]::-webkit-slider-thumb{background:#0c2245;box-shadow:0 0 0 1px rgba(12,34,69,.5),0 2px 8px rgba(12,34,69,.35);}
+#sprc[data-role="ll"] input[type=range]::-moz-range-thumb{background:#0c2245;}
+#sprc[data-role="ll"] .field-value,#sprc[data-role="ll"] .hf-number,#sprc[data-role="ll"] .hf-sub b{color:#0c2245;}
+#sprc[data-role="ll"] .end-label{fill:#0c2245;}
+/* Landlord graph shading: light sky blue like the selected Landlord button (Victor 2026-12-07) */
+#sprc[data-role="ll"] #sprc-grad-top,#sprc[data-role="ll"] #sprc-grad-bot{stop-color:#00c8e8;}
+#sprc[data-role="ll"] #sprc-grad-top{stop-opacity:.18;}
+#sprc[data-role="ll"] #sprc-grad-bot{stop-opacity:.06;}
+/* Footer sits in the left column, centered under the sliders, beside the chart (Victor 2026-12-07); phones keep it at the bottom */
+#sprc footer{text-align:center;margin-left:auto;margin-right:auto;}
+@media (min-width:901px){
+  #sprc .grid{grid-template-rows:auto 1fr;}
+  #sprc .grid > #sprc-controls{grid-column:1;grid-row:1;}
+  #sprc .grid > div:nth-child(2){grid-column:2;grid-row:1 / span 2;}
+  #sprc .grid > footer{grid-column:1;grid-row:2;align-self:start;margin-top:12px;}
+}
+</style>
+<div class="wrap">
+
+  <div class="stakes">
+    <h2 class="story-h hl-head">What a slipped build <span class="hl-blend">actually costs.</span></h2>
+    <p class="stakes-p">Every 15 days past the deadline can trigger <b>$38,634.92</b> in free-rent <span class="nb">credits&mdash;and</span> over <b>$154,000</b> at 60 days.</p>
+    <p class="stakes-src">Those are the terms of the signed lease on the live build above. Your lease sets your own.</p>
+  </div>
+
+  <div class="eyebrow" id="sprc-eyebrow">🏢 For the Landlord / Developer</div>
+  <h1 id="sprc-hook">Now run your own numbers.</h1>
+  <p class="lede" id="sprc-lede">Your build-out, your numbers. This is the rent and carrying cost a delay actually takes off the table.</p>
+  <p class="disclaimer">Illustrative estimate only, built from the assumptions shown next to each slider. Actual numbers vary by project, team, and how the work is run. No pricing here — that's a conversation for the walkthrough.</p>
+
+  <div class="roles" role="group" aria-label="Choose your role">
+    <button class="role-btn active b3 b3-quiet b3-sm" data-role="ll">🏢 Landlord<span class="who">You own the building</span></button>
+    <button class="role-btn b3 b3-quiet b3-sm" data-role="dev">🏗️ Developer<span class="who">You build to lease or sell</span></button>
+    <button class="role-btn b3 b3-quiet b3-sm" data-role="ae">📐 Architect / Engineer<span class="who">You design &amp; certify it</span></button>
+    <button class="role-btn b3 b3-quiet b3-sm" data-role="gc"><span class="hh-icon" aria-hidden="true"></span>General Contractor<span class="who">You run the build</span></button>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="sprc-controls">
+      <h2 id="sprc-controls-title">Your operation<span class="sub">Move any slider — everything on the right recalculates instantly.</span></h2>
+      <div id="sprc-fields"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>What it's costing you<span class="sub">Based on the sliders on the left.</span></h2>
+        <div class="headline-figure">
+          <div class="hf-label" id="sprc-hf-label">Cost of the dropped ball</div>
+          <div class="hf-number"><span id="sprc-out-headline">$0</span><small id="sprc-out-unit">/ month</small></div>
+          <div class="hf-sub" id="sprc-out-sub"></div>
+        </div>
+        <div class="context-strip" id="sprc-context-strip" style="display:none"></div>
+        <div class="bars" id="sprc-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="sprc-chart-title">12-month cost of doing nothing<span class="sub" id="sprc-chart-sub">Cumulative — every month it keeps adding up.</span></h2>
+        <div class="chart-legend"><span><i class="dot"></i><span id="sprc-chart-legend-text">Cumulative cost</span></span></div>
+        <div class="chart-wrap">
+          <svg class="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Cumulative cost chart">
+            <path id="sprc-area-fill" d="" stroke="none"/>
+            <path id="sprc-area-line" d="" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle id="sprc-end-dot" cx="0" cy="0" r="4" stroke="var(--bg-panel)" stroke-width="2" style="display:none"/>
+            <text id="sprc-end-text" class="end-label" x="0" y="0" style="display:none"></text>
+            <text id="sprc-x0" class="axis-label" x="8" y="236">0</text>
+            <text id="sprc-xmid" class="axis-label" x="320" y="236" text-anchor="middle"></text>
+            <text id="sprc-xend" class="axis-label" x="632" y="236" text-anchor="end"></text>
+            <defs><linearGradient id="sprc-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="sprc-grad-top" offset="0%" stop-opacity="0.30"/>
+              <stop id="sprc-grad-bot" offset="100%" stop-opacity="0"/>
+            </linearGradient></defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cta">
+        <div class="cta-copy">
+          <h3 id="sprc-cta-h">Catch the ball before it costs you this.</h3>
+          <p>Skyrise Pro is the AI that flags the slip, chases the answer, and keeps every stakeholder on the same page — automatically. See it on a real build-out.</p>
+        </div>
+        <a class="btn b3" href="https://skyrisepro.ai" target="_blank" rel="noopener" onclick="if(typeof openModal==='function'){event.preventDefault();openModal('booking');}">BOOK A 15-MINUTE TI STRATEGY CALL</a>
+      </div>
+    </div>
+    <footer>
+      <div class="brandline">Every TI build, documented from LOI to <b>Certificate of Occupancy.</b></div>
+      Every number above is generated live from the sliders — nothing here is a fixed claim or a real client figure. For a plan built around your actual numbers, that's what the walkthrough is for.
+    </footer>
+  </div>
+</div>
+
+<script>
+
+(function(){
+  var root=document.getElementById('sprc'); if(!root) return;
+  var money = function(n, dec){ return '$' + Math.round(n).toLocaleString('en-US', {minimumFractionDigits: dec||0, maximumFractionDigits: dec||0}); };
+  var moneyK = function(n){ return n >= 1000 ? '$' + (n/1000).toFixed(n>=10000?0:1) + 'k' : '$' + Math.round(n); };
+
+  // Per-role theme. Updated 2026-12-07 (Victor): every role uses the same white/light theme;
+  // each stakeholder keeps its own accent: LL cyan, Developer navy + cyan, Architect/Engineer yellow + red, GC orange.
+  var THEMES = {
+    ll: { light:true, accent:'#00c8e8', accentSoft:'rgba(0,200,232,.12)', accentDim:'rgba(0,200,232,.5)', accentInk:'#00c8e8', accentOn:'#04121e', barA:'rgba(0,200,232,.5)', barB:'#00c8e8',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(0,200,232,.10), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+    dev: { light:true, accent:'#0c2245', accentSoft:'rgba(12,34,69,.08)', accentDim:'rgba(12,34,69,.5)', accentInk:'#0099b8', accentOn:'#ffffff', barA:'rgba(0,200,232,.55)', barB:'#0c2245',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(0,200,232,.09), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+    ae: { light:true, accent:'#f5b400', accentSoft:'rgba(245,180,0,.14)', accentDim:'rgba(245,180,0,.6)', accentInk:'#d62828', accentOn:'#0c2245', barA:'#f5b400', barB:'#d62828',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(245,180,0,.12), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+    gc: { light:true, accent:'#f7841f', accentSoft:'rgba(247,132,31,.12)', accentDim:'rgba(247,132,31,.5)', accentInk:'#d9620a', accentOn:'#0c2245', barA:'rgba(247,132,31,.5)', barB:'#f7841f',
+      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(247,132,31,.10), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
+      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
+  };
+  var LOGO_LIGHT='', LOGO_DARK='';
+
+  var ROLES = {
+    gc: {
+      eyebrow:'<span class="hh-icon" aria-hidden="true"></span> For the General Contractor',
+      hook:'What\'s the <em>dropped ball</em> costing you on every job?',
+      lede:'Move the sliders to how you actually run jobs. The number updates live — this is your own math, not a sales claim.',
+      hfLabel:'Cost of the dropped ball',
+      unit:'/ month',
+      fields:[
+        {id:'jobs', label:'Active jobs running at once', min:1, max:25, step:1, value:8, fmt:function(v){return v+(v==1?' job':' jobs');}},
+        {id:'hours', label:'Hours/week per job chasing status &amp; follow-ups', min:0.5, max:8, step:0.5, value:3, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'Chasing subs for status, re-sending the same update, hunting a signature.'},
+        {id:'rate', label:'Loaded value of that time (PM / office)', min:35, max:150, step:5, value:65, fmt:function(v){return '$'+v+'/hr';}},
+        {id:'drops', label:'Dropped balls a month that turn into rework or delay', min:0, max:20, step:1, value:4, fmt:function(v){return v+'/mo';}, hint:'A missed RFI, a late change order, a slip nobody flagged in time.'},
+        {id:'avg', label:'Average cost when one actually lands', min:250, max:12000, step:50, value:1800, fmt:function(v){return money(v);}}
+      ],
+      compute:function(v){
+        var admin = v.jobs * v.hours * 4.33 * v.rate;
+        var drop  = v.drops * v.avg;
+        var total = admin + drop;
+        return {
+          headline: total, unit:'/ month',
+          sub:'Roughly <b>'+money(total*12)+'</b> a year across your current jobs.',
+          context:'',
+          bars:[
+            {label:'Admin &amp; chasing time', value:admin},
+            {label:'Rework &amp; delay from drops', value:drop}
+          ],
+          chart:{ title:'12-month cost of doing nothing', sub:'Cumulative — every month it keeps adding up.', legend:'Cumulative cost', xlabel:'months', xmax:12,
+                  points:(function(){var p=[];for(var m=0;m<=12;m++)p.push(m*total);return p;})() },
+          ctaH:'Catch the ball before it costs you '+money(total)+'/mo.'
+        };
+      }
+    },
+    ae: {
+      eyebrow:'📐 For the Architect / Engineer',
+      hook:'Every unanswered <em>RFI</em> is a design hour you\'ll never bill.',
+      lede:'Set it to how your studio actually runs. The number is billable time and rework you\'re absorbing — your own math.',
+      hfLabel:'Billable value you\'re absorbing',
+      unit:'/ month',
+      fields:[
+        {id:'rfis', label:'Open RFIs / submittals per project', min:5, max:120, step:1, value:30, fmt:function(v){return v+'';}},
+        {id:'turn', label:'Average days to get an answer back', min:1, max:30, step:1, value:9, fmt:function(v){return v+(v==1?' day':' days');}, hint:'Days a decision sits unanswered while your team waits.'},
+        {id:'chase', label:'Billable hrs/week chasing answers &amp; re-issuing markups', min:1, max:20, step:0.5, value:6, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'Your team\'s total hours a week chasing answers, across all projects.'},
+        {id:'rate', label:'Your billable rate', min:85, max:300, step:5, value:165, fmt:function(v){return '$'+v+'/hr';}},
+        {id:'rework', label:'Rework hours/month from a late or missed coordination item', min:0, max:40, step:1, value:8, fmt:function(v){return v+' hrs';}}
+      ],
+      compute:function(v){
+        var chase = v.chase * 4.33 * v.rate;                  // the hours entered, no multiplier
+        var rework = v.rework * v.rate;
+        var total = chase + rework;
+        var itemDays = v.rfis * v.turn;                       // open items x days each waits
+        return {
+          headline: total, unit:'/ month',
+          sub:'About <b>'+money(total*12)+'</b> a year in time you can\'t bill back.',
+          context:'At <b>'+v.rfis+'</b> open items averaging <b>'+v.turn+' days</b>, that\'s <b>'+itemDays.toLocaleString('en-US')+' item-days</b> of open questions on this project.',
+          bars:[
+            {label:'Hours chasing answers', value:chase},
+            {label:'Rework from late coordination', value:rework}
+          ],
+          chart:{ title:'12-month billable value absorbed', sub:'Cumulative — the hours you never get back.', legend:'Cumulative absorbed', xlabel:'months', xmax:12,
+                  points:(function(){var p=[];for(var m=0;m<=12;m++)p.push(m*total);return p;})() },
+          ctaH:'Bill the hours. Stop chasing the answers.'
+        };
+      }
+    },
+    ll: {
+      eyebrow:'🏢 For the Landlord',
+      hook:'Every day your build-out slips is <em>rent</em> you\'ll never get back.',
+      lede:'Your build-out, your numbers. This is the rent and carrying cost a delay actually takes off the table.',
+      hfLabel:'What this slip is costing you',
+      unit:'total',
+      fields:[
+        {id:'sf', label:'Rentable square feet (this build-out)', min:1000, max:150000, step:100, value:31100, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
+        {id:'psf', label:'Base rent, NNN ($/sq ft / year)', min:10, max:90, step:1, value:30, fmt:function(v){return '$'+v+'/sf';}},
+        {id:'delay', label:'Days the build-out is running behind', min:0, max:120, step:1, value:30, fmt:function(v){return v+(v==1?' day':' days');}},
+        {id:'carry', label:'Taxes, insurance &amp; CAM you\'d have billed the tenant (per day)', min:0, max:5000, step:50, value:650, fmt:function(v){return money(v)+'/day';}, hint:'Only costs the tenant would have reimbursed once rent started. If your rent is gross, set this to $0.'}
+      ],
+      compute:function(v){
+        var dailyRent = v.sf * v.psf / 365;
+        var lostRent = dailyRent * v.delay;
+        var carryCost = v.carry * v.delay;
+        var total = lostRent + carryCost;
+        var perWeek = (dailyRent + v.carry) * 7;
+        return {
+          headline: total, unit:'total',
+          sub:'And about <b>'+money(perWeek)+'</b> more for every additional week it slips.',
+          context:'That\'s <b>'+money(dailyRent+v.carry)+'</b> off the table every single day the certificate of occupancy waits.',
+          bars:[
+            {label:'Rent you won\'t collect', value:lostRent},
+            {label:'Carrying cost while you wait', value:carryCost}
+          ],
+          chart:{ title:'What the slip costs as it grows', sub:'Cost climbs with every day the build-out runs behind.', legend:'Cost by days behind', xlabel:'days behind', xmax:Math.max(60, Math.ceil(v.delay*1.5/30)*30),
+                  points:(function(){var xmax=Math.max(60, Math.ceil(v.delay*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push((dailyRent+v.carry)*d);}return p;})() },
+          ctaH:'Protect the rent-commencement date.'
+        };
+      }
+    },
+    dev: {
+      eyebrow:'🏗️ For the Developer',
+      hook:'Every day past <em>rent commencement</em> is rent, interest and free rent you fund.',
+      lede:'Your building, your loan, your numbers. This is what a TI build that slips past rent commencement takes out of your pocket.',
+      hfLabel:'What this slip costs you',
+      unit:'total',
+      fields:[
+        {id:'sf', label:'Leasable square feet (this lease)', min:1000, max:300000, step:500, value:25000, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
+        {id:'psf', label:'Rent you\'re achieving ($/sq ft / year)', min:10, max:90, step:1, value:38, fmt:function(v){return '$'+v+'/sf';}},
+        {id:'slip', label:'Days the TI build slips past the lease delivery date', min:0, max:180, step:1, value:45, fmt:function(v){return v+(v==1?' day':' days');}},
+        {id:'bcost', label:'Build-out cost ($/sq ft)', min:90, max:300, step:5, value:120, fmt:function(v){return '$'+v+'/sf';}, hint:'Loan on the build-out: <b id="sprc-loan-amt"></b> (square feet × build-out cost).'},
+        {id:'irate', label:'Loan interest rate', min:3, max:14, step:0.25, value:8, fmt:function(v){return v.toFixed(2)+'%';}, hint:'Extra interest assumes your loan payoff or conversion waits for rent to start.'},
+        {id:'free', label:'Free-rent months conceded to the tenant for the delay', min:0, max:6, step:0.5, value:1, fmt:function(v){return v+(v==1?' month':' months');}, hint:'Rent abatement you give up to keep the tenant whole for the late delivery.'}
+      ],
+      compute:function(v){
+        // 2026-12-07 v2: developer view of a slip past rent commencement
+        var dailyRent = v.sf * v.psf / 365;                       // annual rent / 365
+        var lostRent  = Math.max(0, dailyRent * v.slip);          // rent that never starts during the slip
+        var loan      = v.sf * v.bcost;                            // build-out loan = square feet x build-out cost per sq ft (Victor 2026-12-07)
+        var loanEl = document.getElementById('sprc-loan-amt'); if (loanEl) loanEl.textContent = money(loan);
+        var dailyInt  = loan * (v.irate/100) / 365;               // simple daily interest on the loan
+        var interest  = Math.max(0, dailyInt * v.slip);           // extra interest carried during the slip
+        var conceded  = Math.max(0, (v.sf * v.psf / 12) * v.free);// monthly rent x free months conceded
+        var freeRent  = v.slip > 0 ? conceded : 0;                 // nothing is conceded until the date is missed
+        var total = lostRent + interest + freeRent;
+        var CAP = 0.065;                                          // page's illustrative 6.5% cap rate
+        var valueHit = lostRent + freeRent;                       // a one-time loss, dollar for dollar (not a permanent NOI cut)
+        var perDollar = v.sf / CAP;
+        return {
+          headline: total, unit:'total',
+          sub:'And about <b>'+money((dailyRent+dailyInt)*7)+'</b> more for every additional week it slips — rent plus loan interest.',
+          context:'That\'s a one-time hit of about <b>'+money(valueHit)+'</b> to this year\'s NOI. On a sale priced off trailing-12 NOI, a buyer may still discount it — ask your broker. Every extra <b>$1/sf</b> of rent is worth about <b>'+money(perDollar)+'</b> in value at a 6.5% cap.',
+          bars:[
+            {label:'Rent lost during the slip', value:lostRent},
+            {label:'Extra loan interest', value:interest},
+            {label:'Free rent conceded', value:freeRent}
+          ],
+          chart:{ title:'What the slip costs as it grows', sub:'Rent and interest climb every day; the free rent lands once the date is missed.', legend:'Cost by days slipped', xlabel:'days slipped', xmax:Math.max(90, Math.ceil(v.slip*1.5/30)*30),
+                  points:(function(){var xmax=Math.max(90, Math.ceil(v.slip*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push(d>0?(dailyRent+dailyInt)*d+conceded:0);}return p;})() },
+          ctaH:'Hit rent commencement. Keep the rent.'
+        };
+      }
+    }
+  };
+
+  var fieldsEl = document.getElementById('sprc-fields');
+  var current = 'll';
+  var inputs = {};
+
+  function applyTheme(role){
+    var t=THEMES[role], s=root.style, k; root.setAttribute('data-role', role);
+    for(k in t.vars) s.setProperty(k, t.vars[k]);
+    s.setProperty('--accent', t.accent);
+    s.setProperty('--accent-soft', t.accentSoft);
+    s.setProperty('--accent-dim', t.accentDim);
+    s.setProperty('--accent-ink', t.accentInk); s.setProperty('--accent-on', t.accentOn);
+    s.setProperty('--bar-a', t.barA); s.setProperty('--bar-b', t.barB);
+    root.style.background = t.bg;
+    var logo=document.getElementById('sprc-brand-logo'); if(logo) logo.src = t.light ? LOGO_LIGHT : LOGO_DARK;
+    document.getElementById('sprc-area-line').setAttribute('stroke', t.accentInk);
+    document.getElementById('sprc-area-fill').setAttribute('fill', 'url(#sprc-grad)');
+    document.getElementById('sprc-grad-top').setAttribute('stop-color', t.accent);
+    document.getElementById('sprc-grad-bot').setAttribute('stop-color', t.accent);
+    document.getElementById('sprc-end-dot').setAttribute('fill', t.accentInk);
+  }
+
+  function buildFields(role){
+    var r = ROLES[role];
+    fieldsEl.innerHTML = '';
+    inputs = {};
+    r.fields.forEach(function(f){
+      var wrap = document.createElement('div'); wrap.className = 'field';
+      var top = document.createElement('div'); top.className = 'field-top';
+      var lab = document.createElement('span'); lab.className = 'field-label'; lab.innerHTML = f.label;
+      var val = document.createElement('span'); val.className = 'field-value'; val.id = 'sprc-v-'+f.id;
+      top.appendChild(lab); top.appendChild(val);
+      var inp = document.createElement('input');
+      inp.type = 'range'; inp.id = 'sprc-'+f.id; inp.min = f.min; inp.max = f.max; inp.step = f.step; inp.value = f.value;
+      wrap.appendChild(top); wrap.appendChild(inp);
+      if(f.hint){ var h = document.createElement('div'); h.className='field-hint'; h.innerHTML = f.hint; wrap.appendChild(h); }
+      fieldsEl.appendChild(wrap);
+      inputs[f.id] = inp;
+      inp.addEventListener('input', compute);
+    });
+  }
+
+  function readVals(role){
+    var v = {};
+    ROLES[role].fields.forEach(function(f){ v[f.id] = parseFloat(inputs[f.id].value); });
+    return v;
+  }
+
+  function compute(){
+    var r = ROLES[current];
+    var v = readVals(current);
+    // slider value labels
+    r.fields.forEach(function(f){ document.getElementById('sprc-v-'+f.id).textContent = f.fmt(v[f.id]); });
+    var res = r.compute(v);
+
+    document.getElementById('sprc-hf-label').textContent = r.hfLabel;
+    document.getElementById('sprc-out-headline').textContent = money(res.headline);
+    document.getElementById('sprc-out-unit').textContent = res.unit;
+    document.getElementById('sprc-out-sub').innerHTML = res.sub;
+    document.getElementById('sprc-cta-h').textContent = res.ctaH;
+
+    var cs = document.getElementById('sprc-context-strip');
+    if(res.context){ cs.style.display=''; cs.innerHTML = res.context; } else { cs.style.display='none'; }
+
+    // bars
+    var barsEl = document.getElementById('sprc-bars');
+    var maxCat = Math.max.apply(null, res.bars.map(function(b){return b.value;}).concat([1]));
+    barsEl.innerHTML = '';
+    res.bars.forEach(function(b){
+      var row = document.createElement('div'); row.className='bar-row';
+      row.innerHTML = '<span class="bar-label">'+b.label+'</span>'+
+        '<div class="bar-track"><div class="bar-fill" style="width:'+(b.value/maxCat*100)+'%"></div></div>'+
+        '<span class="bar-val">'+money(b.value)+'</span>';
+      barsEl.appendChild(row);
+    });
+
+    // chart labels
+    document.getElementById('sprc-chart-title').firstChild.textContent = res.chart.title;
+    document.getElementById('sprc-chart-sub').textContent = res.chart.sub;
+    document.getElementById('sprc-chart-legend-text').textContent = res.chart.legend;
+    drawChart(res.chart);
+  }
+
+  function drawChart(ch){
+    var W=640,H=240,PAD_L=8,PAD_R=8,PAD_T=18,PAD_B=28;
+    var pts = ch.points, n = pts.length-1;
+    var maxV = Math.max.apply(null, pts.concat([1]));
+    var usableH = H-PAD_T-PAD_B, usableW = W-PAD_L-PAD_R;
+    var xAt=function(i){return PAD_L+(i/n)*usableW;};
+    var yAt=function(val){return PAD_T+usableH-(val/maxV)*usableH;};
+    var line='',i;
+    for(i=0;i<pts.length;i++){ line += (i===0?'M':'L')+xAt(i).toFixed(1)+','+yAt(pts[i]).toFixed(1)+' '; }
+    var fill = line + 'L'+xAt(n).toFixed(1)+','+(PAD_T+usableH).toFixed(1)+' L'+xAt(0).toFixed(1)+','+(PAD_T+usableH).toFixed(1)+' Z';
+    document.getElementById('sprc-area-line').setAttribute('d', line.trim());
+    document.getElementById('sprc-area-fill').setAttribute('d', fill.trim());
+    // end marker
+    var dot=document.getElementById('sprc-end-dot'), txt=document.getElementById('sprc-end-text');
+    dot.style.display=''; dot.setAttribute('cx',xAt(n).toFixed(1)); dot.setAttribute('cy',yAt(pts[n]).toFixed(1));
+    txt.style.display=''; txt.setAttribute('x',(xAt(n)-4).toFixed(1)); txt.setAttribute('y',(yAt(pts[n])-10).toFixed(1)); txt.setAttribute('text-anchor','end');
+    txt.textContent = moneyK(pts[n]);
+    // x axis labels
+    document.getElementById('sprc-xmid').textContent = Math.round(ch.xmax/2)+' '+ch.xlabel;
+    document.getElementById('sprc-xend').textContent = ch.xmax+' '+ch.xlabel;
+  }
+
+  function applyRole(role){
+    current = role;
+    Array.prototype.forEach.call(root.querySelectorAll('.role-btn'), function(b){
+      b.classList.toggle('active', b.dataset.role === role);
+    });
+    var r = ROLES[role];
+    document.getElementById('sprc-eyebrow').innerHTML = r.eyebrow;
+    // document.getElementById('sprc-hook').innerHTML = r.hook;  // header fixed site-wide (Victor 2026-12-07)
+    // Architect / Engineer and General Contractor headline speaks to their client (Victor 2026-12-07); Landlord and Developer keep the shared one
+    var hook = document.getElementById('sprc-hook');
+    if (!hook.dataset.base) hook.dataset.base = hook.innerHTML;
+    hook.innerHTML = (role === 'ae' || role === 'gc')
+      ? 'Now run your client&rsquo;s numbers.'
+      : hook.dataset.base;
+    document.getElementById('sprc-lede').textContent = r.lede;
+    applyTheme(role);
+    buildFields(role);
+    compute();
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('.role-btn'), function(btn){
+    btn.addEventListener('click', function(){ applyRole(btn.dataset.role); });
+  });
+
+  // init — Landlord / Developer is the first/default view
+  applyRole('ll');
+})();
+
+</script>
+</section>
+
+<!-- 6. Success -->
+<section id="success" class="story story-dark">
+  <div class="story-inner">
+    <h2 class="story-h hl-head hl-dark">Know where your <span class="nb">move-in</span> date stands, <span class="hl-blend">every day.</span></h2>
+    <p class="story-p">Clear accountability across landlord, PM, architect, and GC. Every open item has a name and a clock on it, so you can act on a slip early instead of arguing about it later.</p>
+    <button type="button" class="story-cta b3" onclick="openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
+  </div>
+</section>
 
 <!-- ── SERVICES ──────────────────────────────────────────────── -->
 <section id="services">
@@ -2503,7 +3261,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
       </div>
 
-      <!-- RIGHT: the possession board, from the live build at the top of the page.
+      <!-- RIGHT: the possession board, from the live build on this page.
            Every row is a real item from that job — keep it that way. -->
       <div class="services-img-col cs-board-col">
         <div class="cs-board" role="group" aria-label="Who holds the ball — items from the live Court Vision build">
@@ -2624,28 +3382,16 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
 
 
-<!-- ── WHO RUNS THIS / THE RECORD ────────────────────────────── -->
+<!-- ── THE RECORD / FACTS / FAQ ────────────────────────────── -->
 <section id="cred">
   <div class="cr-inner">
     <div class="cr-tabs" role="tablist">
-      <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-who" aria-controls="crpanel-who" aria-selected="true" onclick="crTab('who')">Who runs this</button>
-      <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-rec" aria-controls="crpanel-rec" aria-selected="false" onclick="crTab('rec')">The record you keep</button>
+      <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-rec" aria-controls="crpanel-rec" aria-selected="true" onclick="crTab('rec')">The record you keep</button>
       <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-facts" aria-controls="crpanel-facts" aria-selected="false" onclick="crTab('facts')">Industry facts</button>
       <button class="cr-tab b3 b3-dark b3-sm" role="tab" id="crtab-faq" aria-controls="crpanel-faq" aria-selected="false" onclick="crTab('faq')">FAQ&rsquo;s</button>
     </div>
 
-    <div class="cr-panel" id="crpanel-who" role="tabpanel" aria-labelledby="crtab-who">
-      <p class="cr-lead">This was not built by software people studying construction. It was built by the <b>project manager and owner&rsquo;s representative running the build shown above</b>. Over 20 years managing commercial properties and building operations, and expanding to tenant improvement (TI) projects across NYC (Manhattan, Bx, Queens) and Orlando, where a missed delivery date is not a scheduling inconvenience but a line on somebody&rsquo;s rent roll.</p>
-      <div class="cr-stats">
-        <div class="cr-stat"><div class="cr-n">20+</div><div class="cr-l">Years managing commercial properties</div></div>
-        <div class="cr-stat"><div class="cr-n">40+</div><div class="cr-l">Projects delivered</div></div>
-        <div class="cr-stat"><div class="cr-n">13M</div><div class="cr-l">Sq ft of commercial space managed</div></div>
-        <div class="cr-stat"><div class="cr-n">PM</div><div class="cr-l">and owner&rsquo;s rep &mdash; the seat that carries the date</div></div>
-      </div>
-      <p class="cr-note"><b>Which is why this page shows a real job rather than a case study.</b> The denied electrical review, the <b>34 days two permit reviews sat unmoving</b> &mdash; 26 on plumbing, 8 on electrical &mdash; the credited rent blocks: that is a live lease on a live project, this week. Every feature here exists because something on a jobsite went wrong first, and because someone with the scar tissue to recognise it stayed on the phone until it moved. <b>That is what built this &mdash; the experience to see the slip coming, and the grit to chase it down.</b></p>
-    </div>
-
-    <div class="cr-panel" id="crpanel-rec" role="tabpanel" aria-labelledby="crtab-rec" hidden>
+    <div class="cr-panel" id="crpanel-rec" role="tabpanel" aria-labelledby="crtab-rec">
       <p class="cr-lead">Documented from LOI to Certificate of Occupancy is not a figure of speech. Every project carries a filed record that is built as the work happens, not reconstructed afterwards &mdash; <b>and it is yours, not ours.</b></p>
       <div class="cr-folders">
         <div class="cr-folder">Permits</div>
@@ -2694,7 +3440,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <p class="cr-note cr-a">One price per project, based on the size of your build. No monthly fees, no per-user fees. It is set at signing, change orders don’t move it, and it covers the job from LOI through Certificate of Occupancy. We’ll walk you through it on a short strategy call.</p>
 
       <p class="cr-lead cr-q"><b>Does Skyrise Pro handle RFIs and submittals?</b></p>
-      <p class="cr-note cr-a">Yes — it is the core of what Skyrise Pro does. Every RFI and submittal runs on a clock against the turnaround each firm agreed to; past it, the item reads “Days Past Due” with the firm’s name on it. Each firm ticks Issued, then Received, and every tick records who and when — “Not received” sends it straight back to the sender. Sky emails whoever holds the item until it moves, and the clear time is recorded when it closes. The live build at the top of this page shows its submittals cleared, straight from the record.</p>
+      <p class="cr-note cr-a">Yes — it is the core of what Skyrise Pro does. Every RFI and submittal runs on a clock against the turnaround each firm agreed to; past it, the item reads “Days Past Due” with the firm’s name on it. Each firm ticks Issued, then Received, and every tick records who and when — “Not received” sends it straight back to the sender. Sky emails whoever holds the item until it moves, and the clear time is recorded when it closes. The live build on this page shows its submittals cleared, straight from the record.</p>
 
       <p class="cr-lead cr-q"><b>Who is Skyrise Pro for?</b></p>
       <p class="cr-note cr-a">It is built for landlords and project managers — the people who carry the rent commencement date on a tenant improvement build. It is just as easy for architects, engineers and general contractors: each one gets a live board of what is in their court, so nobody has to learn a new system to keep the job moving.</p>
@@ -2732,7 +3478,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   <div style="text-align:center;padding:0 40px 36px;max-width:820px;margin:0 auto;margin-top:0px;">
     <div class="dash-badge">ACCOUNTABILITY PLATFORM</div>
     <h2 class="dash-title hl-head"><span class="hl-blend">PROJECT TRACKER</span> DASHBOARD</h2>
-    <p class="dash-sub" style="max-width:700px;margin:0 auto;font-size:14px;line-height:1.8;">Track every project from Tenant Improvement Build Out, Capital Project, or Building Improvement — from concept to completion. The only accountability platform that is automated, has an AI agent as your accountability referee, and gives you a real-time visual so you always <strong style="color:#0a1628;">KNOW WHOSE COURT THE BALL IS ON.</strong></p>
+    <p class="dash-sub" style="max-width:700px;margin:0 auto;font-size:14px;line-height:1.8;">Track every Tenant Improvement Build Out or ground-up development from concept to completion. The only accountability platform with a team accountability referee and a <span class="nb">real-time</span> visual, so you always <strong style="color:#0a1628;">KNOW WHOSE COURT THE BALL IS ON.</strong></p>
   </div>
 
   <style>
@@ -2777,7 +3523,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   <!-- HEADER BOX inside the cyan frame -->
   <div class="home-court-header">
     <h2 style="margin:0 0 10px;line-height:0;"><img src="assets/court-vision-logo-3d.svg?v=1" alt="Court Vision" style="display:block;margin:0 auto;width:min(540px,92%);height:auto;"></h2>
-    <p style="font-family:system-ui,sans-serif;font-size:13px;color:rgba(10,22,40,.5);margin:0;">From concept to completion — Tenant Build Outs, Capital and Building Improvements</p>
+    <p style="font-family:system-ui,sans-serif;font-size:13px;color:rgba(10,22,40,.5);margin:0;">From concept to completion — Tenant Build Outs and Ground-Up Development</p>
   </div>
 
   <!-- DARK NAVY SECTION -->
@@ -4042,7 +4788,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
         <div class="kpi-compare">what one slipped block credits</div>
       </div>
     </div>
-    <p class="dash-kpi-src">Figures above are from the live Court Vision build at the top of this page. Charts below are an illustrative model, not measured data.</p>
+    <p class="dash-kpi-src">Figures above are from the live Court Vision build on this page. Charts below are an illustrative model, not measured data.</p>
     <div class="charts-grid">
       <div class="chart-card">
         <div class="chart-title-txt">PM HOURS/WEEK CHASING STATUS — BY BUILD PHASE</div>
@@ -4112,550 +4858,6 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 
 </section>
 
-<!-- Skyrise Pro: Rent Commencement cost estimator (drop-in block, 2026-12-07)
-     Replaces the homepage section <section id="roi"> ("WHAT IS A SLIPPED TI BUILD COSTING YOUR PROJECT?").
-     Self-contained: every style is scoped under #sprc, every id is prefixed sprc-, the script only touches this block.
-     Fonts: uses the site's Orbitron + Inter (already loaded on skyrisepro.ai). -->
-<section id="sprc" aria-label="Rent Commencement cost estimator">
-<style>
-#sprc{
-  
-  --bg-deep:#f4f8fc; --bg-panel:#ffffff; --bg-sunken:#eef3f9; --bg-sunken-2:#e4ecf5;
-  --border:#d8e2ee; --border-soft:#e6edf5;
-  --text:#0c2245; --text-dim:#4a5d78; --text-faint:#8496ac;
-  
-  --accent:#00c8e8; --accent-soft:rgba(0,200,232,.12); --accent-dim:rgba(0,200,232,.5);
-  --accent-ink:#00c8e8; --accent-on:#04121e; --bar-a:rgba(0,200,232,.5); --bar-b:#00c8e8;
-  --good:#0ea371; --good-soft:rgba(14,163,113,.12);
-  --radius:8px; --radius-lg:14px;
-  --font-display:"Orbitron","Bahnschrift","Segoe UI Semibold",sans-serif;
-  --font-body:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,Menlo,monospace;
-  --shadow:0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20);
-}
-#sprc,#sprc *{box-sizing:border-box;}
-#sprc{margin:0;padding:0;}
-#sprc{
-  background:
-    radial-gradient(1100px 620px at 82% -8%, var(--accent-soft), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(0,200,232,.05), transparent 55%),
-    linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb);
-  color:var(--text); font-family:var(--font-body); line-height:1.5;
-  -webkit-font-smoothing:antialiased; 
-  transition:background .4s ease;
-}
-#sprc ::selection{background:var(--accent-soft);}
-#sprc .wrap{max-width:1180px;margin:0 auto;padding:34px 28px 72px;}
-#sprc .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:16px;flex-wrap:wrap;}
-#sprc .brand{display:flex;align-items:center;gap:0;}
-#sprc .brand img{height:54px;width:auto;display:block;}
-#sprc .hh-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.22em;background:url(data:image/png;base64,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) center/contain no-repeat;margin-right:.18em;}
-#sprc .topbar .kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint);}
-#sprc .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;display:flex;align-items:center;gap:10px;}
-#sprc .eyebrow::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);box-shadow:0 0 12px var(--accent);}
-#sprc h1{font-family:var(--font-display);font-size:clamp(29px,4.3vw,46px);font-weight:700;margin:14px 0 12px;letter-spacing:-.01em;text-wrap:balance;max-width:18ch;}
-#sprc h1 em{color:var(--accent-ink);font-style:normal;}
-#sprc h1#sprc-hook{font-family:"Orbitron",var(--font-display);font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:1px;text-transform:uppercase;line-height:1.2;max-width:none;color:#0a2350;}
-#sprc h1#sprc-hook span{color:#0a2350;}
-#sprc .lede{color:var(--text-dim);max-width:64ch;font-size:16px;margin:0 0 6px;}
-#sprc .disclaimer{color:var(--text-faint);font-size:12.5px;max-width:64ch;margin:0 0 34px;}
-#sprc .roles{display:flex;gap:8px;margin:26px 0 38px;flex-wrap:wrap;}
-#sprc .role-btn{
-  font-family:var(--font-body);font-size:13.5px;font-weight:600;
-  padding:11px 17px;border-radius:var(--radius);
-  border:1px solid var(--border);background:var(--bg-panel);color:var(--text-dim);
-  cursor:pointer;transition:border-color .15s,color .15s,background .15s;
-  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:150px;
-}
-#sprc .role-btn span.who{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);letter-spacing:.02em;}
-#sprc .role-btn:hover{border-color:var(--accent-dim);color:var(--text);}
-#sprc .role-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--text);}
-#sprc .role-btn.active span.who{color:var(--accent-ink);}
-#sprc .role-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-#sprc .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start;}
-@media (max-width:900px){#sprc .grid{grid-template-columns:1fr;}}
-#sprc .card{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:26px;}
-#sprc .card + .card{margin-top:22px;}
-#sprc .card h2{font-family:var(--font-display);font-size:15px;margin:0 0 22px;letter-spacing:.01em;color:var(--text);}
-#sprc .card h2 .sub{display:block;font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--text-faint);margin-top:3px;letter-spacing:0;}
-#sprc .field{margin-bottom:24px;}
-#sprc .field:last-child{margin-bottom:0;}
-#sprc .field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px;}
-#sprc .field-label{font-size:13.5px;color:var(--text);font-weight:600;}
-#sprc .field-value{font-family:var(--font-mono);font-size:14px;color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
-#sprc .field-hint{font-size:11.5px;color:var(--text-faint);margin-top:6px;}
-#sprc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--bg-sunken-2);border-radius:3px;outline:none;margin:0;}
-#sprc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:4px;background:var(--accent);border:2px solid var(--bg-deep);cursor:pointer;box-shadow:0 0 0 1px var(--accent-dim),0 2px 8px rgba(0,0,0,.5);transition:transform .1s;}
-#sprc input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12);}
-#sprc input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:4px;background:var(--accent);border:2px solid var(--bg-deep);cursor:pointer;}
-#sprc input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
-#sprc .headline-figure{margin-bottom:22px;}
-#sprc .hf-label{font-size:12.5px;color:var(--text-dim);margin-bottom:6px;}
-#sprc .hf-number{font-family:var(--font-display);font-weight:700;font-size:clamp(38px,5vw,54px);color:var(--accent-ink);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em;}
-#sprc .hf-number small{font-family:var(--font-body);font-size:16px;font-weight:500;color:var(--text-dim);margin-left:6px;}
-#sprc .hf-sub{font-size:13.5px;color:var(--text-dim);margin-top:8px;}
-#sprc .hf-sub b{color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums;}
-#sprc .context-strip{display:block;background:var(--bg-sunken);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:24px;font-size:13px;color:var(--text-dim);}
-#sprc .context-strip b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;}
-#sprc .bars{display:flex;flex-direction:column;gap:16px;}
-#sprc .bar-row{display:grid;grid-template-columns:170px 1fr 96px;align-items:center;gap:12px;}
-#sprc .bar-row .bar-label{font-size:12.5px;color:var(--text-dim);}
-#sprc .bar-track{height:9px;background:var(--bg-sunken-2);border-radius:5px;overflow:hidden;}
-#sprc .bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--bar-a),var(--bar-b));transition:width .25s ease;}
-#sprc .bar-row .bar-val{font-family:var(--font-mono);font-size:12.5px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums;}
-@media (max-width:520px){#sprc .bar-row{grid-template-columns:1fr 84px;}
-#sprc .bar-row .bar-track{grid-column:1 / -1;order:3;}}
-#sprc .chart-wrap{margin-top:6px;}
-#sprc .chart-legend{display:flex;gap:18px;margin-bottom:14px;flex-wrap:wrap;}
-#sprc .chart-legend span{font-size:12px;color:var(--text-dim);display:flex;align-items:center;gap:6px;}
-#sprc .chart-legend .dot{width:8px;height:8px;border-radius:2px;display:inline-block;background:var(--accent);}
-#sprc svg.chart{width:100%;height:auto;overflow:visible;}
-#sprc .axis-label{font-family:var(--font-mono);font-size:10px;fill:var(--text-faint);}
-#sprc .end-label{font-family:var(--font-mono);font-size:11px;fill:var(--accent-ink);font-weight:600;}
-#sprc .cta{margin-top:24px;background:linear-gradient(120deg,var(--bg-panel),var(--bg-sunken));border:1px solid var(--accent-dim);border-radius:var(--radius-lg);padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
-#sprc .cta .cta-copy{max-width:52ch;}
-#sprc .cta .cta-copy h3{font-family:var(--font-display);font-size:19px;margin:0 0 6px;color:var(--text);}
-#sprc .cta .cta-copy p{margin:0;font-size:13.5px;color:var(--text-dim);}
-#sprc .cta a.btn{font-family:var(--font-body);font-weight:700;font-size:14px;text-decoration:none;background:var(--accent);color:var(--accent-on);padding:13px 22px;border-radius:var(--radius);white-space:nowrap;transition:transform .12s,box-shadow .12s;box-shadow:0 6px 20px -8px var(--accent-dim);}
-#sprc .cta a.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px var(--accent-dim);}
-#sprc footer{margin-top:34px;color:var(--text-faint);font-size:11.5px;max-width:72ch;}
-#sprc .brandline{font-family:var(--font-mono);letter-spacing:.22em;font-size:11px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px;}
-#sprc .brandline b{color:var(--accent-ink);font-weight:600;}
-@media (prefers-reduced-motion:reduce){#sprc,#sprc *{transition:none !important;}}
-/* ---- embed shell: isolate from site styles, match site section width (1100px) ---- */
-#sprc{display:block;position:relative;text-align:left;text-transform:none;letter-spacing:normal;font-size:16px;overflow:hidden;}
-#sprc *{text-transform:none;}
-#sprc h1#sprc-hook{text-transform:uppercase;}
-#sprc h1,#sprc h2,#sprc h3,#sprc p{padding:0;}
-#sprc button{text-transform:none;letter-spacing:normal;line-height:1.3;}
-#sprc footer{background:none;border:0;padding:0;}
-#sprc .wrap{max-width:1100px;padding:60px 60px 70px;}
-#sprc .eyebrow{justify-content:center;}
-#sprc h1#sprc-hook{text-align:center;margin-left:auto;margin-right:auto;}
-#sprc .lede,#sprc .disclaimer{text-align:center;margin-left:auto;margin-right:auto;}
-#sprc .roles{justify-content:center;}
-#sprc .card h2{font-family:"Inter",var(--font-body);font-size:16px;font-weight:700;}
-#sprc .hf-number{font-family:"Inter",var(--font-body);font-weight:800;}
-#sprc .cta .cta-copy h3{font-family:"Inter",var(--font-body);font-weight:800;}
-/* ---- phones ---- */
-@media (max-width:700px){
-  #sprc .wrap{padding:40px 18px 48px;}
-  #sprc h1#sprc-hook{font-size:22px;letter-spacing:.5px;}
-  #sprc .lede{font-size:15px;}
-  #sprc .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 26px;}
-  #sprc .role-btn{min-width:0;width:100%;padding:10px 12px;font-size:13px;}
-  #sprc .grid{grid-template-columns:1fr;gap:16px;}
-  #sprc .card{padding:18px 16px;}
-  #sprc .card + .card{margin-top:16px;}
-  #sprc .field-label{font-size:14px;}
-  #sprc .field-value{font-size:14px;}
-  #sprc .field-hint{font-size:12.5px;}
-  #sprc .hf-number{font-size:40px;}
-  #sprc .hf-sub,#sprc .context-strip{font-size:14px;}
-  #sprc .bar-row{grid-template-columns:1fr 92px;}
-  #sprc .bar-row .bar-track{grid-column:1 / -1;order:3;}
-  #sprc .bar-row .bar-label,#sprc .bar-row .bar-val{font-size:13px;}
-  #sprc .cta{flex-direction:column;align-items:stretch;padding:20px 18px;}
-  #sprc .cta a.btn{text-align:center;white-space:normal;}
-  #sprc input[type=range]{height:6px;}
-  #sprc input[type=range]::-webkit-slider-thumb{width:24px;height:24px;}
-  #sprc input[type=range]::-moz-range-thumb{width:22px;height:22px;}
-}
-
-#sprc[data-role="dev"] #sprc-controls{--text:#0c2245;--text-dim:#3f526d;--text-faint:#5f718b;--bg-sunken-2:#c5cfdb;--bg-deep:#0c2245;--accent:#00c8e8;--accent-ink:#007f99;--accent-dim:rgba(0,200,232,.6);background:#e4e9f0;border-color:#d3dbe5;color:#0c2245;}
-/* Headline: the PROTECT line is navy on every role, a second color apart from the COSTING line (Victor 2026-12-07) */
-#sprc h1#sprc-hook span span{color:#0c2245;}
-/* Headline: the PROTECT line stays on one line, centered under the first; the headline scales down just enough to fit (Victor 2026-12-07) */
-@media (min-width:701px){
-  #sprc .wrap{container-type:inline-size;}
-  #sprc h1#sprc-hook{font-size:min(40px,3.95cqi);}
-  #sprc h1#sprc-hook span span{white-space:nowrap;}
-}
-/* Landlord view: navy slider knobs, numbers and graph shading (Victor 2026-12-07) */
-#sprc[data-role="ll"] input[type=range]::-webkit-slider-thumb{background:#0c2245;box-shadow:0 0 0 1px rgba(12,34,69,.5),0 2px 8px rgba(12,34,69,.35);}
-#sprc[data-role="ll"] input[type=range]::-moz-range-thumb{background:#0c2245;}
-#sprc[data-role="ll"] .field-value,#sprc[data-role="ll"] .hf-number,#sprc[data-role="ll"] .hf-sub b{color:#0c2245;}
-#sprc[data-role="ll"] .end-label{fill:#0c2245;}
-/* Landlord graph shading: light sky blue like the selected Landlord button (Victor 2026-12-07) */
-#sprc[data-role="ll"] #sprc-grad-top,#sprc[data-role="ll"] #sprc-grad-bot{stop-color:#00c8e8;}
-#sprc[data-role="ll"] #sprc-grad-top{stop-opacity:.18;}
-#sprc[data-role="ll"] #sprc-grad-bot{stop-opacity:.06;}
-/* Footer sits in the left column, centered under the sliders, beside the chart (Victor 2026-12-07); phones keep it at the bottom */
-#sprc footer{text-align:center;margin-left:auto;margin-right:auto;}
-@media (min-width:901px){
-  #sprc .grid{grid-template-rows:auto 1fr;}
-  #sprc .grid > #sprc-controls{grid-column:1;grid-row:1;}
-  #sprc .grid > div:nth-child(2){grid-column:2;grid-row:1 / span 2;}
-  #sprc .grid > footer{grid-column:1;grid-row:2;align-self:start;margin-top:12px;}
-}
-</style>
-<div class="wrap">
-
-  <div class="eyebrow" id="sprc-eyebrow">🏢 For the Landlord / Developer</div>
-  <h1 id="sprc-hook">WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR PROJECT?<br><span class="hl-blend">PROTECT YOUR RENT COMMENCEMENT?</span></span></h1>
-  <p class="lede" id="sprc-lede">Your build-out, your numbers. This is the rent and carrying cost a delay actually takes off the table.</p>
-  <p class="disclaimer">Illustrative estimate only, built from the assumptions shown next to each slider. Actual numbers vary by project, team, and how the work is run. No pricing here — that's a conversation for the walkthrough.</p>
-
-  <div class="roles" role="group" aria-label="Choose your role">
-    <button class="role-btn active b3 b3-quiet b3-sm" data-role="ll">🏢 Landlord<span class="who">You own the building</span></button>
-    <button class="role-btn b3 b3-quiet b3-sm" data-role="dev">🏗️ Developer<span class="who">You build to lease or sell</span></button>
-    <button class="role-btn b3 b3-quiet b3-sm" data-role="ae">📐 Architect / Engineer<span class="who">You design &amp; certify it</span></button>
-    <button class="role-btn b3 b3-quiet b3-sm" data-role="gc"><span class="hh-icon" aria-hidden="true"></span>General Contractor<span class="who">You run the build</span></button>
-  </div>
-
-  <div class="grid">
-    <div class="card" id="sprc-controls">
-      <h2 id="sprc-controls-title">Your operation<span class="sub">Move any slider — everything on the right recalculates instantly.</span></h2>
-      <div id="sprc-fields"></div>
-    </div>
-
-    <div>
-      <div class="card">
-        <h2>What it's costing you<span class="sub">Based on the sliders on the left.</span></h2>
-        <div class="headline-figure">
-          <div class="hf-label" id="sprc-hf-label">Cost of the dropped ball</div>
-          <div class="hf-number"><span id="sprc-out-headline">$0</span><small id="sprc-out-unit">/ month</small></div>
-          <div class="hf-sub" id="sprc-out-sub"></div>
-        </div>
-        <div class="context-strip" id="sprc-context-strip" style="display:none"></div>
-        <div class="bars" id="sprc-bars"></div>
-      </div>
-
-      <div class="card">
-        <h2 id="sprc-chart-title">12-month cost of doing nothing<span class="sub" id="sprc-chart-sub">Cumulative — every month it keeps adding up.</span></h2>
-        <div class="chart-legend"><span><i class="dot"></i><span id="sprc-chart-legend-text">Cumulative cost</span></span></div>
-        <div class="chart-wrap">
-          <svg class="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Cumulative cost chart">
-            <path id="sprc-area-fill" d="" stroke="none"/>
-            <path id="sprc-area-line" d="" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-            <circle id="sprc-end-dot" cx="0" cy="0" r="4" stroke="var(--bg-panel)" stroke-width="2" style="display:none"/>
-            <text id="sprc-end-text" class="end-label" x="0" y="0" style="display:none"></text>
-            <text id="sprc-x0" class="axis-label" x="8" y="236">0</text>
-            <text id="sprc-xmid" class="axis-label" x="320" y="236" text-anchor="middle"></text>
-            <text id="sprc-xend" class="axis-label" x="632" y="236" text-anchor="end"></text>
-            <defs><linearGradient id="sprc-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop id="sprc-grad-top" offset="0%" stop-opacity="0.30"/>
-              <stop id="sprc-grad-bot" offset="100%" stop-opacity="0"/>
-            </linearGradient></defs>
-          </svg>
-        </div>
-      </div>
-
-      <div class="cta">
-        <div class="cta-copy">
-          <h3 id="sprc-cta-h">Catch the ball before it costs you this.</h3>
-          <p>Skyrise Pro is the AI that flags the slip, chases the answer, and keeps every stakeholder on the same page — automatically. See it on a real build-out.</p>
-        </div>
-        <a class="btn b3" href="https://skyrisepro.ai" target="_blank" rel="noopener" onclick="if(typeof openModal==='function'){event.preventDefault();openModal('booking');}">Book a 15-minute TI strategy call</a>
-      </div>
-    </div>
-    <footer>
-      <div class="brandline">Every TI build, documented from LOI to <b>Certificate of Occupancy.</b></div>
-      Every number above is generated live from the sliders — nothing here is a fixed claim or a real client figure. For a plan built around your actual numbers, that's what the walkthrough is for.
-    </footer>
-  </div>
-</div>
-
-<script>
-
-(function(){
-  var root=document.getElementById('sprc'); if(!root) return;
-  var money = function(n, dec){ return '$' + Math.round(n).toLocaleString('en-US', {minimumFractionDigits: dec||0, maximumFractionDigits: dec||0}); };
-  var moneyK = function(n){ return n >= 1000 ? '$' + (n/1000).toFixed(n>=10000?0:1) + 'k' : '$' + Math.round(n); };
-
-  // Per-role theme. Updated 2026-12-07 (Victor): every role uses the same white/light theme;
-  // each stakeholder keeps its own accent: LL cyan, Developer navy + cyan, Architect/Engineer yellow + red, GC orange.
-  var THEMES = {
-    ll: { light:true, accent:'#00c8e8', accentSoft:'rgba(0,200,232,.12)', accentDim:'rgba(0,200,232,.5)', accentInk:'#00c8e8', accentOn:'#04121e', barA:'rgba(0,200,232,.5)', barB:'#00c8e8',
-      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(0,200,232,.10), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
-      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
-    dev: { light:true, accent:'#0c2245', accentSoft:'rgba(12,34,69,.08)', accentDim:'rgba(12,34,69,.5)', accentInk:'#0099b8', accentOn:'#ffffff', barA:'rgba(0,200,232,.55)', barB:'#0c2245',
-      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(0,200,232,.09), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
-      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
-    ae: { light:true, accent:'#f5b400', accentSoft:'rgba(245,180,0,.14)', accentDim:'rgba(245,180,0,.6)', accentInk:'#d62828', accentOn:'#0c2245', barA:'#f5b400', barB:'#d62828',
-      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(245,180,0,.12), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
-      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
-    gc: { light:true, accent:'#f7841f', accentSoft:'rgba(247,132,31,.12)', accentDim:'rgba(247,132,31,.5)', accentInk:'#d9620a', accentOn:'#0c2245', barA:'rgba(247,132,31,.5)', barB:'#f7841f',
-      bg:'radial-gradient(1100px 620px at 82% -8%, rgba(247,132,31,.10), transparent 60%),linear-gradient(180deg,#ffffff,#f4f8fc 60%,#eef4fb)',
-      vars:{'--bg-deep':'#f4f8fc','--bg-panel':'#ffffff','--bg-sunken':'#eef3f9','--bg-sunken-2':'#e4ecf5','--border':'#d8e2ee','--text':'#0c2245','--text-dim':'#4a5d78','--text-faint':'#8496ac','--shadow':'0 1px 2px rgba(13,40,80,.06),0 18px 40px -24px rgba(13,40,80,.20)'} },
-  };
-  var LOGO_LIGHT='', LOGO_DARK='';
-
-  var ROLES = {
-    gc: {
-      eyebrow:'<span class="hh-icon" aria-hidden="true"></span> For the General Contractor',
-      hook:'What\'s the <em>dropped ball</em> costing you on every job?',
-      lede:'Move the sliders to how you actually run jobs. The number updates live — this is your own math, not a sales claim.',
-      hfLabel:'Cost of the dropped ball',
-      unit:'/ month',
-      fields:[
-        {id:'jobs', label:'Active jobs running at once', min:1, max:25, step:1, value:8, fmt:function(v){return v+(v==1?' job':' jobs');}},
-        {id:'hours', label:'Hours/week per job chasing status &amp; follow-ups', min:0.5, max:8, step:0.5, value:3, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'Chasing subs for status, re-sending the same update, hunting a signature.'},
-        {id:'rate', label:'Loaded value of that time (PM / office)', min:35, max:150, step:5, value:65, fmt:function(v){return '$'+v+'/hr';}},
-        {id:'drops', label:'Dropped balls a month that turn into rework or delay', min:0, max:20, step:1, value:4, fmt:function(v){return v+'/mo';}, hint:'A missed RFI, a late change order, a slip nobody flagged in time.'},
-        {id:'avg', label:'Average cost when one actually lands', min:250, max:12000, step:50, value:1800, fmt:function(v){return money(v);}}
-      ],
-      compute:function(v){
-        var admin = v.jobs * v.hours * 4.33 * v.rate;
-        var drop  = v.drops * v.avg;
-        var total = admin + drop;
-        return {
-          headline: total, unit:'/ month',
-          sub:'Roughly <b>'+money(total*12)+'</b> a year across your current jobs.',
-          context:'',
-          bars:[
-            {label:'Admin &amp; chasing time', value:admin},
-            {label:'Rework &amp; delay from drops', value:drop}
-          ],
-          chart:{ title:'12-month cost of doing nothing', sub:'Cumulative — every month it keeps adding up.', legend:'Cumulative cost', xlabel:'months', xmax:12,
-                  points:(function(){var p=[];for(var m=0;m<=12;m++)p.push(m*total);return p;})() },
-          ctaH:'Catch the ball before it costs you '+money(total)+'/mo.'
-        };
-      }
-    },
-    ae: {
-      eyebrow:'📐 For the Architect / Engineer',
-      hook:'Every unanswered <em>RFI</em> is a design hour you\'ll never bill.',
-      lede:'Set it to how your studio actually runs. The number is billable time and rework you\'re absorbing — your own math.',
-      hfLabel:'Billable value you\'re absorbing',
-      unit:'/ month',
-      fields:[
-        {id:'rfis', label:'Open RFIs / submittals per project', min:5, max:120, step:1, value:30, fmt:function(v){return v+'';}},
-        {id:'turn', label:'Average days to get an answer back', min:1, max:30, step:1, value:9, fmt:function(v){return v+(v==1?' day':' days');}, hint:'Days a decision sits unanswered while your team waits.'},
-        {id:'chase', label:'Billable hrs/week chasing answers &amp; re-issuing markups', min:1, max:20, step:0.5, value:6, fmt:function(v){return v.toFixed(1)+' hrs';}, hint:'Your team\'s total hours a week chasing answers, across all projects.'},
-        {id:'rate', label:'Your billable rate', min:85, max:300, step:5, value:165, fmt:function(v){return '$'+v+'/hr';}},
-        {id:'rework', label:'Rework hours/month from a late or missed coordination item', min:0, max:40, step:1, value:8, fmt:function(v){return v+' hrs';}}
-      ],
-      compute:function(v){
-        var chase = v.chase * 4.33 * v.rate;                  // the hours entered, no multiplier
-        var rework = v.rework * v.rate;
-        var total = chase + rework;
-        var itemDays = v.rfis * v.turn;                       // open items x days each waits
-        return {
-          headline: total, unit:'/ month',
-          sub:'About <b>'+money(total*12)+'</b> a year in time you can\'t bill back.',
-          context:'At <b>'+v.rfis+'</b> open items averaging <b>'+v.turn+' days</b>, that\'s <b>'+itemDays.toLocaleString('en-US')+' item-days</b> of open questions on this project.',
-          bars:[
-            {label:'Hours chasing answers', value:chase},
-            {label:'Rework from late coordination', value:rework}
-          ],
-          chart:{ title:'12-month billable value absorbed', sub:'Cumulative — the hours you never get back.', legend:'Cumulative absorbed', xlabel:'months', xmax:12,
-                  points:(function(){var p=[];for(var m=0;m<=12;m++)p.push(m*total);return p;})() },
-          ctaH:'Bill the hours. Stop chasing the answers.'
-        };
-      }
-    },
-    ll: {
-      eyebrow:'🏢 For the Landlord',
-      hook:'Every day your build-out slips is <em>rent</em> you\'ll never get back.',
-      lede:'Your build-out, your numbers. This is the rent and carrying cost a delay actually takes off the table.',
-      hfLabel:'What this slip is costing you',
-      unit:'total',
-      fields:[
-        {id:'sf', label:'Rentable square feet (this build-out)', min:1000, max:150000, step:100, value:31100, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
-        {id:'psf', label:'Base rent, NNN ($/sq ft / year)', min:10, max:90, step:1, value:30, fmt:function(v){return '$'+v+'/sf';}},
-        {id:'delay', label:'Days the build-out is running behind', min:0, max:120, step:1, value:30, fmt:function(v){return v+(v==1?' day':' days');}},
-        {id:'carry', label:'Taxes, insurance &amp; CAM you\'d have billed the tenant (per day)', min:0, max:5000, step:50, value:650, fmt:function(v){return money(v)+'/day';}, hint:'Only costs the tenant would have reimbursed once rent started. If your rent is gross, set this to $0.'}
-      ],
-      compute:function(v){
-        var dailyRent = v.sf * v.psf / 365;
-        var lostRent = dailyRent * v.delay;
-        var carryCost = v.carry * v.delay;
-        var total = lostRent + carryCost;
-        var perWeek = (dailyRent + v.carry) * 7;
-        return {
-          headline: total, unit:'total',
-          sub:'And about <b>'+money(perWeek)+'</b> more for every additional week it slips.',
-          context:'That\'s <b>'+money(dailyRent+v.carry)+'</b> off the table every single day the certificate of occupancy waits.',
-          bars:[
-            {label:'Rent you won\'t collect', value:lostRent},
-            {label:'Carrying cost while you wait', value:carryCost}
-          ],
-          chart:{ title:'What the slip costs as it grows', sub:'Cost climbs with every day the build-out runs behind.', legend:'Cost by days behind', xlabel:'days behind', xmax:Math.max(60, Math.ceil(v.delay*1.5/30)*30),
-                  points:(function(){var xmax=Math.max(60, Math.ceil(v.delay*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push((dailyRent+v.carry)*d);}return p;})() },
-          ctaH:'Protect the rent-commencement date.'
-        };
-      }
-    },
-    dev: {
-      eyebrow:'🏗️ For the Developer',
-      hook:'Every day past <em>rent commencement</em> is rent, interest and free rent you fund.',
-      lede:'Your building, your loan, your numbers. This is what a TI build that slips past rent commencement takes out of your pocket.',
-      hfLabel:'What this slip costs you',
-      unit:'total',
-      fields:[
-        {id:'sf', label:'Leasable square feet (this lease)', min:1000, max:300000, step:500, value:25000, fmt:function(v){return v.toLocaleString('en-US')+' sf';}},
-        {id:'psf', label:'Rent you\'re achieving ($/sq ft / year)', min:10, max:90, step:1, value:38, fmt:function(v){return '$'+v+'/sf';}},
-        {id:'slip', label:'Days the TI build slips past the lease delivery date', min:0, max:180, step:1, value:45, fmt:function(v){return v+(v==1?' day':' days');}},
-        {id:'bcost', label:'Build-out cost ($/sq ft)', min:90, max:300, step:5, value:120, fmt:function(v){return '$'+v+'/sf';}, hint:'Loan on the build-out: <b id="sprc-loan-amt"></b> (square feet × build-out cost).'},
-        {id:'irate', label:'Loan interest rate', min:3, max:14, step:0.25, value:8, fmt:function(v){return v.toFixed(2)+'%';}, hint:'Extra interest assumes your loan payoff or conversion waits for rent to start.'},
-        {id:'free', label:'Free-rent months conceded to the tenant for the delay', min:0, max:6, step:0.5, value:1, fmt:function(v){return v+(v==1?' month':' months');}, hint:'Rent abatement you give up to keep the tenant whole for the late delivery.'}
-      ],
-      compute:function(v){
-        // 2026-12-07 v2: developer view of a slip past rent commencement
-        var dailyRent = v.sf * v.psf / 365;                       // annual rent / 365
-        var lostRent  = Math.max(0, dailyRent * v.slip);          // rent that never starts during the slip
-        var loan      = v.sf * v.bcost;                            // build-out loan = square feet x build-out cost per sq ft (Victor 2026-12-07)
-        var loanEl = document.getElementById('sprc-loan-amt'); if (loanEl) loanEl.textContent = money(loan);
-        var dailyInt  = loan * (v.irate/100) / 365;               // simple daily interest on the loan
-        var interest  = Math.max(0, dailyInt * v.slip);           // extra interest carried during the slip
-        var conceded  = Math.max(0, (v.sf * v.psf / 12) * v.free);// monthly rent x free months conceded
-        var freeRent  = v.slip > 0 ? conceded : 0;                 // nothing is conceded until the date is missed
-        var total = lostRent + interest + freeRent;
-        var CAP = 0.065;                                          // page's illustrative 6.5% cap rate
-        var valueHit = lostRent + freeRent;                       // a one-time loss, dollar for dollar (not a permanent NOI cut)
-        var perDollar = v.sf / CAP;
-        return {
-          headline: total, unit:'total',
-          sub:'And about <b>'+money((dailyRent+dailyInt)*7)+'</b> more for every additional week it slips — rent plus loan interest.',
-          context:'That\'s a one-time hit of about <b>'+money(valueHit)+'</b> to this year\'s NOI. On a sale priced off trailing-12 NOI, a buyer may still discount it — ask your broker. Every extra <b>$1/sf</b> of rent is worth about <b>'+money(perDollar)+'</b> in value at a 6.5% cap.',
-          bars:[
-            {label:'Rent lost during the slip', value:lostRent},
-            {label:'Extra loan interest', value:interest},
-            {label:'Free rent conceded', value:freeRent}
-          ],
-          chart:{ title:'What the slip costs as it grows', sub:'Rent and interest climb every day; the free rent lands once the date is missed.', legend:'Cost by days slipped', xlabel:'days slipped', xmax:Math.max(90, Math.ceil(v.slip*1.5/30)*30),
-                  points:(function(){var xmax=Math.max(90, Math.ceil(v.slip*1.5/30)*30);var p=[];var steps=12;for(var i=0;i<=steps;i++){var d=xmax*i/steps;p.push(d>0?(dailyRent+dailyInt)*d+conceded:0);}return p;})() },
-          ctaH:'Hit rent commencement. Keep the rent.'
-        };
-      }
-    }
-  };
-
-  var fieldsEl = document.getElementById('sprc-fields');
-  var current = 'll';
-  var inputs = {};
-
-  function applyTheme(role){
-    var t=THEMES[role], s=root.style, k; root.setAttribute('data-role', role);
-    for(k in t.vars) s.setProperty(k, t.vars[k]);
-    s.setProperty('--accent', t.accent);
-    s.setProperty('--accent-soft', t.accentSoft);
-    s.setProperty('--accent-dim', t.accentDim);
-    s.setProperty('--accent-ink', t.accentInk); s.setProperty('--accent-on', t.accentOn);
-    s.setProperty('--bar-a', t.barA); s.setProperty('--bar-b', t.barB);
-    root.style.background = t.bg;
-    var logo=document.getElementById('sprc-brand-logo'); if(logo) logo.src = t.light ? LOGO_LIGHT : LOGO_DARK;
-    document.getElementById('sprc-area-line').setAttribute('stroke', t.accentInk);
-    document.getElementById('sprc-area-fill').setAttribute('fill', 'url(#sprc-grad)');
-    document.getElementById('sprc-grad-top').setAttribute('stop-color', t.accent);
-    document.getElementById('sprc-grad-bot').setAttribute('stop-color', t.accent);
-    document.getElementById('sprc-end-dot').setAttribute('fill', t.accentInk);
-  }
-
-  function buildFields(role){
-    var r = ROLES[role];
-    fieldsEl.innerHTML = '';
-    inputs = {};
-    r.fields.forEach(function(f){
-      var wrap = document.createElement('div'); wrap.className = 'field';
-      var top = document.createElement('div'); top.className = 'field-top';
-      var lab = document.createElement('span'); lab.className = 'field-label'; lab.innerHTML = f.label;
-      var val = document.createElement('span'); val.className = 'field-value'; val.id = 'sprc-v-'+f.id;
-      top.appendChild(lab); top.appendChild(val);
-      var inp = document.createElement('input');
-      inp.type = 'range'; inp.id = 'sprc-'+f.id; inp.min = f.min; inp.max = f.max; inp.step = f.step; inp.value = f.value;
-      wrap.appendChild(top); wrap.appendChild(inp);
-      if(f.hint){ var h = document.createElement('div'); h.className='field-hint'; h.innerHTML = f.hint; wrap.appendChild(h); }
-      fieldsEl.appendChild(wrap);
-      inputs[f.id] = inp;
-      inp.addEventListener('input', compute);
-    });
-  }
-
-  function readVals(role){
-    var v = {};
-    ROLES[role].fields.forEach(function(f){ v[f.id] = parseFloat(inputs[f.id].value); });
-    return v;
-  }
-
-  function compute(){
-    var r = ROLES[current];
-    var v = readVals(current);
-    // slider value labels
-    r.fields.forEach(function(f){ document.getElementById('sprc-v-'+f.id).textContent = f.fmt(v[f.id]); });
-    var res = r.compute(v);
-
-    document.getElementById('sprc-hf-label').textContent = r.hfLabel;
-    document.getElementById('sprc-out-headline').textContent = money(res.headline);
-    document.getElementById('sprc-out-unit').textContent = res.unit;
-    document.getElementById('sprc-out-sub').innerHTML = res.sub;
-    document.getElementById('sprc-cta-h').textContent = res.ctaH;
-
-    var cs = document.getElementById('sprc-context-strip');
-    if(res.context){ cs.style.display=''; cs.innerHTML = res.context; } else { cs.style.display='none'; }
-
-    // bars
-    var barsEl = document.getElementById('sprc-bars');
-    var maxCat = Math.max.apply(null, res.bars.map(function(b){return b.value;}).concat([1]));
-    barsEl.innerHTML = '';
-    res.bars.forEach(function(b){
-      var row = document.createElement('div'); row.className='bar-row';
-      row.innerHTML = '<span class="bar-label">'+b.label+'</span>'+
-        '<div class="bar-track"><div class="bar-fill" style="width:'+(b.value/maxCat*100)+'%"></div></div>'+
-        '<span class="bar-val">'+money(b.value)+'</span>';
-      barsEl.appendChild(row);
-    });
-
-    // chart labels
-    document.getElementById('sprc-chart-title').firstChild.textContent = res.chart.title;
-    document.getElementById('sprc-chart-sub').textContent = res.chart.sub;
-    document.getElementById('sprc-chart-legend-text').textContent = res.chart.legend;
-    drawChart(res.chart);
-  }
-
-  function drawChart(ch){
-    var W=640,H=240,PAD_L=8,PAD_R=8,PAD_T=18,PAD_B=28;
-    var pts = ch.points, n = pts.length-1;
-    var maxV = Math.max.apply(null, pts.concat([1]));
-    var usableH = H-PAD_T-PAD_B, usableW = W-PAD_L-PAD_R;
-    var xAt=function(i){return PAD_L+(i/n)*usableW;};
-    var yAt=function(val){return PAD_T+usableH-(val/maxV)*usableH;};
-    var line='',i;
-    for(i=0;i<pts.length;i++){ line += (i===0?'M':'L')+xAt(i).toFixed(1)+','+yAt(pts[i]).toFixed(1)+' '; }
-    var fill = line + 'L'+xAt(n).toFixed(1)+','+(PAD_T+usableH).toFixed(1)+' L'+xAt(0).toFixed(1)+','+(PAD_T+usableH).toFixed(1)+' Z';
-    document.getElementById('sprc-area-line').setAttribute('d', line.trim());
-    document.getElementById('sprc-area-fill').setAttribute('d', fill.trim());
-    // end marker
-    var dot=document.getElementById('sprc-end-dot'), txt=document.getElementById('sprc-end-text');
-    dot.style.display=''; dot.setAttribute('cx',xAt(n).toFixed(1)); dot.setAttribute('cy',yAt(pts[n]).toFixed(1));
-    txt.style.display=''; txt.setAttribute('x',(xAt(n)-4).toFixed(1)); txt.setAttribute('y',(yAt(pts[n])-10).toFixed(1)); txt.setAttribute('text-anchor','end');
-    txt.textContent = moneyK(pts[n]);
-    // x axis labels
-    document.getElementById('sprc-xmid').textContent = Math.round(ch.xmax/2)+' '+ch.xlabel;
-    document.getElementById('sprc-xend').textContent = ch.xmax+' '+ch.xlabel;
-  }
-
-  function applyRole(role){
-    current = role;
-    Array.prototype.forEach.call(root.querySelectorAll('.role-btn'), function(b){
-      b.classList.toggle('active', b.dataset.role === role);
-    });
-    var r = ROLES[role];
-    document.getElementById('sprc-eyebrow').innerHTML = r.eyebrow;
-    // document.getElementById('sprc-hook').innerHTML = r.hook;  // header fixed site-wide (Victor 2026-12-07)
-    // Architect / Engineer and General Contractor headline speaks to their client (Victor 2026-12-07); Landlord and Developer keep the shared one
-    var hook = document.getElementById('sprc-hook');
-    if (!hook.dataset.base) hook.dataset.base = hook.innerHTML;
-    hook.innerHTML = (role === 'ae' || role === 'gc')
-      ? 'WHAT IS A SLIPPED TI BUILD<br><span>COSTING YOUR CLIENT?<br><span class="hl-blend">PROTECT THEIR RENT COMMENCEMENT?</span></span>'
-      : hook.dataset.base;
-    document.getElementById('sprc-lede').textContent = r.lede;
-    applyTheme(role);
-    buildFields(role);
-    compute();
-  }
-
-  Array.prototype.forEach.call(root.querySelectorAll('.role-btn'), function(btn){
-    btn.addEventListener('click', function(){ applyRole(btn.dataset.role); });
-  });
-
-  // init — Landlord / Developer is the first/default view
-  applyRole('ll');
-})();
-
-</script>
-</section>
 
 <!-- ── TI AUTOMATION WORKFLOW ─────────────────────────────────── -->
 <section id="ti-workflow" class="pipeline-section orange-section" style="background:linear-gradient(to right,#c5e8f5 0%,#d6eef8 38%,#e9f6fd 100%);border-top:2px solid var(--cyan);">
@@ -4835,56 +5037,6 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   <div class="vid-lightbox-title" id="vid-lb-title"></div>
 </div>
 
-<!-- ── DEMO ───────────────────────────────────────────────────── -->
-<!-- Video Vault moved behind sign-in — it lives on the Skyrise Pro admin dashboard only. -->
-<section id="demo-section">
-  <div class="demo-inner">
-    <h2 class="demo-title hl-head hl-dark">WANT TO SEE IT WORK?<br><span class="hl-blend" style="font-size:.75em;">RIGHT NOW.</span></h2>
-    <p class="demo-sub">Let's walk you through one Court Vision build in four parts —<br>the tracker, the automation behind it, a space you can walk, and the film it ends with. Live.</p>
-    <a href="demo.html" class="demo-launch-btn b3">
-      <span class="play-icon">▶</span>
-      SEE IT WORK — 60 SECONDS →
-    </a>
-    <div class="demo-book-wrap" style="margin-top:20px;">
-      <a href="#" onclick="openModal('booking');return false;" class="demo-book-btn b3">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        BOOK A 15-MINUTE TI STRATEGY CALL
-      </a>
-    </div>
-
-    <!-- ── ONE DEMO, FOUR PARTS ── -->
-    <div class="demo-parts-wrap">
-      <div class="demo-parts-label">ONE COURT VISION DEMO · FOUR PARTS</div>
-      <div class="demo-parts">
-        <div class="cs-demo-card demo-part" onclick="document.getElementById('court-demo').scrollIntoView({behavior:'smooth',block:'start'})">
-          <div class="demo-part-num">01</div>
-          <div class="demo-part-name">COURT VISION</div>
-          <p class="demo-part-desc">A tenant build moves from LOI to Certificate of Occupancy — stage by stage, player by player, with Sky calling every steal before it costs a day.</p>
-        </div>
-        <div class="demo-part-arrow" aria-hidden="true">→</div>
-        <div class="cs-demo-card demo-part" onclick="csLaunchDemo('automation')">
-          <div class="demo-part-num">02</div>
-          <div class="demo-part-name">AUTOMATION</div>
-          <p class="demo-part-desc">The same build, behind the board. Lease terms, plans, RFIs, submittals and permits come in, and Court Vision routes each one to whoever holds the ball.</p>
-        </div>
-        <div class="demo-part-arrow" aria-hidden="true">→</div>
-        <div class="cs-demo-card demo-part" role="link" tabindex="0" onclick="location.href='/walkthrough'" onkeydown="if(event.key==='Enter')location.href='/walkthrough'">
-          <div class="demo-part-num">03</div>
-          <div class="demo-part-name">WALK THE BUILD-OUT</div>
-          <p class="demo-part-desc">Step inside a sample suite in 3D: watch it go up stage by stage, walk the rooms and see where each open item sits.</p>
-        </div>
-        <div class="demo-part-arrow" aria-hidden="true">→</div>
-        <div class="cs-demo-card demo-part" onclick="csLaunchDemo('cinematic')">
-          <div class="demo-part-num">04</div>
-          <div class="demo-part-name">CLOSEOUT FILM</div>
-          <p class="demo-part-desc">Photos are taken at every phase of work. At closeout they are cut into one film that showcases the finished construction and the players who built it.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
 <!-- ── PRICING ────────────────────────────────────────────────── -->
 <section id="pricing">
   <div class="pricing-inner">
@@ -5010,7 +5162,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
       <div class="footer-heading">QUICK LINKS</div>
       <ul class="footer-links">
         <li><a href="#dashboard">CASE STUDIES</a></li>
-        <li><a href="#demo-section">BOOK A DEMO</a></li>
+        <li><a href="#" onclick="openModal('booking');return false;">BOOK A DEMO</a></li>
         <li><a href="#" onclick="openSupport();return false;">CONTACT SUPPORT</a></li>
       </ul>
     </div>
@@ -5164,7 +5316,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
    panel keeps whatever display the stylesheet gives it when shown. */
 /* Credibility block tabs - same hidden-property pattern as the job block. */
 function crTab(which){
-  ['who','rec','facts','faq'].forEach(function(k){
+  ['rec','facts','faq'].forEach(function(k){
     var t=document.getElementById('crtab-'+k), p=document.getElementById('crpanel-'+k);
     if(!t||!p) return;
     var on = (k===which);
@@ -6475,7 +6627,7 @@ function skyGetResponseFallback(input){
   if(skyHas(q,['price','cost','how much','pricing','plan','plans','fee','charge','subscription','affordable','cheap','expensive']))
     return "Court Vision is one price per project, based on the size of your build. No monthly fees, no per-user fees, and change orders don't move it. It runs through your rent commencement date, and the pricing section below lists everything it includes. Want me to set up a short strategy call to walk you through it?";
   if(skyHas(q,['trial','free','try','risk','test','no commitment','cancel','guarantee']))
-    return "Court Vision is one fee per project, not a subscription, so the best way to try it is the live demo on this page — one build, start to finish, in about a minute. If you'd rather see it on your own job, I can set up a quick call.";
+    return "Court Vision is one fee per project, not a subscription, so the best way to try it is the live demo — one build, start to finish, in about a minute. Tap Demo in the menu at the top. If you'd rather see it on your own job, I can set up a quick call.";
   if(skyHas(q,['construction','contractor','build','bid','estimat','subcontract','project manag','gc','general contractor']))
     return "Then you already know where builds slip: a submittal waiting on an answer, a permit sitting in review, an inspection nobody scheduled. Court Vision puts every one of those on a board with an owner and a running clock, and I chase the ball so your team doesn't have to. On the build running right now, four dropped balls got caught before they hit the schedule. What have you got coming up?";
   if(skyHas(q,['travel','cruise','vacation','hospitality','booking','itinerary','resort','hotel','restaurant','retail','medical','dental']))
@@ -6489,11 +6641,11 @@ function skyGetResponseFallback(input){
   if(skyHas(q,['how does it work','what do you do','what is skyrise','explain','tell me about','how it works','what exactly']))
     return "Your lease terms, plans, submittals, permit status and field photos all land on one project board. Every item gets an owner and a clock, I alert whoever holds the ball before it sits, and owners and landlords get a plain-language briefing instead of chasing you for status. At closeout, the phase photos become a film of the finished build. Want to watch the demo?";
   if(skyHas(q,['time','hours','save','roi','return','value','worth it','payback','benefit']))
-    return "On a tenant improvement build, the time goes to chasing status — permits, submittals, RFIs and inspections. The TI ROI calculator on this page takes your number of active builds, the hours spent chasing, and the free-rent credit in your lease, and shows what a slipped commencement date would cost. Scroll down and plug in your own numbers.";
+    return "On a tenant improvement build, the time goes to chasing status — permits, submittals, RFIs and inspections. The TI ROI calculator on this page takes your number of active builds, the hours spent chasing, and the free-rent credit in your lease, and shows what a slipped commencement date would cost. Scroll to 'What a slipped build actually costs' and plug in your own numbers.";
   if(skyHas(q,['crm','integrate','connect','tools','software','stack','email','text','sms','alerts']))
     return "Stakeholders don't have to learn anything new — they get an email or a text when something lands in their court, and the board holds the record. Your plans, specs and submittals live in the project vault, and every exchange is logged. Want me to walk you through it on a call?";
   if(skyHas(q,['start','get started','sign up','join','ready','begin','setup','onboard','deploy']))
-    return "Easiest first step is the demo on this page — one build, start to finish. When you're ready for your own, book a 15-minute TI strategy call and we'll scope your build and quote it. Want me to point you to the booking button?";
+    return "Easiest first step is the demo — tap Demo in the menu at the top and watch one build, start to finish. When you're ready for your own, book a 15-minute TI strategy call and we'll scope your build and quote it. Want me to point you to the booking button?";
   if(skyHas(q,['call','talk to someone','speak','contact','human','person','rep','sales','book']))
     return "Absolutely — tap 'Book a 15-minute TI strategy call' on this page. Fifteen minutes on your build with the team, no pressure at all. Have a project coming up you want scoped?";
   if(skyHas(q,['ai','artificial intelligence','bot','agent','smart','gpt','chatgpt','machine learning']))
@@ -6503,9 +6655,9 @@ function skyGetResponseFallback(input){
   if(skyHas(q,['industry','industries','what industries','who do you work with','what businesses']))
     return "We work on commercial tenant improvement build-outs — general contractors, developers, landlords, architects, engineers, project managers and the tenants taking the space. If you're building out commercial space, you're who this was made for.";
   if(skyHas(q,['demo','show me','see it','example','showcase','video','watch']))
-    return "There's a live demo on this page — one Court Vision build in four parts: the tracker, the automation behind it, a sample space you can walk, and the film the job ends with. Scroll to 'Want To See It Work' and press start. I'll narrate it.";
+    return "There's a live demo — one Court Vision build in four parts: the tracker, the automation behind it, a sample space you can walk, and the film the job ends with. Tap Demo in the menu at the top and press start. I'll narrate it.";
   if(skyHas(q,['thank','thanks','appreciate','awesome','great','perfect','sounds good']))
-    return "My pleasure. If you've got a build coming up, the demo on this page is the fastest way to see how it runs — or book a 15-minute TI strategy call and we'll scope yours. I'm right here either way.";
+    return "My pleasure. If you've got a build coming up, the Demo in the menu at the top is the fastest way to see how it runs — or book a 15-minute TI strategy call and we'll scope yours. I'm right here either way.";
   // Public default
   return "Great question. Court Vision tracks a tenant improvement build from the letter of intent to the certificate of occupancy, so every approval has an owner and your rent commencement date stops being a guess. What's your role on commercial build-outs?";
 }

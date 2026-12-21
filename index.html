@@ -1645,7 +1645,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 .bf-logo{display:block;flex:0 0 auto;height:118px;width:auto;margin:-14px 0 8px;filter:drop-shadow(0 0 9px rgba(0,200,232,.45));}
 .bf-list img{display:block;height:calc(var(--h)*var(--s,1)*1px);width:auto;max-width:86%;object-fit:contain;}
 #bf-title{font-family:'Orbitron',sans-serif;font-size:32px;line-height:1.3;letter-spacing:.3px;text-align:center;margin:0 0 30px;text-wrap:balance;}
-.bf-list{list-style:none;margin:0 0 34px;padding:4px 4px 10px;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 16px;overflow-y:auto;min-height:0;--per:5;--s:1;}
+.bf-list{list-style:none;margin:0 0 34px;padding:4px 4px 10px;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 16px;overflow-y:auto;min-height:0;--per:4;--s:1;}
 .bf-list img{flex:none;}
 /* the page is scaled down on laptops, which would shrink 88vh too: undo that so all rows fit */
 @media (min-width:1440px) and (max-width:1599px){.bf-box{max-height:calc(88vh/.78);}}
@@ -2198,7 +2198,7 @@ section#sprc h1#sprc-hook{font-size:28px;letter-spacing:.2px;text-transform:none
     <button type="button" class="modal-close" aria-label="Close" onclick="bfClose()">&times;</button>
     <img class="bf-logo" src="skyrise-logo-hud.png" alt="Skyrise Pro">
     <h2 class="hl-head hl-dark" id="bf-title"><span class="nb">Some of the 40+ projects in</span> <br><span class="hl-blend nb">New York and Orlando.</span></h2>
-    <ul class="bf-list" tabindex="0" aria-label="Tenants"><li><img src="assets/tenants/chipotle.svg" alt="Chipotle" style="--h:56" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/att.svg" alt="AT&amp;T" style="--h:44" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/verizon.svg" alt="Verizon" style="--h:28" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/spectrum.svg" alt="Spectrum" style="--h:27" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/planet-fitness.svg" alt="Planet Fitness" style="--h:50" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/pure-barre.png" alt="Pure Barre" style="--h:24" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/ihop.svg" alt="IHOP" style="--h:52" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/7-eleven.svg" alt="7-Eleven" style="--h:52" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/pret.svg" alt="Pret A Manger" style="--h:42" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/rainbow.svg" alt="Rainbow" style="--h:32" fetchpriority="low" decoding="async"></li></ul>
+    <ul class="bf-list" tabindex="0" aria-label="Tenants"><li><img src="assets/tenants/chipotle.svg" alt="Chipotle" style="--h:56" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/att.svg" alt="AT&amp;T" style="--h:44" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/verizon.svg" alt="Verizon" style="--h:28" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/spectrum.svg" alt="Spectrum" style="--h:27" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/planet-fitness.svg" alt="Planet Fitness" style="--h:50" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/pure-barre.png" alt="Pure Barre" style="--h:24" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/ihop.svg" alt="IHOP" style="--h:52" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/7-eleven.svg" alt="7-Eleven" style="--h:52" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/pret.svg" alt="Pret A Manger" style="--h:42" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/rainbow.svg" alt="Rainbow" style="--h:32" fetchpriority="low" decoding="async"></li><li><img src="assets/tenants/ecs.png" alt="ECS" style="--h:52" fetchpriority="low" decoding="async"></li></ul>
     <button type="button" class="story-cta b3" onclick="bfClose();openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
   </div>
 </div>
@@ -2506,6 +2506,8 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
         .rcd-build video{display:block;width:100%;height:100%;object-fit:cover;}
         /* the drone flight sits over the build-out clip, plays once, and ends on that clip's first frame */
         .rcd-build video.hb-intro{position:absolute;inset:0;}
+        .rcd-build video.hb-intro.back{animation:hbBack .9s ease both;}
+        @keyframes hbBack{from{opacity:0}to{opacity:1}}
         .rcd-build.landed .hb-intro{display:none;}
         .rcd-build:not(.landed):not(.pale) .rcd-build-note{color:#fff;text-shadow:0 1px 3px rgba(6,16,36,.75);}
         .rcd-build-note{position:absolute;left:12px;top:10px;font:600 10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:rgba(10,22,40,.5);pointer-events:none;}
@@ -2555,10 +2557,10 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
     v.muted=true;
     v.poster='/media/buildout-'+size+'-'+(calm?'ready':'start')+'.jpg?v=5';
     v.src='/media/buildout-'+size+'.mp4?v=5';
-    /* the drone flight comes first and plays once; then the build-out clip takes over and loops */
-    var box=v.closest('.rcd-build'), d=document.getElementById('hbIntro'), note=document.getElementById('hbNote'), noteBuild=note.textContent;
+    /* the drone flight comes first; then the build-out clip takes over. Once it reaches "RCD Move-in ready" the story starts over from the flight */
+    var box=v.closest('.rcd-build'), d=document.getElementById('hbIntro'), note=document.getElementById('hbNote'), noteBuild=note.textContent, credit='Illustrative 3D \u00b7 Map data \u00a9 OpenStreetMap contributors';
     var flying=!!d&&!calm;
-    if(flying){ d.muted=true; d.poster='/media/drone-'+size+'-start.jpg?v=2'; d.src='/media/drone-'+size+'.mp4?v=2'; note.textContent='Illustrative 3D \u00b7 Map data \u00a9 OpenStreetMap contributors'; }
+    if(flying){ d.muted=true; d.poster='/media/drone-'+size+'-start.jpg?v=2'; d.src='/media/drone-'+size+'.mp4?v=2'; note.textContent=credit; }
     else box.classList.add('landed');
     var seen=false;
     function cur(){ return flying?d:v; }
@@ -2567,12 +2569,19 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
     function mark(){ var off=cur().paused; b.classList.toggle('paused',off); b.setAttribute('aria-label',off?'Play the build-out':'Pause the build-out'); }
     function land(at){      // hand over to the build-out clip. The flight stays on top until the clip has a picture to show
       if(!flying) return; flying=false; d.pause(); note.textContent=noteBuild;
-      var show=function(){ box.classList.add('landed'); d.removeAttribute('src'); d.load(); };
+      var show=function(){ box.classList.add('landed'); };      // the flight stays loaded for the next round
       var go=function(){ if(at) v.currentTime=at; if(seen&&!stopped) run(v); mark(); paint();
         if(!at&&v.readyState>=2) show(); else { v.addEventListener(at?'seeked':'loadeddata',show,{once:true}); } };
       if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.preload='auto'; v.load(); }
     }
+    function again(){      // the flight fades back in over the finished floor and starts from the top
+      if(flying||calm||!d) return; flying=true; box.classList.remove('landed','pale'); note.textContent=credit;
+      d.classList.remove('back'); void d.offsetWidth; d.classList.add('back');
+      try{ d.currentTime=0; }catch(e){} run(d); mark(); paint();
+      setTimeout(function(){ if(flying){ v.pause(); v.currentTime=0; } },1000);
+    }
     v.addEventListener('play',mark); v.addEventListener('pause',mark);
+    if(d&&!calm) v.addEventListener('timeupdate',function(){ if(!flying&&!v.paused&&v.currentTime>=31.95) again(); });      // 31.95 s = "RCD Move-in ready" done
     if(flying){
       d.addEventListener('play',function(){ v.preload='auto'; mark(); }); d.addEventListener('pause',mark);
       d.addEventListener('timeupdate',function(){ if(flying&&d.currentTime>38.9){ box.classList.add('pale'); note.textContent=noteBuild; } });      // the street is gone, so its credit goes too

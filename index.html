@@ -1632,6 +1632,7 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 .guide-stats{grid-template-columns:459px;justify-content:end;gap:20px;margin:0;}
 .guide-stats .cr-stat{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:16px;box-sizing:border-box;width:100%;min-height:60px;padding:8px 20px;text-align:left;}
 .guide-stats .cr-n{font-size:25px;}
+.guide-stats .guide-cta{width:100%;margin-top:6px;}      /* the strategy-call button sits under the three boxes, as wide as they are */
 .guide-stats .cr-l{font-family:system-ui,sans-serif;font-size:17px;line-height:1.3;letter-spacing:0;text-transform:none;margin:0;}
 .bf-open{appearance:none;cursor:pointer;}
 .bf-open:disabled{cursor:default;}
@@ -2448,12 +2449,12 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
       <h2 class="story-h hl-head hl-dark">Built from the <span class="hl-blend">owner&rsquo;s-rep seat,</span> not a software lab.</h2>
       <p class="story-p">I&rsquo;ve spent over 20 years managing commercial properties and tenant build-outs in New York and Orlando. Carrying the rent-start date while chasing architects, engineers, and GCs across scattered emails is <span class="nb">exhausting&mdash;and</span> avoidable.</p>
       <p class="story-p">What if they were really on the same page? <b class="story-turn">One team, one board, one result.</b> Everyone accountable, with less busywork.</p>
-      <button type="button" class="story-cta b3" onclick="openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
     </div>
     <div class="cr-stats guide-stats">
       <div class="cr-stat"><div class="cr-n">20+</div><div class="cr-l">Years in commercial properties and TI</div></div>
       <button type="button" class="cr-stat bf-open" aria-haspopup="dialog" onclick="bfOpen(this)"><span class="cr-n">40+</span><span class="cr-l">Projects delivered</span><span class="bf-cue">See tenants</span></button>
       <div class="cr-stat"><div class="cr-n">13M</div><div class="cr-l">Sq ft managed</div></div>
+        <button type="button" class="story-cta b3 guide-cta" onclick="openModal('booking')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>BOOK A <span class="nb">15-MINUTE</span> TI STRATEGY CALL</span></button>
     </div>
   </div>
 </section>

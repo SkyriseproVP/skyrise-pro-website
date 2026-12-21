@@ -345,14 +345,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 #hero{min-height:auto;padding-top:168px;padding-bottom:96px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(to right,#c5e8f5 0%,#c5e8f5 20%,#dff2fb 32%,#eef8fd 46%,#ffffff 60%,#ffffff 100%);}
 .hero-circuit{display:none;}
 .hero-circuit-svg{position:absolute;left:0;top:120px;height:100%;width:200px;z-index:0;pointer-events:none;opacity:.18;}
-.hero-content{position:relative;z-index:2;width:100%;max-width:780px;margin:0 auto;padding:16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.hero-content{position:relative;z-index:2;width:100%;max-width:860px;margin:0 auto;padding:16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;}
 /* Navy letters with sky blue and white blended through them (Victor 2026-12-11). The navy edge keeps
    the white part readable on the light hero. */
 .hero-headline .hl-co{color:#0a2350;}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .hero-headline .hl-co{background:linear-gradient(96deg,#0a2350 0%,#0b56a6 12%,#0a9bdc 25%,#00c8e8 38%,#8aeafa 47%,#ffffff 51%,#8aeafa 55%,#00c8e8 64%,#0a9bdc 77%,#0b56a6 89%,#0a2350 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(10,35,80,.6));}
 }
-.hero-headline{font-family:'Orbitron',sans-serif;font-size:clamp(36px,3.75vw,60px);font-weight:900;letter-spacing:.3px;line-height:1.14;color:#0a2350;font-style:normal;margin:0 0 16px;text-align:center;text-transform:none;display:block;width:100%;}
+.hero-headline{font-family:'Orbitron',sans-serif;font-size:clamp(38px,6vw,56px);font-weight:900;letter-spacing:.3px;line-height:1.14;color:#0a2350;font-style:normal;margin:0 0 16px;text-align:center;text-transform:none;display:block;width:100%;}
 /* Two lines so the words can run large without touching the artwork (Victor 2026-12-11: bigger). */
 @media(min-width:601px){.hero-headline{white-space:nowrap;width:max-content;align-self:center;}.hero-headline .hl-co{display:block;}}
 @media(max-width:600px){.hero-headline .hl-co{background-image:linear-gradient(96deg,#0a2350 0%,#0b56a6 15%,#0a9bdc 29%,#00c8e8 42%,#7be6f8 51%,#00c8e8 60%,#0a9bdc 74%,#0b56a6 88%,#0a2350 100%);}}
@@ -629,7 +629,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   .srv-header-box > div:nth-child(2){display:none !important;} /* hide the vertical divider when stacked */
   /* Headline is a sentence now, not a three-word lockup — smaller and tighter
      so it wraps to a readable 3-4 lines instead of dominating the phone screen. */
-  .hero-headline{font-size:clamp(25px,7.7vw,32px) !important;letter-spacing:0 !important;line-height:1.2 !important;}
+  .hero-headline{font-size:clamp(25px,8.5vw,44px) !important;letter-spacing:0 !important;line-height:1.2 !important;}
     /* CTAs stack full-width and equal on phones instead of centering at two different widths */
   .hero-btns{flex-direction:column !important;width:100% !important;max-width:300px !important;}
   .hero-btn-cyan,.hero-btn-book{width:100% !important;min-width:0 !important;}
@@ -668,7 +668,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 }
 .services-img-col{display:flex;align-items:stretch;align-self:stretch;}
 /* Core strengths (2026-10-19): audience line, possession board, audience strip */
-.hero-audience{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.6px;line-height:1.9;color:#0a1628;text-align:center;max-width:620px;margin:-14px auto 28px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;}
+.hero-audience{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.6px;line-height:1.9;color:#0a1628;text-align:center;max-width:760px;margin:-14px auto 28px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;}
 .hero-audience .ha{white-space:nowrap;}
 .hero-audience em{font-style:normal;color:var(--cyan);margin-right:4px;}
 .cs-board{width:100%;background:linear-gradient(160deg,#0a1628,#0d1b30);border:1.5px solid var(--cyan);border-radius:20px;box-shadow:0 0 18px rgba(0,200,232,0.18),0 2px 12px rgba(10,22,40,0.07);padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;}
@@ -1538,13 +1538,14 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
   /* No padding-right — hero stays fully centered at full font size */
   #hero{padding-top:168px;padding-bottom:96px;padding-right:0;}
   .hero-circuit-svg{top:120px;}
-  .hero-headline{font-size:clamp(36px,3.75vw,60px);letter-spacing:.3px;}
-    .hero-body-line{font-size:clamp(13px,1.05vw,16px);}
+  .hero-headline{font-size:72px;letter-spacing:.3px;}
   .hero-btns{gap:12px;width:min(100%,380px);}
   .hero-btn-dark,.hero-btn-cyan,.hero-btn-book{height:46px;padding:0 24px;font-size:11px;}
   /* Image fades in from the right without disturbing the centered text */
   .hero-image{width:clamp(260px,34%,480px);top:130px;opacity:.85;}
 }
+@media(max-width:1279px) and (min-width:1025px){.hero-headline{font-size:62px;}}
+@media(min-width:1600px){.hero-headline{font-size:clamp(60px,4vw,74px);}.hero-image{width:clamp(400px,25vw,480px);}}
 
 /* ── MOBILE ─────────────────────────────────────────────────── */
 @media(max-width:1024px){
@@ -1612,8 +1613,9 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 .story-h{font-family:'Orbitron',sans-serif;font-size:46px;line-height:1.18;letter-spacing:.3px;margin:0;text-wrap:balance;text-transform:none;}
 .story-p{font-family:system-ui,sans-serif;font-size:23px;line-height:1.6;letter-spacing:0;text-transform:none;color:#3a4d66;margin:0;max-width:58ch;text-wrap:pretty;}
 .story-p + .story-p{margin-top:20px;}
+#problem .story-h{font-size:40px;}
 .story-turn{color:#0a2350;font-weight:650;}
-.hero-content .hero-body-line{font-size:21px;line-height:1.55;max-width:640px;color:#3a4d66;}
+.hero-content .hero-body-line{font-size:25px;line-height:1.5;text-wrap:balance;max-width:760px;color:#3a4d66;}
 .story-split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
 .story-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;box-sizing:border-box;padding:14px 30px;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:800;letter-spacing:1px;line-height:1.35;text-align:center;text-decoration:none;white-space:nowrap;}
 .story-cta svg{flex:0 0 auto;width:19px;height:19px;}
@@ -1678,11 +1680,13 @@ section#sprc h1#sprc-hook{font-size:28px;letter-spacing:.2px;text-transform:none
 #live-build .lb-track{font-size:18px;text-align:center;margin-bottom:34px;color:#3a4d66;}
 #success{text-align:center;}
 #success .story-p{margin:24px auto 40px;}
-@media (min-width:1600px){#live-build .lb-h{font-size:12px;}#live-build .lb-track{font-size:15.5px;}.hero-content .hero-body-line{font-size:18px;}.story-p{font-size:20px;}.plan-steps{grid-template-columns:repeat(3,300px);}.plan-step p{font-size:15px;}.plan-step h3{font-size:15px;}.guide-stats{grid-template-columns:426px;gap:18px;}.guide-stats .cr-stat{min-height:54px;grid-template-columns:66px 1fr auto;}.guide-stats .cr-n{font-size:22px;}.guide-stats .cr-l{font-size:15px;}.bf-cue{font-size:14px;}#bf-title{font-size:27px;margin-bottom:26px;}.bf-list b{font-size:17px;}.bf-box{max-width:1060px;}.story-cta{font-size:13.5px;min-height:54px;}#sprc .stakes-p{font-size:23px;}#sprc .stakes-src{font-size:15px;}}
+@media (min-width:1600px){#live-build .lb-h{font-size:12px;}#live-build .lb-track{font-size:15.5px;}.hero-content .hero-body-line{font-size:22px;max-width:680px;}.hero-audience{font-size:12.5px;}.story-p{font-size:20px;}.plan-steps{grid-template-columns:repeat(3,300px);}.plan-step p{font-size:15px;}.plan-step h3{font-size:15px;}.guide-stats{grid-template-columns:426px;gap:18px;}.guide-stats .cr-stat{min-height:54px;grid-template-columns:66px 1fr auto;}.guide-stats .cr-n{font-size:22px;}.guide-stats .cr-l{font-size:15px;}.bf-cue{font-size:14px;}#bf-title{font-size:27px;margin-bottom:26px;}.bf-list b{font-size:17px;}.bf-box{max-width:1060px;}.story-cta{font-size:13.5px;min-height:54px;}#sprc .stakes-p{font-size:23px;}#sprc .stakes-src{font-size:15px;}}
 @media (max-width:1024px){
-  .hero-content .hero-body-line{font-size:17px;}
+  .hero-content .hero-body-line{font-size:19px;}
+  .hero-audience{font-size:12px;}
   .story{padding:64px 24px;}
   .story-h{font-size:34px;}
+  #problem .story-h{font-size:30px;}
   .story-p{font-size:18px;}
   .story-split,#guide .story-split{grid-template-columns:1fr;gap:28px;}
   #guide .story-split{gap:44px;}
@@ -1728,6 +1732,10 @@ section#sprc h1#sprc-hook{font-size:28px;letter-spacing:.2px;text-transform:none
 @media (max-width:600px){
   .story{padding:54px 22px;}
   .story-h{font-size:27px;line-height:1.22;}
+  #problem .story-h{font-size:24px;}
+  .hero-content{padding:40px 4px;}
+  .hero-content .hero-body-line{font-size:18px;}
+  .hero-audience{font-size:11px;letter-spacing:.3px;}
   .story-cta{width:100%;white-space:normal;text-wrap:balance;padding:13px 18px;}
   .story-cta svg{display:none;}
   .hero-btns .story-cta{align-self:stretch;}
@@ -2476,11 +2484,12 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
       <!-- The build-out, inside the project box (Victor 2026-12-10). A rendered clip, so it stays fast on a phone. -->
       <div class="rcd-build">
         <video id="hbVideo" muted loop playsinline preload="none" aria-label="A tenant improvement build-out in 3D: the trade layers turn, stack into one floor, and end furnished and move-in ready."></video>
+        <video id="hbIntro" class="hb-intro" muted playsinline preload="none" aria-label="A drone flies in over the city at dusk, scans the second floor of an office building on both streets, and the floor opens and lifts into the build-out plan."></video>
         <button type="button" class="hb-toggle paused" id="hbToggle" aria-label="Play the build-out">
           <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
         </button>
-        <span class="rcd-build-note">Illustrative 3D build-out</span>
+        <span class="rcd-build-note" id="hbNote">Illustrative 3D build-out</span>
       </div>
       <div class="rcd-steps" role="group" aria-label="Jump to a step of the build-out">
         <button type="button" class="rcd-step on b3 b3-quiet b3-sm" data-at="0"><b>1</b><span>Architectural &amp; MEP Build</span><i></i></button>
@@ -2495,6 +2504,10 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
         #live-build .rcd .rcd-u{transform:none;}
         .rcd-build{order:2;grid-column:1/-1;justify-self:stretch;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#dfe1e4;box-shadow:0 0 0 1px rgba(10,22,40,.1),inset 0 1px 8px rgba(10,22,40,.1);}
         .rcd-build video{display:block;width:100%;height:100%;object-fit:cover;}
+        /* the drone flight sits over the build-out clip, plays once, and ends on that clip's first frame */
+        .rcd-build video.hb-intro{position:absolute;inset:0;}
+        .rcd-build.landed .hb-intro{display:none;}
+        .rcd-build:not(.landed):not(.pale) .rcd-build-note{color:#fff;text-shadow:0 1px 3px rgba(6,16,36,.75);}
         .rcd-build-note{position:absolute;left:12px;top:10px;font:600 10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:rgba(10,22,40,.5);pointer-events:none;}
         .hb-toggle{position:absolute;right:12px;bottom:12px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid rgba(0,200,232,.45);background:rgba(255,255,255,.9);color:#0a1628;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;}
         .hb-toggle:hover{background:#fff;border-color:#00c8e8;transform:translateY(-1px);}
@@ -2542,13 +2555,33 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
     v.muted=true;
     v.poster='/media/buildout-'+size+'-'+(calm?'ready':'start')+'.jpg?v=5';
     v.src='/media/buildout-'+size+'.mp4?v=5';
+    /* the drone flight comes first and plays once; then the build-out clip takes over and loops */
+    var box=v.closest('.rcd-build'), d=document.getElementById('hbIntro'), note=document.getElementById('hbNote'), noteBuild=note.textContent;
+    var flying=!!d&&!calm;
+    if(flying){ d.muted=true; d.poster='/media/drone-'+size+'-start.jpg?v=2'; d.src='/media/drone-'+size+'.mp4?v=2'; note.textContent='Illustrative 3D \u00b7 Map data \u00a9 OpenStreetMap contributors'; }
+    else box.classList.add('landed');
     var seen=false;
-    function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-    function mark(){ b.classList.toggle('paused',v.paused); b.setAttribute('aria-label',v.paused?'Play the build-out':'Pause the build-out'); }
+    function cur(){ return flying?d:v; }
+    function run(el){ var p=el.play(); if(p&&p.catch) p.catch(function(){}); }
+    function play(){ run(cur()); }
+    function mark(){ var off=cur().paused; b.classList.toggle('paused',off); b.setAttribute('aria-label',off?'Play the build-out':'Pause the build-out'); }
+    function land(at){      // hand over to the build-out clip. The flight stays on top until the clip has a picture to show
+      if(!flying) return; flying=false; d.pause(); note.textContent=noteBuild;
+      var show=function(){ box.classList.add('landed'); d.removeAttribute('src'); d.load(); };
+      var go=function(){ if(at) v.currentTime=at; if(seen&&!stopped) run(v); mark(); paint();
+        if(!at&&v.readyState>=2) show(); else { v.addEventListener(at?'seeked':'loadeddata',show,{once:true}); } };
+      if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.preload='auto'; v.load(); }
+    }
     v.addEventListener('play',mark); v.addEventListener('pause',mark);
-    b.addEventListener('click',function(){ if(v.paused){stopped=false;play();} else {stopped=true;v.pause();} });
+    if(flying){
+      d.addEventListener('play',function(){ v.preload='auto'; mark(); }); d.addEventListener('pause',mark);
+      d.addEventListener('timeupdate',function(){ if(flying&&d.currentTime>38.9){ box.classList.add('pale'); note.textContent=noteBuild; } });      // the street is gone, so its credit goes too
+      d.addEventListener('ended',function(){ land(0); }); d.addEventListener('error',function(){ if(flying) land(0); });
+    }
+    b.addEventListener('click',function(){ if(cur().paused){stopped=false;play();} else {stopped=true;cur().pause();} });
     var steps=[].slice.call(document.querySelectorAll('.rcd-step')), raf=0;
     function paint(){
+      if(flying){ steps.forEach(function(s){ s.classList.remove('on'); s.lastElementChild.style.transform='scaleX(0)'; }); return; }
       var SLOW=2, t=(v.currentTime||0)/SLOW, k, p;
       if(t>=16){k=0;p=(t-16)/10;} else if(t<8){k=0;p=(t+2)/10;} else if(t<12.1){k=1;p=(t-8)/4.1;} else {k=2;p=(t-12.1)/3.9;}
       steps.forEach(function(s,i){ s.classList.toggle('on',i===k); s.lastElementChild.style.transform='scaleX('+(i===k?Math.min(1,p):0)+')'; });
@@ -2556,14 +2589,17 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
     function tick(){ paint(); raf=v.paused?0:requestAnimationFrame(tick); }
     v.addEventListener('play',function(){ if(!raf) raf=requestAnimationFrame(tick); });
     v.addEventListener('seeked',paint);
+    paint();
     steps.forEach(function(s){ s.addEventListener('click',function(){
-      var at=2*+s.getAttribute('data-at'); stopped=false;
+      var at=2*+s.getAttribute('data-at'); stopped=false; seen=true;
+      if(flying){ land(at); return; }      // a step button skips the flight
       var go=function(){ v.currentTime=at; play(); };
       if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.load(); }
     }); });
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen&&!stopped) play(); else if(!seen) v.pause(); },{threshold:.25}).observe(v);
-    } else if(!stopped) play();
+      if(flying) new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ if(flying) d.preload='auto'; o.disconnect(); } },{rootMargin:'500px 0px'}).observe(box);      // start loading just before it scrolls into view
+      new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen&&!stopped) play(); else if(!seen) cur().pause(); },{threshold:.25}).observe(box);
+    } else { seen=true; if(!stopped) play(); }
   })();
   </script>
       <div class="rcd-left">

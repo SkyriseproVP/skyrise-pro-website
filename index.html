@@ -1611,6 +1611,10 @@ footer{background:#f5fbff;border-top:1px solid var(--border-light);padding:14px 
 .story{padding:92px 60px;background:#fff;}
 .story-inner{max-width:1300px;margin:0 auto;}
 .story-h{font-family:'Orbitron',sans-serif;font-size:46px;line-height:1.18;letter-spacing:.3px;margin:0;text-wrap:balance;text-transform:none;}
+/* Hero words: a step above .story-h at every width (Victor, 2026-12-22) */
+#hero .hero-headline{font-size:54px !important;}
+@media(max-width:1024px){#hero .hero-headline{font-size:40px !important;}}
+@media(max-width:600px){#hero .hero-headline{font-size:min(36px,calc(9vw - 5.8px)) !important;}#hero .hero-headline .hl-co{display:block;}}
 .story-p{font-family:system-ui,sans-serif;font-size:23px;line-height:1.6;letter-spacing:0;text-transform:none;color:#3a4d66;margin:0;max-width:58ch;text-wrap:pretty;}
 .story-p + .story-p{margin-top:20px;}
 #problem .story-h{font-size:40px;}

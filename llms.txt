@@ -1,6 +1,6 @@
 # Skyrise Pro
 
-> Skyrise Pro is Tenant Improvement Intelligence. It streamlines commercial tenant improvement builds from letter of intent (LOI) to Certificate of Occupancy (C.O.), tracks every RFI and submittal with who holds the ball and for how long, and runs automatic Court Vision job tracking, so every party does less work, not more. Built for landlords and project managers; easy for architects, engineers and general contractors.
+> Skyrise Pro is Tenant Improvement Intelligence. It streamlines commercial tenant improvement builds from letter of intent (LOI) to Certificate of Occupancy (C.O.), tracks every RFI and submittal with who holds the ball and for how long, and runs automatic Court Vision job tracking, so every party does less work, not more. Built for landlords, developers and project managers; easy for architects, engineers and general contractors.
 
 The product is Court Vision, the tenant improvement project tracker. The brand line is "Every TI build, documented from LOI to Certificate of Occupancy."
 

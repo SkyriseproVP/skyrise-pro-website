@@ -2489,7 +2489,7 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
       <!-- The build-out, inside the project box (Victor 2026-12-10). A rendered clip, so it stays fast on a phone. -->
       <div class="rcd-build">
         <video id="hbVideo" muted loop playsinline preload="none" aria-label="A tenant improvement build-out in 3D: the trade layers turn, stack into one floor, and end furnished and move-in ready."></video>
-        <video id="hbIntro" class="hb-intro" muted playsinline preload="none" aria-label="High over the city, circles mark a quarter mile, half a mile and one mile around an office building. The camera comes down to the building, a drone scans the second floor, and the floor lifts out into the build-out plan."></video>
+        <video id="hbIntro" class="hb-intro" muted playsinline preload="none" aria-label="A drone flies in over the city at dusk, scans the second floor of an office building on both streets, and the floor opens and lifts into the build-out plan."></video>
         <button type="button" class="hb-toggle paused" id="hbToggle" aria-label="Play the build-out">
           <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
@@ -2563,11 +2563,9 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
     v.poster='/media/buildout-'+size+'-'+(calm?'ready':'start')+'.jpg?v=5';
     v.src='/media/buildout-'+size+'.mp4?v=5';
     /* the drone flight comes first; then the build-out clip takes over. Once it reaches "RCD Move-in ready" the story starts over from the flight */
-    var box=v.closest('.rcd-build'), d=document.getElementById('hbIntro'), note=document.getElementById('hbNote'), noteBuild=note.textContent, credit='Illustrative 3D \u00b7 Map data \u00a9 OpenStreetMap contributors \u00b7 Aerial: USDA';
+    var box=v.closest('.rcd-build'), d=document.getElementById('hbIntro'), note=document.getElementById('hbNote'), noteBuild=note.textContent, credit='Illustrative 3D \u00b7 Map data \u00a9 OpenStreetMap contributors';
     var flying=!!d&&!calm;
-    /* the flight starts with the 1/4, 1/2 and 1 mile circles over the city, then comes down to the building. A big sharp screen gets the 4K file */
-    var fly=size==='phone'?'phone':(box.clientWidth*(window.devicePixelRatio||1)>1950?'4k':'desktop');
-    if(flying){ d.muted=true; d.poster='/media/mile-'+(size==='phone'?'phone':'desktop')+'-start.jpg?v=1'; d.src='/media/mile-'+fly+'.mp4?v=1'; note.textContent=credit; }
+    if(flying){ d.muted=true; d.poster='/media/drone-'+size+'-start.jpg?v=2'; d.src='/media/drone-'+size+'.mp4?v=2'; note.textContent=credit; }
     else box.classList.add('landed');
     var seen=false;
     function cur(){ return flying?d:v; }
@@ -2591,7 +2589,7 @@ function bfClose(){closeModal('tenants');if(bfFrom)bfFrom.focus({preventScroll:t
     if(d&&!calm) v.addEventListener('timeupdate',function(){ if(!flying&&!v.paused&&v.currentTime>=31.95) again(); });      // 31.95 s = "RCD Move-in ready" done
     if(flying){
       d.addEventListener('play',function(){ v.preload='auto'; mark(); }); d.addEventListener('pause',mark);
-      d.addEventListener('timeupdate',function(){ if(flying&&d.currentTime>45.6){ box.classList.add('pale'); note.textContent=noteBuild; } });      // the street is gone, so its credit goes too
+      d.addEventListener('timeupdate',function(){ if(flying&&d.currentTime>38.9){ box.classList.add('pale'); note.textContent=noteBuild; } });      // the street is gone, so its credit goes too
       d.addEventListener('ended',function(){ land(0); }); d.addEventListener('error',function(){ if(flying) land(0); });
     }
     b.addEventListener('click',function(){ if(cur().paused){stopped=false;play();} else {stopped=true;cur().pause();} });

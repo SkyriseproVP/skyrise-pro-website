@@ -16,7 +16,7 @@ function run(axis, c, from, to, gaps = [], kind = 'int', t) {
   for (const [a, b] of [...g, [to, to]]) { if (a - s > 0.05) push(s, a); s = Math.max(s, b); }
 }
 export const DOORS = [];   // {axis, c, a, b, swing:+1/-1 (side of the wall the leaf opens to), glass}
-function door(axis, c, a, b, swing, glass = false, leaves = 1) { DOORS.push({ axis, c, a, b, swing, glass, leaves }); }
+function door(axis, c, a, b, swing, glass = false, leaves = 1, far = false) { DOORS.push({ axis, c, a, b, swing, glass, leaves, far }); }   // far: hinged at b, so the open leaf stands clear of the aisle
 
 // exterior shell: an upper floor, windows on three sides, party wall to the east
 run('x', -30, -45, 30, [], 'window');
@@ -41,7 +41,7 @@ run('x', -14, -45, -12, [[-41.5, -38.5], [-30.5, -27.5], [-19.5, -16.5]]);
 door('x', -14, -41.5, -38.5, -1); door('x', -14, -30.5, -27.5, -1); door('x', -14, -19.5, -16.5, -1);
 run('z', -34, -30, -14); run('z', -23, -30, -14); run('z', -12, -30, -14);
 run('x', -14, -12, 10, [[-2.5, 1]], 'glass');
-door('x', -14, -2.5, 1, 1, true);
+door('x', -14, -2.5, 1, -1, true);
 run('z', 10, -30, -14);
 run('x', -14, 10, 30, [[17, 25]]);
 run('z', 30, -30, -14);
@@ -56,8 +56,8 @@ door('z', 33, -7, -4, 1);
 run('x', 4, 33, 45);
 // elevator lobby (glass front, double doors) and reception, glass to the open office and the team area
 run('x', 12, -12, 12, [[-3, 3]], 'glass'); door('x', 12, -3, 3, 1, true, 2);
-run('z', -12, 6, 30, [[21, 24]], 'glass'); door('z', -12, 21, 24, -1, true);
-run('z', 12, 6, 30, [[21, 24]], 'glass'); door('z', 12, 21, 24, 1, true);
+run('z', -12, 6, 30, [[21, 24]], 'glass'); door('z', -12, 21, 24, -1, true, 1, true);
+run('z', 12, 6, 30, [[21, 24]], 'glass'); door('z', 12, 21, 24, 1, true, 1, true);
 // lounge
 run('x', 4, 27, 33);
 run('z', 27, 4, 30, [[9, 14]], 'glass');
@@ -241,7 +241,7 @@ piece('lounge', 29.4, 7.4, 0, [R('oak', 0, 3.6, 0, 3.2, 7.2, 1.4)]);
 for (const d of DOORS) {
   const len = (d.b - d.a) / d.leaves;
   for (let k = 0; k < d.leaves; k++) {
-    const hinge = k === 0 ? d.a : d.b, sign = k === 0 ? 1 : -1, m = d.glass ? 'glass' : 'oak';
+    const end = k === 1 || d.far, hinge = end ? d.b : d.a, sign = end ? -1 : 1, m = d.glass ? 'glass' : 'oak';
     const off = d.swing * (len / 2 + 0.22);
     const parts = d.axis === 'x' ? [B(m, 0, 3.55, 0, 0.13, 7.1, len)] : [B(m, 0, 3.55, 0, len, 7.1, 0.13)];
     const x = d.axis === 'x' ? hinge + sign * 0.12 : d.c + off, z = d.axis === 'x' ? d.c + off : hinge + sign * 0.12;

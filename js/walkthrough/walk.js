@@ -3,7 +3,7 @@
 // open. Glass mini-map (click a room to jump), room tour (4 s a stop), go-to directions with arrows on the floor.
 import * as THREE from 'three';
 import { ROOMS, roomAt, roomById, WALLS, WALL_H, CEIL_H } from './layout.js';
-import { initNav, blocked, findPath, nearestFree, pathLen } from './nav.js';
+import { initNav, blocked, findPath, nearestFree, pathLen, openLine } from './nav.js';
 import { TRADES, ROOM_TRADES } from './tradeData.js';
 
 const EYE = 5.5, V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -41,18 +41,15 @@ export function createWalk(ctx) {
   const route = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ map: chev, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
   route.renderOrder = 5; route.visible = false; scene.add(route);
   function setRoute(path) {
-    const pos = [], uv = [], idx = [];
+    const pos = [], uv = [], idx = [], H = 0.42;   // narrower than the clearance every route keeps, so it never touches a wall or a door
+    path = path.filter((q, i) => !i || Math.hypot(q[0] - path[i - 1][0], q[1] - path[i - 1][1]) > 0.02);
     let u = 0;
-    for (let i = 0; i < path.length - 1; i++) {
-      const [x0, z0] = path[i], [x1, z1] = path[i + 1], len = Math.hypot(x1 - x0, z1 - z0);
-      if (len < 0.01) continue;
-      const nx = (-(z1 - z0) / len) * 0.75, nz = ((x1 - x0) / len) * 0.75, b = pos.length / 3;
-      pos.push(x0 + nx, 0.07, z0 + nz, x0 - nx, 0.07, z0 - nz, x1 + nx, 0.07, z1 + nz, x1 - nx, 0.07, z1 - nz);
-      const u1 = u + len / 2.4;
-      uv.push(u, 1, u, 0, u1, 1, u1, 0);
-      idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3);
-      u = u1;
-    }
+    path.forEach(([x, z], i) => {
+      const [ax, az] = path[Math.max(0, i - 1)], [bx, bz] = path[Math.min(path.length - 1, i + 1)], l = Math.hypot(bx - ax, bz - az) || 1, nx = (-(bz - az) / l) * H, nz = ((bx - ax) / l) * H;
+      if (i) { u += Math.hypot(x - ax, z - az) / 1.7; const b = i * 2; idx.push(b - 2, b, b - 1, b - 1, b, b + 1); }
+      pos.push(x + nx, 0.07, z + nz, x - nx, 0.07, z - nz); uv.push(u, 1, u, 0);
+    });
+    if (path.length < 2) pos.length = uv.length = idx.length = 0;
     route.geometry.dispose();
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -224,12 +221,18 @@ export function createWalk(ctx) {
   joyEl.addEventListener('pointerup', joyEnd); joyEl.addEventListener('pointercancel', joyEnd);
 
   /* auto-walk along an A* path */
-  function walkTo(x, z, { speed = 7, onArrive, onCancel } = {}) {
+  function walkTo(x, z, { speed = 5, onArrive, onCancel } = {}) {
     const path = findPath(P.x, P.z, x, z);
     if (!path) { onCancel && onCancel(); return; }
     const [fx, fz] = path[path.length - 1];
     ring.position.set(fx, 0.06, fz); ring.material.opacity = 0.95; ring.scale.setScalar(1); ring.visible = true;
     auto = { path, i: 1, speed, onArrive, onCancel };
+  }
+  // the point this many feet further along a path from where you stand
+  function ahead(path, i, feet) {
+    let x = P.x, z = P.z;
+    for (; i < path.length; i++) { const [a, b] = path[i], d = Math.hypot(a - x, b - z); if (d >= feet) return [x + ((a - x) / d) * feet, z + ((b - z) / d) * feet]; feet -= d; x = a; z = b; }
+    return [x, z];
   }
   function stopAuto() { if (auto) { const a = auto; auto = null; a.onCancel && a.onCancel(); } }
   const walkToAsync = (x, z, speed) => new Promise((res) => walkTo(x, z, { speed, onArrive: () => res(true), onCancel: () => res(false) }));
@@ -253,17 +256,17 @@ export function createWalk(ctx) {
       const sp = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 11 : 6.5, n = Math.max(1, Math.hypot(f, s));
       vx = ((fx * f + rx * s) / n) * sp + fx * wheelV; vz = ((fz * f + rz * s) / n) * sp + fz * wheelV;
     } else if (auto) {
+      while (auto.i < auto.path.length - 1 && Math.hypot(auto.path[auto.i][0] - P.x, auto.path[auto.i][1] - P.z) < 0.35 && openLine(P.x, P.z, ...auto.path[auto.i + 1])) auto.i++;   // turn only once the way ahead is clear
       const [tx, tz] = auto.path[auto.i], dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
-      if (d < 0.35) {
+      if (d < (auto.i < auto.path.length - 1 ? 0.05 : 0.35)) {
         auto.i++;
         if (auto.i >= auto.path.length) { const a = auto; auto = null; a.onArrive && a.onArrive(); }
       } else {
-        const sp = Math.min(auto.speed, d * 3 + 1.5);
-        vx = (dx / d) * sp; vz = (dz / d) * sp;
-        // look a little ahead: near a corner, start turning toward the next leg
-        let ax = dx, az = dz;
-        if (d < 4 && auto.i + 1 < auto.path.length) { const [qx, qz] = auto.path[auto.i + 1], w = 1 - d / 4; ax = dx * (1 - w) + (qx - P.x) * w; az = dz * (1 - w) + (qz - P.z) * w; }
-        P.yaw += angDiff(P.yaw, Math.atan2(-ax, -az)) * (1 - Math.exp(-dt * 4));
+        const sp = Math.min(auto.speed, (d + pathLen(auto.path.slice(auto.i))) * 2 + 1.2);   // an even pace, easing off only at the end
+        const go = Math.min(sp, d / Math.max(dt, 1e-3));   // land on the turn, never overshoot it
+        vx = (dx / d) * go; vz = (dz / d) * go;
+        const [ax, az] = ahead(auto.path, auto.i, 3.5);   // look where the path is going, a step or two ahead
+        if (Math.hypot(ax - P.x, az - P.z) > 0.4) P.yaw += angDiff(P.yaw, yawTo(ax, az)) * (1 - Math.exp(-dt * 3));
         P.pitch += (-0.04 - P.pitch) * (1 - Math.exp(-dt * 3));
       }
     }
@@ -273,6 +276,10 @@ export function createWalk(ctx) {
     if (!blocked(nx, P.z)) P.x = nx;          // walls and furniture block; slide along them
     if (!blocked(P.x, nz)) P.z = nz;
     const moving = Math.hypot(P.x - ox, P.z - oz) > 1e-4;
+    if (auto && !manual) {   // caught on a corner: plan again from here rather than push against it
+      auto.held = moving ? 0 : (auto.held || 0) + 1;
+      if (auto.held > 6) { const g = auto.path[auto.path.length - 1], p = (auto.tries = (auto.tries || 0) + 1) < 5 && findPath(P.x, P.z, g[0], g[1]); auto.held = 0; if (p) { auto.path = p; auto.i = 1; } else stopAuto(); }
+    }
     if (moving) bob += dt * Math.hypot(vx, vz) * 1.5;
     if (moving || auto) { applyCam(); changed = true; }
     paintRoom(roomAt(P.x, P.z));
@@ -290,7 +297,7 @@ export function createWalk(ctx) {
     touring = true; paintTour();
     for (let k = 0; k < TOUR.length && touring; k++) {
       const r = roomById[TOUR[k]];
-      const ok = await walkToAsync(r.spot[0], r.spot[1], 8);
+      const ok = await walkToAsync(r.spot[0], r.spot[1], 5.5);
       if (!ok || !touring) break;
       await turnTo(r.look[0], r.look[1], 800);
       if (!touring) break;
@@ -362,12 +369,12 @@ export function createWalk(ctx) {
   $('#nav-go').addEventListener('click', () => {
     if (!nav) return;
     const r = nav.room;
-    walkTo(r.spot[0], r.spot[1], { speed: 7.5, onArrive: () => turnTo(r.look[0], r.look[1], 700) });
+    walkTo(r.spot[0], r.spot[1], { speed: 4, onArrive: () => turnTo(r.look[0], r.look[1], 700) });
   });
   $('#nav-end').addEventListener('click', endNav);
   function navArrow() {
     if (!nav || !nav.path || nav.path.length < 2) return;
-    const [tx, tz] = nav.path[1];
+    const [tx, tz] = ahead(nav.path, 1, 4);
     $('#nav-arrow').style.transform = `rotate(${(-angDiff(P.yaw, yawTo(tx, tz)) * 180) / Math.PI}deg)`;
   }
 
@@ -433,7 +440,7 @@ export function createWalk(ctx) {
       const k = Math.min(1, Math.max(0, (Math.hypot(beam.position.x - P.x, beam.position.z - P.z) - 2) / 8));
       if (Math.abs(beam.material.opacity - 0.16 * k) > 0.002) { beam.material.opacity = 0.16 * k; changed = true; }
     }
-    if (route.visible) { routeU = (routeU + dt * 0.9) % 1; chev.offset.x = -routeU; changed = true; }
+    if (route.visible) { routeU = (routeU + dt * 0.32) % 1; chev.offset.x = -routeU; changed = true; }
     if (ring.visible) {
       ring.material.opacity *= Math.exp(-dt * (auto ? 0.4 : 3));
       ring.scale.setScalar(1 + (1 - ring.material.opacity) * 0.6);
